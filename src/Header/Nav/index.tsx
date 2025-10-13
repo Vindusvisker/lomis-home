@@ -6,19 +6,9 @@ import { motion, AnimatePresence } from 'motion/react'
 import type { Header as HeaderType } from '@/payload-types'
 import type { NavPost } from '../Component'
 
-import { CMSLink } from '@/components/Link'
 import Link from 'next/link'
-import { SearchIcon, Menu, X } from 'lucide-react'
+import { SearchIcon, Menu, X, ChevronDown } from 'lucide-react'
 import Image from 'next/image'
-
-const transition = {
-  type: 'spring' as const,
-  mass: 0.5,
-  damping: 11.5,
-  stiffness: 100,
-  restDelta: 0.001,
-  restSpeed: 0.001,
-}
 
 // Hardcoded menu structure with dropdown support
 const staticMenuItems = [
@@ -51,7 +41,7 @@ interface HeaderNavProps {
   projects: NavPost[]
 }
 
-export const HeaderNav: React.FC<HeaderNavProps> = ({ data, posts, projects }) => {
+export const HeaderNav: React.FC<HeaderNavProps> = ({ posts, projects }) => {
   const [active, setActive] = useState<string | null>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -75,32 +65,40 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ data, posts, projects }) =
   return (
     <>
       {/* Desktop Nav */}
-      <nav className="hidden md:flex gap-1 items-center" onMouseLeave={() => setActive(null)}>
+      <nav className="hidden lg:flex gap-1 items-center" onMouseLeave={() => setActive(null)}>
         {menuItems.map((item, i) => (
           <div key={i} className="relative" onMouseEnter={() => setActive(item.title)}>
-            <motion.div
-              transition={{ duration: 0.3 }}
-              className="cursor-pointer text-neutral-600 dark:text-neutral-300 px-4 py-2"
-            >
+            {active === item.title && (
+              <motion.div
+                layoutId="navbar-hover"
+                className="absolute inset-0 h-full w-full rounded-full bg-gray-100 dark:bg-neutral-800"
+                transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+              />
+            )}
+            <div className="cursor-pointer text-neutral-600 dark:text-neutral-300 px-2 lg:px-4 py-2 relative z-10 flex items-center gap-1 text-sm lg:text-base">
               <Link href={item.href} className="no-underline hover:opacity-90">
                 {item.title}
               </Link>
-            </motion.div>
+              {('dropdown' in item || 'dynamicDropdown' in item) && (
+                <motion.div
+                  animate={{ rotate: active === item.title ? 180 : 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <ChevronDown className="w-3 h-3 lg:w-4 lg:h-4" />
+                </motion.div>
+              )}
+            </div>
             <AnimatePresence>
               {active !== null && active === item.title && ('dropdown' in item || 'dynamicDropdown' in item) && (
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.85, y: 10 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.85, y: 10 }}
-                  transition={transition}
-                  className="absolute top-[calc(100%_+_0.5rem)] left-1/2 transform -translate-x-1/2"
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.15, ease: 'easeOut' }}
+                  className="absolute top-full left-0 mt-2"
                 >
-                  <motion.div
-                    transition={transition}
-                    layoutId="active"
-                    className="bg-white dark:bg-neutral-950 backdrop-blur-sm rounded-2xl overflow-hidden border border-black/[0.2] dark:border-white/[0.2] shadow-xl"
-                  >
-                    <motion.div layout className="w-max h-full p-4">
+                  <div className="bg-white dark:bg-neutral-950 backdrop-blur-sm rounded-2xl overflow-hidden border border-black/[0.2] dark:border-white/[0.2] shadow-xl">
+                    <div className="w-max h-full p-4 min-w-[300px]">
                       {'dropdown' in item && item.dropdown ? (
                         <div className="flex flex-col gap-2">
                           {item.dropdown.map((dropdownItem, j) => (
@@ -114,7 +112,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ data, posts, projects }) =
                           ))}
                         </div>
                       ) : 'dynamicDropdown' in item && item.dynamicDropdown ? (
-                        <div className="flex flex-col gap-3">
+                        <div className="flex flex-col gap-3 max-w-[400px]">
                           {item.dynamicDropdown.map((post, j) => {
                             const heroImage = typeof post.heroImage === 'object' ? post.heroImage : null
                             const imageUrl = heroImage?.url || ''
@@ -126,7 +124,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ data, posts, projects }) =
                                 className="flex gap-3 no-underline hover:bg-gray-50 dark:hover:bg-neutral-900 p-2 rounded-lg transition-colors"
                               >
                                 {imageUrl && (
-                                  <div className="relative w-[140px] h-[70px] shrink-0 rounded-md overflow-hidden">
+                                  <div className="relative w-[120px] h-[60px] shrink-0 rounded-md overflow-hidden">
                                     <Image
                                       src={imageUrl}
                                       alt={post.title || ''}
@@ -135,11 +133,11 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ data, posts, projects }) =
                                     />
                                   </div>
                                 )}
-                                <div className="flex-1 min-w-0">
-                                  <h4 className="text-base font-bold mb-1 text-black dark:text-white truncate">
+                                <div className="flex-1 min-w-0 max-w-[240px]">
+                                  <h4 className="text-sm font-bold mb-1 text-black dark:text-white truncate">
                                     {post.title}
                                   </h4>
-                                  <p className="text-neutral-700 text-sm dark:text-neutral-300 line-clamp-2">
+                                  <p className="text-neutral-700 text-xs dark:text-neutral-300 line-clamp-2">
                                     {typeof post.meta === 'object' && post.meta?.description || 'Read more...'}
                                   </p>
                                 </div>
@@ -148,23 +146,23 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ data, posts, projects }) =
                           })}
                         </div>
                       ) : null}
-                    </motion.div>
-                  </motion.div>
+                    </div>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
         ))}
         <div className="relative">
-          <Link href="/search" className="flex items-center px-4 py-2">
+          <Link href="/search" className="flex items-center px-2 lg:px-4 py-2">
             <span className="sr-only">Search</span>
-            <SearchIcon className="w-5 text-neutral-600 dark:text-neutral-300" />
+            <SearchIcon className="w-4 lg:w-5 text-neutral-600 dark:text-neutral-300" />
           </Link>
         </div>
       </nav>
 
       {/* Mobile Hamburger */}
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="p-2 text-neutral-600 dark:text-neutral-300"
@@ -182,47 +180,18 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ data, posts, projects }) =
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="absolute top-full left-0 right-0 mt-2 mx-4 bg-white dark:bg-neutral-950 rounded-2xl shadow-lg border border-neutral-200 dark:border-neutral-800 md:hidden"
+            className="absolute top-full left-0 right-0 mt-2 mx-4 bg-white dark:bg-neutral-950 rounded-2xl shadow-lg border border-neutral-200 dark:border-neutral-800 lg:hidden"
           >
             <nav className="flex flex-col p-4">
               {menuItems.map((item, i) => (
-                <div key={i} className="border-b border-neutral-200 dark:border-neutral-800 last:border-0">
-                  <Link
-                    href={item.href}
-                    className="py-3 px-2 text-neutral-600 dark:text-neutral-300 no-underline text-lg block"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {item.title}
-                  </Link>
-                  {'dropdown' in item && item.dropdown && (
-                    <div className="pl-4 pb-2">
-                      {item.dropdown.map((dropdownItem, j) => (
-                        <Link
-                          key={j}
-                          href={dropdownItem.href}
-                          className="py-2 px-2 text-neutral-500 dark:text-neutral-400 no-underline text-sm block"
-                          onClick={() => setMobileMenuOpen(false)}
-                        >
-                          {dropdownItem.title}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                  {'dynamicDropdown' in item && item.dynamicDropdown && (
-                    <div className="pl-4 pb-2">
-                      {item.dynamicDropdown.map((post, j) => (
-                        <Link
-                          key={j}
-                          href={`/posts/${post.slug}`}
-                          className="py-2 px-2 text-neutral-500 dark:text-neutral-400 no-underline text-sm block"
-                          onClick={() => setMobileMenuOpen(false)}
-                        >
-                          {post.title}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                <Link
+                  key={i}
+                  href={item.href}
+                  className="py-3 px-2 text-neutral-600 dark:text-neutral-300 no-underline text-lg block border-b border-neutral-200 dark:border-neutral-800 last:border-0"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {item.title}
+                </Link>
               ))}
               <Link
                 href="/search"

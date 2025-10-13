@@ -82,7 +82,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, posts, project
       </Banner>
       <motion.div
         ref={ref}
-        className="sticky inset-x-0 top-0 z-40 w-full"
+        className="sticky inset-x-0 top-0 z-[90] w-full"
         {...(theme ? { 'data-theme': theme } : {})}
       >
         <motion.header
@@ -101,13 +101,13 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, posts, project
             damping: 50,
           }}
           className={cn(
-            'relative mx-auto rounded-full bg-transparent px-4 transition-colors duration-200 w-full',
+            'relative mx-auto rounded-full bg-transparent px-4 transition-colors duration-200',
             visible && 'bg-white/80 dark:bg-neutral-950/80',
           )}
         >
-          <div className="py-4 flex justify-between items-center">
+          <div className="py-2 lg:py-4 flex justify-between items-center">
             <Link href="/" className="relative z-20">
-              <Logo loading="eager" priority="high" className="invert dark:invert-0" />
+              <Logo loading="eager" priority="high" className="invert dark:invert-0 scale-75 lg:scale-100" />
             </Link>
             <HeaderNav data={data} posts={posts} projects={projects} />
           </div>
