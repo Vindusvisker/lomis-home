@@ -2,7 +2,9 @@
 import { useHeaderTheme } from '@/providers/HeaderTheme'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
+import { motion, useScroll, useMotionValueEvent } from 'motion/react'
+import { cn } from '@/utilities/ui'
 
 import type { Header } from '@/payload-types'
 
@@ -20,6 +22,9 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
   const [theme, setTheme] = useState<string | null>(null)
   const { headerTheme, setHeaderTheme } = useHeaderTheme()
   const pathname = usePathname()
+  const ref = useRef<HTMLDivElement>(null)
+  const { scrollY } = useScroll()
+  const [visible, setVisible] = useState<boolean>(false)
 
   useEffect(() => {
     setHeaderTheme(null)
@@ -30,6 +35,14 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
     if (headerTheme && headerTheme !== theme) setTheme(headerTheme)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [headerTheme])
+
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    if (latest > 100) {
+      setVisible(true)
+    } else {
+      setVisible(false)
+    }
+  })
 
   return (
     <>
@@ -64,14 +77,39 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
           strokeWidth={2}
         />
       </Banner>
-      <header className="container relative z-20   " {...(theme ? { 'data-theme': theme } : {})}>
-        <div className="py-8 flex justify-between">
-          <Link href="/">
-            <Logo loading="eager" priority="high" className="invert dark:invert-0" />
-          </Link>
-          <HeaderNav data={data} />
-        </div>
-      </header>
+      <motion.div
+        ref={ref}
+        className="sticky inset-x-0 top-0 z-40 w-full"
+        {...(theme ? { 'data-theme': theme } : {})}
+      >
+        <motion.header
+          animate={{
+            backdropFilter: visible ? 'blur(10px)' : 'none',
+            boxShadow: visible
+              ? '0 0 24px rgba(34, 42, 53, 0.06), 0 1px 1px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(34, 42, 53, 0.04), 0 0 4px rgba(34, 42, 53, 0.08), 0 16px 68px rgba(47, 48, 55, 0.05), 0 1px 0 rgba(255, 255, 255, 0.1) inset'
+              : 'none',
+            width: visible ? '85%' : '100%',
+            maxWidth: visible ? '80rem' : '96rem',
+            y: visible ? 20 : 0,
+          }}
+          transition={{
+            type: 'spring',
+            stiffness: 200,
+            damping: 50,
+          }}
+          className={cn(
+            'relative mx-auto rounded-full bg-transparent px-4 transition-colors duration-200 w-full',
+            visible && 'bg-white/80 dark:bg-neutral-950/80',
+          )}
+        >
+          <div className="py-4 flex justify-between items-center">
+            <Link href="/" className="relative z-20">
+              <Logo loading="eager" priority="high" className="invert dark:invert-0" />
+            </Link>
+            <HeaderNav data={data} />
+          </div>
+        </motion.header>
+      </motion.div>
     </>
   )
 }
