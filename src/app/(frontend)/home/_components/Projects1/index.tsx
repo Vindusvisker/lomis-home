@@ -218,24 +218,24 @@ const Carousel_006 = ({
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
                 {/* Logo at top left */}
-                <div className="absolute top-6 left-6 bg-white/90 backdrop-blur-sm rounded-2xl p-3 flex items-center gap-2">
-                  <img src={img.logo} alt={`${img.title} logo`} className="w-8 h-8 object-contain" />
+                <div className="absolute top-2 left-2 sm:top-4 sm:left-4 md:top-6 md:left-6 bg-white/90 backdrop-blur-sm rounded-lg sm:rounded-xl md:rounded-2xl p-1.5 sm:p-2 md:p-3 flex items-center gap-2">
+                  <img src={img.logo} alt={`${img.title} logo`} className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 object-contain" />
                 </div>
 
                 {/* + icon at top right */}
-                <button className="absolute top-6 right-6 bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors rounded-full p-2">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <button className="absolute top-2 right-2 sm:top-4 sm:right-4 md:top-6 md:right-6 bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors rounded-full p-1.5 sm:p-2">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="sm:w-5 sm:h-5 md:w-6 md:h-6">
                     <line x1="12" y1="5" x2="12" y2="19"></line>
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                   </svg>
                 </button>
 
                 {/* Tags at bottom */}
-                <div className="absolute bottom-6 left-6 right-6 flex flex-wrap gap-2">
+                <div className="absolute bottom-2 left-2 right-2 sm:bottom-4 sm:left-4 sm:right-4 md:bottom-6 md:left-6 md:right-6 flex flex-wrap gap-1 sm:gap-1.5 md:gap-2">
                   {img.tags.map((tag, tagIndex) => (
                     <span
                       key={tagIndex}
-                      className="px-3 py-1 bg-white/20 backdrop-blur-sm text-white text-sm rounded-full"
+                      className="px-2 py-0.5 sm:px-2.5 sm:py-1 md:px-3 md:py-1 bg-white/20 backdrop-blur-sm text-white text-xs sm:text-sm rounded-full"
                     >
                       {tag}
                     </span>

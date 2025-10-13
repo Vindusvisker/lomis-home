@@ -72,7 +72,7 @@ export default function HeroSection() {
                 </TooltipTrigger>
                 <TooltipContent
                   side="bottom"
-                  className="max-w-xs bg-white text-black p-4 rounded-lg shadow-lg border-none z-50"
+                  className="max-w-xs bg-white text-black p-4 rounded-2xl shadow-lg border-none z-50"
                 >
                   <p className="mb-2 text-sm">
                     &quot;It&apos;s great to have a good sense of where my money is going
@@ -103,7 +103,7 @@ export default function HeroSection() {
                 </TooltipTrigger>
                 <TooltipContent
                   side="bottom"
-                  className="max-w-xs bg-white text-black p-4 rounded-lg shadow-lg border-none z-50"
+                  className="max-w-xs bg-white text-black p-4 rounded-2xl shadow-lg border-none z-50"
                 >
                   <p className="mb-2 text-sm">
                     &quot;It&apos;s great to have a good sense of where my money is going
@@ -120,7 +120,7 @@ export default function HeroSection() {
             manage compensation
           </h1>
         </div>
-        <div className="sm:flex grid grid-cols-2 gap-8 bg-neutral-100 mt-8 w-full mx-auto px-8 py-6 border rounded-md border-neutral-200">
+        <div className="sm:flex grid grid-cols-2 gap-8 bg-neutral-100 mt-8 w-full mx-auto px-8 py-6 border rounded-2xl border-neutral-200">
           {stats.map((stat, index) => (
             <div
               key={stat?.label}

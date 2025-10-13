@@ -57,7 +57,7 @@ const Feature1 = () => {
           animationNum={0}
           timelineRef={featuresRef}
           customVariants={revealVariants}
-          className="sm:col-span-6 flex flex-col items-center justify-center overflow-hidden relative w-full border border-neutral-200 bg-gradient-to-b from-neutral-100 rounded-lg h-[450px]"
+          className="sm:col-span-6 flex flex-col items-center justify-center overflow-hidden relative w-full border border-neutral-200 bg-gradient-to-b from-neutral-100 rounded-2xl h-[450px]"
         >
           <motion.div
             className="h-20 w-20 font-semibold bg-neutral-100 rounded-full shadow-[inset_3px_4px_5px_0px_rgba(183,183,183,0.5),inset_-2px_-2px_5px_0px_rgba(255,255,255,0.5)] grid place-items-center"
@@ -173,7 +173,7 @@ const Feature1 = () => {
           animationNum={1}
           timelineRef={featuresRef}
           customVariants={revealVariants}
-          className="sm:col-span-6 border border-neutral-200 rounded-lg p-4 group flex flex-col justify-between gap-5"
+          className="sm:col-span-6 border border-neutral-200 rounded-2xl p-4 group flex flex-col justify-between gap-5"
         >
           <article>
             <motion.h1
@@ -269,7 +269,7 @@ const Feature1 = () => {
           animationNum={2}
           timelineRef={featuresRef}
           customVariants={revealVariants}
-          className="sm:col-span-7 relative border border-neutral-200 p-4 rounded-xl overflow-hidden"
+          className="sm:col-span-7 relative border border-neutral-200 p-4 rounded-2xl overflow-hidden"
         >
           <article className="w-full bg-gradient-to-t font-helvetica from-white via-white to-transparent">
             <h3 className="px-1 pt-1 text-black text-2xl font-medium">
@@ -352,7 +352,7 @@ const Feature1 = () => {
           animationNum={3}
           timelineRef={featuresRef}
           customVariants={revealVariants}
-          className="sm:col-span-5 relative rounded-xl overflow-hidden border border-neutral-200"
+          className="sm:col-span-5 relative rounded-2xl overflow-hidden border border-neutral-200"
         >
           <div className="relative h-[450px] w-full grid place-content-center">
             <motion.svg
