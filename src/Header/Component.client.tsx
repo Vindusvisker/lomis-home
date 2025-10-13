@@ -7,6 +7,7 @@ import { motion, useScroll, useMotionValueEvent } from 'motion/react'
 import { cn } from '@/utilities/ui'
 
 import type { Header } from '@/payload-types'
+import type { NavPost } from './Component'
 
 import { Logo } from '@/components/Logo/Logo'
 import { HeaderNav } from './Nav'
@@ -15,9 +16,11 @@ import { ArrowUpRight } from 'lucide-react'
 
 interface HeaderClientProps {
   data: Header
+  posts: NavPost[]
+  projects: NavPost[]
 }
 
-export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
+export const HeaderClient: React.FC<HeaderClientProps> = ({ data, posts, projects }) => {
   /* Storing the value in a useState to avoid hydration errors */
   const [theme, setTheme] = useState<string | null>(null)
   const { headerTheme, setHeaderTheme } = useHeaderTheme()
@@ -106,7 +109,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
             <Link href="/" className="relative z-20">
               <Logo loading="eager" priority="high" className="invert dark:invert-0" />
             </Link>
-            <HeaderNav data={data} />
+            <HeaderNav data={data} posts={posts} projects={projects} />
           </div>
         </motion.header>
       </motion.div>
