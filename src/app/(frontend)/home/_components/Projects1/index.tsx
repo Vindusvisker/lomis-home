@@ -4,6 +4,7 @@ import Autoplay from "embla-carousel-autoplay";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import React, { useEffect, useState, useRef } from "react";
+import { useRouter } from "next/navigation";
 
 import { cn } from "@/utilities/ui";
 import { TimelineContent } from "@/components/ui/timeline-animation";
@@ -41,6 +42,7 @@ const Projects1 = () => {
       title: "Block Reader",
       logo: "projects/logos/block-reader.png",
       tags: ["Technology", "AI", "Enterprise"],
+      href: "/posts/block-reader",
     },
     {
       src: "/projects/project-2.jpg",
@@ -48,6 +50,7 @@ const Projects1 = () => {
       title: "Forest Fungi",
       logo: "projects/logos/forest-fungi.png",
       tags: ["Nature", "Research", "Science"],
+      href: "/posts/forest-fungi",
     },
     {
       src: "/projects/project-3.jpg",
@@ -55,6 +58,7 @@ const Projects1 = () => {
       title: "Golden Dusk",
       logo: " projects/logos/golden-dusk.png",
       tags: ["Photography", "Art", "Design"],
+      href: "/posts/golden-dusk",
     },
     {
       src: "/projects/project-4.jpg",
@@ -62,6 +66,7 @@ const Projects1 = () => {
       title: "Silent Peaks",
       logo: "/logos/silent-peaks.png",
       tags: ["Travel", "Adventure", "Outdoor"],
+      href: "/posts/silent-peaks",
     },
     {
       src: "/projects/project-5.jpg",
@@ -69,6 +74,7 @@ const Projects1 = () => {
       title: "Emerald Woods",
       logo: "projects/logos/emerald-woods.png",
       tags: ["Environment", "Sustainability", "Green"],
+      href: "/posts/emerald-woods",
     },
     {
       src: "/projects/project-6.jpg",
@@ -76,6 +82,7 @@ const Projects1 = () => {
       title: "Falling Mist",
       logo: "projects/logos/falling-mist.png",
       tags: ["Weather", "Climate", "Technology"],
+      href: "/posts/falling-mist",
     },
     {
       src: "/projects/project-7.jpg",
@@ -83,6 +90,7 @@ const Projects1 = () => {
       title: "Midnight Veil",
       logo: "projects/logos/midnight-veil.png",
       tags: ["Night", "Mystery", "Design"],
+      href: "/posts/midnight-veil",
     },
     {
       src: "/projects/project-8.jpg",
@@ -90,6 +98,7 @@ const Projects1 = () => {
       title: "Azure Ridge",
       logo: "projects/logos/azure-ridge.png",
       tags: ["Mountains", "Exploration", "Travel"],
+      href: "/posts/azure-ridge",
     },
     {
       src: "/projects/project-9.jpg",
@@ -97,6 +106,7 @@ const Projects1 = () => {
       title: "Cloud Summit",
       logo: "projects/logos/cloud-summit.png",
       tags: ["Cloud", "Technology", "Innovation"],
+      href: "/posts/cloud-summit",
     },
   ];
   return (
@@ -145,7 +155,7 @@ const Projects1 = () => {
 };
 
 interface Carousel_006Props {
-  images: { src: string; alt: string; title: string; logo: string; tags: string[] }[];
+  images: { src: string; alt: string; title: string; logo: string; tags: string[]; href: string }[];
   className?: string;
   autoplay?: boolean;
   loop?: boolean;
@@ -163,6 +173,7 @@ const Carousel_006 = ({
 }: Carousel_006Props) => {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
+  const router = useRouter();
 
   useEffect(() => {
     if (!api) return;
@@ -209,12 +220,27 @@ const Carousel_006 = ({
               }}
               className="h-full w-full overflow-hidden rounded-3xl"
             >
-              <div className="relative h-full w-full border">
+              <div
+                className={cn(
+                  "relative h-full w-full border",
+                  current === index && "cursor-pointer"
+                )}
+                onClick={() => {
+                  if (current === index) {
+                    router.push(img.href);
+                  }
+                }}
+              >
                 <img
                   src={img.src}
                   alt={img.alt}
                   className="h-full w-full scale-105 object-cover"
                 />
+                {/* Dark overlay when in middle */}
+                <div className={cn(
+                  "absolute inset-0 bg-black transition-opacity duration-300",
+                  current === index ? "opacity-30" : "opacity-0"
+                )} />
                 {/* Gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
