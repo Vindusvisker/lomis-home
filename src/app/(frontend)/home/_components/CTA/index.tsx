@@ -12,8 +12,8 @@ function CTA() {
       opacity: 1,
       filter: "blur(0px)",
       transition: {
-        delay: i * 0.4,
-        duration: 0.5,
+        delay: i * 0.2,
+        duration: 0.3,
       },
     }),
     hidden: {

@@ -24,8 +24,8 @@ const Projects1 = () => {
       opacity: 1,
       filter: "blur(0px)",
       transition: {
-        delay: i * 0.4,
-        duration: 0.5,
+        delay: i * 0.2,
+        duration: 0.3,
       },
     }),
     hidden: {
@@ -133,7 +133,7 @@ const Projects1 = () => {
       >
         <Carousel_006
           images={images}
-          className="max-w-screen-2xl"
+          className="w-full"
           loop={true}
           showNavigation={true}
           showPagination={true}
@@ -195,7 +195,8 @@ const Carousel_006 = ({
         {images.map((img, index) => (
           <CarouselItem
             key={index}
-            className="relative flex h-[81.5%] w-full basis-[73%] items-center justify-center sm:basis-[50%] md:basis-[30%] lg:basis-[25%] xl:basis-[21%]"
+            className="relative flex h-[81.5%] w-full basis-[73%] items-center justify-center sm:basis-[50%] md:basis-[30%] lg:basis-[25%] xl:basis-[21%] cursor-pointer"
+            onClick={() => api?.scrollTo(index)}
           >
             <motion.div
               initial={false}
@@ -259,22 +260,22 @@ const Carousel_006 = ({
       </CarouselContent>
 
       {showNavigation && (
-        <div className="absolute -bottom-4 right-0 flex w-full items-center justify-between gap-2 px-4">
+        <>
           <button
             aria-label="Previous slide"
             onClick={() => api?.scrollPrev()}
-            className="rounded-full bg-black/10 p-2"
+            className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-black/10 p-3 hover:bg-black/20 transition-colors"
           >
-            <ChevronLeft className="text-white" />
+            <ChevronLeft className="text-white" size={28} />
           </button>
           <button
             aria-label="Next slide"
             onClick={() => api?.scrollNext()}
-            className="rounded-full bg-black/10 p-2"
+            className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-black/10 p-3 hover:bg-black/20 transition-colors"
           >
-            <ChevronRight className="text-white" />
+            <ChevronRight className="text-white" size={28} />
           </button>
-        </div>
+        </>
       )}
 
       {showPagination && (

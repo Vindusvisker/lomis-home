@@ -12,8 +12,8 @@ export default function About() {
       opacity: 1,
       filter: "blur(0px)",
       transition: {
-        delay: i * 0.4,
-        duration: 0.5,
+        delay: i * 0.1,
+        duration: 0.2,
       },
     }),
     hidden: {
@@ -27,8 +27,8 @@ export default function About() {
       opacity: 1,
       filter: "blur(0px)",
       transition: {
-        delay: i * 0.4,
-        duration: 0.5,
+        delay: i * 0.1,
+        duration: 0.2,
       },
     }),
     hidden: {
