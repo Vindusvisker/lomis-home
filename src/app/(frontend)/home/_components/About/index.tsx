@@ -1,6 +1,6 @@
 "use client";
 import { TimelineContent } from "@/components/ui/timeline-animation";
-import VerticalCutReveal from "./vertical-cut-reveal";
+import VerticalCutReveal from "../../../../../components/ui/vertical-cut-reveal";
 import { ArrowRight } from "lucide-react";
 import { useRef } from "react";
 

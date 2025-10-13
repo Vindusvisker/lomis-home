@@ -1,6 +1,6 @@
 'use client'
 import React from 'react'
-import { Hero, Projects1, Feature1, About } from './_components'
+import { Hero, Projects1, Feature1, About, FAQ } from './_components'
 import { Poppins } from 'next/font/google'
 import { useTheme } from '@/providers/Theme'
 
@@ -19,6 +19,7 @@ export default function HomePage() {
       <Feature1 />
       <Projects1 />
       <About />
+      <FAQ />
     </div>
   )
 }

@@ -80,12 +80,13 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, posts, project
           strokeWidth={2}
         />
       </Banner>
-      <motion.div
+      <div
         ref={ref}
         className="sticky inset-x-0 top-0 z-[90] w-full"
         {...(theme ? { 'data-theme': theme } : {})}
       >
         <motion.header
+          initial={false}
           animate={{
             backdropFilter: visible ? 'blur(10px)' : 'none',
             boxShadow: visible
@@ -112,7 +113,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, posts, project
             <HeaderNav data={data} posts={posts} projects={projects} />
           </div>
         </motion.header>
-      </motion.div>
+      </div>
     </>
   )
 }

@@ -21,29 +21,29 @@ export default function HeroSection() {
       percentage: "80%",
       label: "manual payment tasks",
       isIncrease: false,
-      logo: "/customer/netflix.png",
+      logo: "projects/logos/logo-1.jpg",
     },
     {
       percentage: "30%",
       label: "international fees",
       isIncrease: false,
-      logo: "/customer/vercel.png",
+      logo: "projects/logos/logo-2.jpg",
     },
     {
       percentage: "25%",
       label: "payment reconciliation",
       isIncrease: false,
-      logo: "/customer/amazon.png",
+      logo: "projects/logos/logo-3.jpg",
     },
     {
       percentage: "$100K",
       label: "saved per year",
       isIncrease: true,
-      logo: "/customer/alibaba.png",
+      logo: "projects/logos/logo-4.jpg",
     },
   ];
   return (
-    <div className="bg-background grid place-content-center pb-36 px-4 md:px-8 lg:px-16 relative">
+    <div className="bg-background grid place-content-center pb-36 pt-36 px-4 md:px-8 lg:px-16 relative">
       <div className="max-w-6xl mx-auto">
         {/* Community Badge */}
         <div className="flex justify-center mb-8">
