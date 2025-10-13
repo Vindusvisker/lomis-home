@@ -107,7 +107,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, posts, project
         >
           <div className="py-2 lg:py-4 flex justify-between items-center">
             <Link href="/" className="relative z-20">
-              <Logo loading="eager" priority="high" className="invert dark:invert-0 scale-75 lg:scale-100" />
+              <Logo loading="eager" priority="high" className="scale-75 lg:scale-100" />
             </Link>
             <HeaderNav data={data} posts={posts} projects={projects} />
           </div>
