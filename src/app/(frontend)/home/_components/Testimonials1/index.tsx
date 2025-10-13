@@ -18,51 +18,52 @@ export default function HeroSection() {
 
   const stats: StatItem[] = [
     {
-      percentage: "80%",
-      label: "manual payment tasks",
-      isIncrease: false,
+      percentage: "85%",
+      label: "tid spart på oppsett og vedlikehold",
+      isIncrease: true,
       logo: "projects/logos/logo-1.jpg",
     },
     {
-      percentage: "30%",
-      label: "international fees",
-      isIncrease: false,
+      percentage: "70%",
+      label: "lavere kostnader enn tradisjonelle web-byråer",
+      isIncrease: true,
       logo: "projects/logos/logo-2.jpg",
     },
     {
-      percentage: "25%",
-      label: "payment reconciliation",
-      isIncrease: false,
+      percentage: "60%",
+      label: "flere kunder gjennom en oppdatert nettside",
+      isIncrease: true,
       logo: "projects/logos/logo-3.jpg",
     },
     {
-      percentage: "$100K",
-      label: "saved per year",
+      percentage: "100%",
+      label: "hosting, drift og support inkludert",
       isIncrease: true,
       logo: "projects/logos/logo-4.jpg",
     },
+    
   ];
   return (
     <div className="bg-background grid place-content-center pb-36 pt-36 px-4 md:px-8 lg:px-16 relative">
       <div className="max-w-6xl mx-auto">
         {/* Community Badge */}
         <div className="flex justify-center mb-8">
-          <div className="bg-[#f1efec] px-4 py-1 rounded-full text-xs uppercase tracking-wider font-medium">
-            Our Community
+          <div className="bg-[#f1efec] px-4 py-1 rounded-full text-s uppercase tracking-wider font-medium">
+          🤝 1 gratis feature ved oppstart
           </div>
         </div>
 
         {/* Main Heading with Images */}
         <div className="text-center max-w-screen-xl mx-auto relative text-neutral-900">
           <h1 className="text-2xl md:text-3xl lg:text-5xl font-semibold  leading-tight">
-            We make it easy for <br className="sm:hidden" />
+          Vi gjør det enkelt for <br className="sm:hidden" />
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <div className="inline-block mx-2 align-middle relative">
                     <div className="relative overflow-hidden sm:w-16 w-12 h-12 origin-center transition-all duration-300 md:hover:w-36 hover:h-24 rounded-full border-2 border-white">
                       <img
-                        src="/people/aam1.png"
+                        src="/people/aam1.jpg"
                         alt="Person smiling"
                         className="object-cover w-full h-full"
                         style={{ objectPosition: "center" }}
@@ -83,12 +84,11 @@ export default function HeroSection() {
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
-            companies and
+            små bedrifter å få en profesjonell nettside raskt, rimelig
           </h1>
 
           <h1 className="text-2xl md:text-3xl lg:text-5xl font-bold  leading-tight">
-            and their
-            <TooltipProvider>
+          <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <div className="inline-block mx-2 align-middle">
@@ -114,10 +114,7 @@ export default function HeroSection() {
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
-            employees to contribute and
-          </h1>
-          <h1 className="text-2xl md:text-3xl lg:text-5xl font-bold text-[#333333] leading-tight">
-            manage compensation
+          og uten hodebry.
           </h1>
         </div>
         <div className="sm:flex grid grid-cols-2 gap-8 bg-neutral-100 mt-8 w-full mx-auto px-8 py-6 border rounded-2xl border-neutral-200">
