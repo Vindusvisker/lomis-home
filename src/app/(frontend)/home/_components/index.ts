@@ -1,0 +1,5 @@
+export { default as Hero } from './Hero'
+export { About } from './About'
+export { Projects1 } from './Projects1'
+export { default as Feature1 } from './Feature1'
+export { default as CTA } from './CTA'
