@@ -36,7 +36,7 @@ const Feature1 = () => {
           customVariants={revealVariants}
           className="md:text-5xl sm:text-4xl text-3xl font-medium"
         >
-          Smarter Features, Built for You
+          Smartere funksjoner, bygget for deg
         </TimelineContent>
         <TimelineContent
           as="p"
@@ -45,9 +45,8 @@ const Feature1 = () => {
           customVariants={revealVariants}
           className="text-gray-600 sm:text-base text-sm sm:w-[70%] w-full mx-auto"
         >
-          Discover the tools that elevate your experience—AI-powered insights,
-          real-time user states, flexible memberships, instant chat, and
-          intuitive visual reporting.
+          Oppdag verktøyene som gjør det enkelt å eie en nettside, ferdig oppsatt, fleksibel å bruke og alltid oppdatert.
+
         </TimelineContent>
       </article>
       <div className="sm:grid sm:grid-cols-12 gap-4 sm:space-y-0 space-y-4">
@@ -158,11 +157,10 @@ const Feature1 = () => {
 
           <article className="absolute right-0 bottom-0 left-0 w-full bg-gradient-to-t from-white via-white to-transparent p-6 pt-[100px]">
             <h3 className="px-1 pt-1 text-black text-2xl font-medium">
-              Connecting the Dots
+            Vi kobler sammen alt du trenger
             </h3>
             <p className="mt-1 px-1 pb-1 font-normal text-gray-600 text-sm w-full">
-              This component displays an interactive stack of cards with smooth
-              hover animations, gradients, and blur effects.
+            Vi setter opp kontaktskjema, booking, kart og nyhetsbrev, slik at nettsiden din blir et effektivt verktøy i hverdagen.
             </p>
           </article>
         </TimelineContent>
@@ -182,7 +180,7 @@ const Feature1 = () => {
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 1.8, duration: 0.5 }}
             >
-              AI-Porwered Insights
+              Bli funnet på Google
             </motion.h1>
             <motion.p
               className="lg:text-sm text-xs text-gray-600"
@@ -190,8 +188,7 @@ const Feature1 = () => {
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 2.0, duration: 0.5 }}
             >
-              Identify themes, find anomalies and unlock your own anaylyses over
-              your valuable conversations.
+              Med strukturert innhold og innebygd SEO får du en nettside som Google liker, og som hjelper deg å vinne flere besøk.
             </motion.p>
           </article>
 
@@ -207,7 +204,7 @@ const Feature1 = () => {
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 2.4, duration: 0.5 }}
             >
-              <h1 className="text-2xl capitalize font-medium">Stock Values</h1>
+              <h1 className="text-2xl capitalize font-medium">SEO</h1>
               <div className="text-end">
                 <motion.span
                   className="text-xl font-semibold flex gap-2 items-center"
@@ -227,7 +224,7 @@ const Feature1 = () => {
                     />
                   </motion.div>
                 </motion.span>
-                <span className="text-xl block">Monthly</span>
+                <span className="text-xl block">Flere besøkende</span>
               </div>
             </motion.div>
 
@@ -273,42 +270,42 @@ const Feature1 = () => {
         >
           <article className="w-full bg-gradient-to-t font-helvetica from-white via-white to-transparent">
             <h3 className="px-1 pt-1 text-black text-2xl font-medium">
-              Visual Ranking
+             Stå sterkere på nett
             </h3>
             <p className="mt-1 px-1 pb-1 font-normal text-gray-600 text-sm w-full">
-              This component displays an interactive stack of cards with smooth
-              hover animations, gradients, and blur effects.
+            En moderne nettside gjør deg mer synlig uansett hvor kundene dine leter! enten det er Google, Facebook eller andre kanaler. 
+            Vi hjelper deg å gi et profesjonelt førsteinntrykk som leder flere til bedriften din.
             </p>
           </article>
           <div className="relative space-y-4 pt-6">
             {[
               {
-                width: "70%",
+                width: "60%",
                 color: "#02cd49",
                 borderColor: "border-green-500",
-                percentage: "30%",
+                percentage: "40%",
                 platform: "Google",
               },
               {
-                width: "50%",
+                width: "80%",
                 color: "#094aec",
                 borderColor: "border-blue-500",
                 percentage: "20%",
-                platform: "Facebook",
+                platform: "Anbefalinger",
               },
               {
-                width: "30%",
+                width: "70%",
                 color: "#343434",
                 borderColor: "border-neutral-900",
-                percentage: "10%",
-                platform: "Twitter",
+                percentage: "30%",
+                platform: "Sosiale Medier",
               },
               {
-                width: "80%",
+                width: "90%",
                 color: "#ff0000",
                 borderColor: "border-red-500",
-                percentage: "40%",
-                platform: "Youtube",
+                percentage: "10%",
+                platform: "Annet",
               },
             ].map((item, i) => (
               <motion.div
@@ -395,11 +392,11 @@ const Feature1 = () => {
           </div>
           <article className="absolute right-0 top-0 left-0 w-full bg-gradient-to-b from-white via-white to-transparent p-6 pb-[100px]">
             <h3 className="px-1 pt-1 text-black text-2xl font-medium">
-              Syncronized Chat
+             Alltid tilgjengelig support
             </h3>
             <p className="mt-1 px-1 pb-1 font-normal text-gray-600 text-sm w-full">
-              This component displays an interactive stack of cards with smooth
-              hover animations, gradients, and blur effects.
+            Drift, hosting og sikkerhet er inkludert i prisen. 
+            Du får én time gratis support hver måned, og rask hjelp hvis noe oppstår, så slipper du å bekymre deg for teknikken.
             </p>
           </article>
         </TimelineContent>
