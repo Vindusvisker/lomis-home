@@ -48,7 +48,7 @@ function CTA() {
         >
         <div className="w-full mx-auto py-20 relative">
           {/* Full-width marquee background behind card */}
-          <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-screen pointer-events-none opacity-75 z-0">
+          <div className="absolute top-[45%] -translate-y-1/2 left-1/2 -translate-x-1/2 w-screen pointer-events-none opacity-75 z-0">
             <Marquee pauseOnHover className="[--duration:40s]">
               {projectImages.map((image, idx) => (
                 <img
@@ -62,8 +62,8 @@ function CTA() {
           </div>
 
           {/* Card on top of marquee */}
-          <div className="w-full bg-card/90 backdrop-blur-md border border-border rounded-3xl relative z-10">
-            <div className="flex lg:flex-row flex-col lg:items-center lg:justify-between lg:gap-0 gap-8 py-14 px-12">
+          <div className="w-full bg-card/90 backdrop-blur-md border border-border rounded-3xl relative z-10 scale-110">
+            <div className="flex lg:flex-row flex-col lg:items-center lg:justify-between lg:gap-0 gap-8 py-16 px-14">
               <div className="flex items-center gap-0">
                 {/* Left side - Avatar and You label */}
                 <div className="flex items-center gap-6">
