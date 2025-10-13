@@ -2,6 +2,7 @@
 
 import { TimelineContent } from "@/components/ui/timeline-animation";
 import { useRef } from "react";
+import Marquee from "@/components/ui/marquee";
 
 function CTA() {
   const ctaRef = useRef<HTMLDivElement>(null);
@@ -23,18 +24,45 @@ function CTA() {
     },
   };
 
+  const projectImages = [
+    { src: "/projects/project-1.jpg", alt: "Block Reader" },
+    { src: "/projects/project-2.jpg", alt: "Forest Fungi" },
+    { src: "/projects/project-3.jpg", alt: "Golden Dusk" },
+    { src: "/projects/project-4.jpg", alt: "Silent Peaks" },
+    { src: "/projects/project-5.jpg", alt: "Emerald Woods" },
+    { src: "/projects/project-6.jpg", alt: "Falling Mist" },
+    { src: "/projects/project-7.jpg", alt: "Midnight Veil" },
+    { src: "/projects/project-8.jpg", alt: "Azure Ridge" },
+    { src: "/projects/project-9.jpg", alt: "Cloud Summit" },
+  ];
+
   return (
     <>
-      <div className="h-full w-full rounded-2xl my-20 max-w-6xl mx-auto text-foreground px-12" ref={ctaRef}>
+      <div className="h-full w-full rounded-2xl my-20 text-foreground overflow-hidden relative" ref={ctaRef}>
         <TimelineContent
           as="div"
           animationNum={1}
           timelineRef={ctaRef}
           customVariants={revealVariants}
-          className="w-full mx-auto py-20"
+          className="w-full mx-auto py-20 max-w-6xl px-12 relative"
         >
-        <div className="w-full mx-auto py-20">
-          <div className="w-full bg-card border border-border rounded-3xl relative">
+        <div className="w-full mx-auto py-20 relative">
+          {/* Full-width marquee background behind card */}
+          <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-screen pointer-events-none opacity-75 z-0">
+            <Marquee pauseOnHover className="[--duration:40s]">
+              {projectImages.map((image, idx) => (
+                <img
+                  key={idx}
+                  src={image.src}
+                  alt={image.alt}
+                  className="h-40 w-60 rounded-2xl object-cover"
+                />
+              ))}
+            </Marquee>
+          </div>
+
+          {/* Card on top of marquee */}
+          <div className="w-full bg-card/90 backdrop-blur-md border border-border rounded-3xl relative z-10">
             <div className="flex lg:flex-row flex-col lg:items-center lg:justify-between lg:gap-0 gap-8 py-14 px-12">
               <div className="flex items-center gap-0">
                 {/* Left side - Avatar and You label */}
