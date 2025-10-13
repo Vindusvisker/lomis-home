@@ -14,6 +14,19 @@ export const revalidate = 600
 export default async function Page() {
   const payload = await getPayload({ config: configPromise })
 
+  // Get the "Projects" category to exclude it
+  const projectsCategory = await payload.find({
+    collection: 'categories',
+    where: {
+      slug: {
+        equals: 'projects',
+      },
+    },
+    limit: 1,
+  })
+
+  const projectsCategoryId = projectsCategory.docs[0]?.id
+
   const posts = await payload.find({
     collection: 'posts',
     depth: 1,
@@ -25,6 +38,13 @@ export default async function Page() {
       categories: true,
       meta: true,
     },
+    where: projectsCategoryId
+      ? {
+          categories: {
+            not_in: [projectsCategoryId],
+          },
+        }
+      : {},
   })
 
   return (

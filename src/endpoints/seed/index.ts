@@ -5,10 +5,12 @@ import { contact as contactPageData } from './contact-page'
 import { home } from './home'
 import { image1 } from './image-1'
 import { image2 } from './image-2'
+import { image3 } from './image-3'
 import { imageHero1 } from './image-hero-1'
 import { post1 } from './post-1'
 import { post2 } from './post-2'
 import { post3 } from './post-3'
+import { project1 } from './project-1'
 
 const collections: CollectionSlug[] = [
   'categories',
@@ -22,7 +24,7 @@ const collections: CollectionSlug[] = [
 
 const globals: GlobalSlug[] = ['header', 'footer']
 
-const categories = ['Technology', 'News', 'Finance', 'Design', 'Software', 'Engineering']
+const categories = ['Projects', 'Technology', 'News', 'Finance', 'Design', 'Software', 'Engineering']
 
 // Next.js revalidation errors are normal when seeding the database without a server running
 // i.e. running `yarn seed` locally instead of using the admin UI within an active app
@@ -98,7 +100,7 @@ export const seed = async ({
     ),
   ])
 
-  const [demoAuthor, image1Doc, image2Doc, image3Doc, imageHomeDoc] = await Promise.all([
+  const [demoAuthor, image1Doc, image2Doc, image3Doc, imageHomeDoc, categoriesDocs] = await Promise.all([
     payload.create({
       collection: 'users',
       data: {
@@ -119,7 +121,7 @@ export const seed = async ({
     }),
     payload.create({
       collection: 'media',
-      data: image2,
+      data: image3,
       file: image3Buffer,
     }),
     payload.create({
@@ -127,16 +129,21 @@ export const seed = async ({
       data: imageHero1,
       file: hero1Buffer,
     }),
-    categories.map((category) =>
-      payload.create({
-        collection: 'categories',
-        data: {
-          title: category,
-          slug: category,
-        },
-      }),
+    Promise.all(
+      categories.map((category) =>
+        payload.create({
+          collection: 'categories',
+          data: {
+            title: category,
+            slug: category.toLowerCase(),
+          },
+        }),
+      ),
     ),
   ])
+
+  // Get the Projects category ID
+  const projectsCategory = categoriesDocs.find((cat) => cat.slug === 'projects')
 
   payload.logger.info(`— Seeding posts...`)
 
@@ -169,6 +176,22 @@ export const seed = async ({
     data: post3({ heroImage: image3Doc, blockImage: image1Doc, author: demoAuthor }),
   })
 
+  payload.logger.info(`— Seeding projects...`)
+
+  const project1Doc = await payload.create({
+    collection: 'posts',
+    depth: 0,
+    context: {
+      disableRevalidate: true,
+    },
+    data: project1({
+      heroImage: image2Doc,
+      blockImage: image3Doc,
+      author: demoAuthor,
+      projectsCategoryId: projectsCategory?.id || '',
+    }),
+  })
+
   // update each post with related posts
   await payload.update({
     id: post1Doc.id,
@@ -186,6 +209,13 @@ export const seed = async ({
   })
   await payload.update({
     id: post3Doc.id,
+    collection: 'posts',
+    data: {
+      relatedPosts: [post1Doc.id, post2Doc.id],
+    },
+  })
+  await payload.update({
+    id: project1Doc.id,
     collection: 'posts',
     data: {
       relatedPosts: [post1Doc.id, post2Doc.id],
@@ -225,7 +255,14 @@ export const seed = async ({
           {
             link: {
               type: 'custom',
-              label: 'Posts',
+              label: 'Projects',
+              url: '/projects',
+            },
+          },
+          {
+            link: {
+              type: 'custom',
+              label: 'Blog',
               url: '/posts',
             },
           },
