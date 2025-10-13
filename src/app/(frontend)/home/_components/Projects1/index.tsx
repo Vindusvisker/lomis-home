@@ -239,7 +239,7 @@ const Carousel_006 = ({
                 {/* Dark overlay when in middle */}
                 <div className={cn(
                   "absolute inset-0 bg-black transition-opacity duration-300",
-                  current === index ? "opacity-30" : "opacity-0"
+                  current === index ? "opacity-15" : "opacity-0"
                 )} />
                 {/* Gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -257,6 +257,23 @@ const Carousel_006 = ({
                   </svg>
                 </button>
 
+                {/* Title in center when active */}
+                <AnimatePresence mode="wait">
+                  {current === index && (
+                    <motion.div
+                      initial={{ opacity: 0, filter: "blur(10px)" }}
+                      animate={{ opacity: 1, filter: "blur(0px)" }}
+                      exit={{ opacity: 0, filter: "blur(10px)" }}
+                      transition={{ duration: 0.5 }}
+                      className="absolute inset-0 flex items-center justify-center pointer-events-none"
+                    >
+                      <h3 className="text-white text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight drop-shadow-lg">
+                        {img.title}
+                      </h3>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
                 {/* Tags at bottom */}
                 <div className="absolute bottom-2 left-2 right-2 sm:bottom-4 sm:left-4 sm:right-4 md:bottom-6 md:left-6 md:right-6 flex flex-wrap gap-1 sm:gap-1.5 md:gap-2">
                   {img.tags.map((tag, tagIndex) => (
@@ -270,18 +287,6 @@ const Carousel_006 = ({
                 </div>
               </div>
             </motion.div>
-            <AnimatePresence mode="wait">
-              {current === index && (
-                <motion.div
-                  initial={{ opacity: 0, filter: "blur(10px)" }}
-                  animate={{ opacity: 1, filter: "blur(0px)" }}
-                  transition={{ duration: 0.5 }}
-                  className="absolute bottom-0 left-2 flex h-[14%] w-full translate-y-full items-center justify-center p-2 text-center font-medium tracking-tight text-black/60"
-                >
-                  {img.title}
-                </motion.div>
-              )}
-            </AnimatePresence>
           </CarouselItem>
         ))}
       </CarouselContent>
