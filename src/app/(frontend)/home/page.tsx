@@ -1,6 +1,6 @@
 'use client'
 import React, { useEffect } from 'react'
-import { Hero, Projects1, Feature1, About, FAQ } from './_components'
+import { Hero, Projects1, Feature1, About } from './_components'
 import Pricing from './_components/Pricing'
 import { Poppins } from 'next/font/google'
 import { useTheme } from '@/providers/Theme'
@@ -26,7 +26,6 @@ export default function HomePage() {
       <Projects1 />
       <About />
       <Pricing />
-      <FAQ />
     </div>
   )
 }
