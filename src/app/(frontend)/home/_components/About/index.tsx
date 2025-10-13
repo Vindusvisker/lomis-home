@@ -1,7 +1,9 @@
 "use client";
 import { TimelineContent } from "@/components/ui/timeline-animation";
 import VerticalCutReveal from "../../../../../components/ui/vertical-cut-reveal";
+import WordAnimator from "@/components/ui/word-animator";
 import { ArrowRight } from "lucide-react";
+import { FaFacebook, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
 import { useRef } from "react";
 
 export default function About() {
@@ -51,7 +53,7 @@ export default function About() {
                 customVariants={revealVariants}
                 className="text-sm font-medium text-gray-600"
               >
-                WHO I AM
+                BAK NETT-STILLASET
               </TimelineContent>
             </div>
             <div className="flex gap-4">
@@ -63,9 +65,9 @@ export default function About() {
                 href="https://www.facebook.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="md:w-8 md:h-8 sm:w-6 w-5 sm:h-6 h-5 border border-gray-200 bg-gray-100  rounded-lg flex items-center justify-center  cursor-pointer"
+                className="md:w-10 md:h-10 w-8 h-8 border border-orange-200 bg-orange-50 hover:bg-orange-100 dark:bg-orange-950 dark:hover:bg-orange-900 rounded-lg flex items-center justify-center cursor-pointer transition-colors"
               >
-                <img src="facebook.svg" alt="fb" width={24} height={24} />
+                <FaFacebook className="md:w-5 md:h-5 w-4 h-4 text-orange-600 dark:text-orange-400" />
               </TimelineContent>
               <TimelineContent
                 as="a"
@@ -75,21 +77,21 @@ export default function About() {
                 href="https://www.instagram.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="md:w-8 md:h-8 sm:w-6 w-5 sm:h-6 h-5 border border-gray-200 bg-gray-100 rounded-lg flex items-center justify-center  cursor-pointer"
+                className="md:w-10 md:h-10 w-8 h-8 border border-orange-200 bg-orange-50 hover:bg-orange-100 dark:bg-orange-950 dark:hover:bg-orange-900 rounded-lg flex items-center justify-center cursor-pointer transition-colors"
               >
-                <img src="instagram.svg" alt="insta" width={24} height={24} />
+                <FaInstagram className="md:w-5 md:h-5 w-4 h-4 text-orange-600 dark:text-orange-400" />
               </TimelineContent>
               <TimelineContent
                 as="a"
                 animationNum={2}
                 timelineRef={heroRef}
                 customVariants={revealVariants}
-                href="https://www.linkedin.com/"
+                href="https://www.linkedin.com/in/marcus-ruud-25936a260/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="md:w-8 md:h-8 sm:w-6 w-5 sm:h-6 h-5 border border-gray-200 bg-gray-100 rounded-lg flex items-center justify-center  cursor-pointer"
+                className="md:w-10 md:h-10 w-8 h-8 border border-orange-200 bg-orange-50 hover:bg-orange-100 dark:bg-orange-950 dark:hover:bg-orange-900 rounded-lg flex items-center justify-center cursor-pointer transition-colors"
               >
-                <img src="linkedin.svg" alt="linkedin" width={24} height={24} />
+                <FaLinkedin className="md:w-5 md:h-5 w-4 h-4 text-orange-600 dark:text-orange-400" />
               </TimelineContent>
               <TimelineContent
                 as="a"
@@ -99,9 +101,9 @@ export default function About() {
                 href="https://www.youtube.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="md:w-8 md:h-8 sm:w-6 w-5 sm:h-6 h-5 border border-gray-200 bg-gray-100 rounded-lg flex items-center justify-center  cursor-pointer"
+                className="md:w-10 md:h-10 w-8 h-8 border border-orange-200 bg-orange-50 hover:bg-orange-100 dark:bg-orange-950 dark:hover:bg-orange-900 rounded-lg flex items-center justify-center cursor-pointer transition-colors"
               >
-                <img src="youtube.svg" alt="youtube" width={24} height={24} />
+                <FaYoutube className="md:w-5 md:h-5 w-4 h-4 text-orange-600 dark:text-orange-400" />
               </TimelineContent>
             </div>
           </div>
@@ -151,12 +153,12 @@ export default function About() {
             >
               <div className="flex items-center gap-2 mb-2 sm:text-base text-xs">
                 <span className="text-red-500 font-bold">10+</span>
-                <span className="text-gray-600">years of experience</span>
+                <span className="text-gray-600">prosjekter levert</span>
                 <span className="text-gray-300">|</span>
               </div>
               <div className="flex items-center gap-2 mb-2 sm:text-base text-xs">
-                <span className="text-red-500 font-bold">3 million</span>
-                <span className="text-gray-600">words</span>
+                <span className="text-red-500 font-bold">3 års</span>
+                <span className="text-gray-600">erfaring</span>
               </div>
             </TimelineContent>
             <div className="lg:absolute right-0 bottom-16 flex lg:flex-col flex-row-reverse lg:gap-0 gap-4">
@@ -167,19 +169,16 @@ export default function About() {
                 customVariants={revealVariants}
                 className="flex lg:text-4xl sm:text-3xl text-2xl items-center gap-2 mb-2"
               >
-                <span className="text-red-500 font-semibold">100+</span>
-                <span className="text-gray-600 uppercase">brands</span>
+                <span className="text-red-500 font-semibold">Marcus Ruud</span>
               </TimelineContent>
               <TimelineContent
                 as="div"
-                animationNum={7}
+                animationNum={13}
                 timelineRef={heroRef}
                 customVariants={revealVariants}
-                className="flex items-center gap-2 mb-2 sm:text-base text-xs"
+                className="text-gray-600 text-sm mb-8"
               >
-                <span className="text-red-500 font-bold">30%</span>
-                <span className="text-gray-600">higher engagement</span>
-                <span className="text-gray-300 lg:hidden block">|</span>
+                Fullstack Utvikler | Gründer
               </TimelineContent>
             </div>
           </div>
@@ -203,7 +202,7 @@ export default function About() {
                   delay: 3,
                 }}
               >
-                Crafting Words That Make a Difference.
+                Jeg bygger nettsider som gjør hverdagen enklere.
               </VerticalCutReveal>
             </h1>
 
@@ -219,12 +218,12 @@ export default function About() {
                 animationNum={10}
                 timelineRef={heroRef}
                 customVariants={revealVariants}
-                className="sm:text-base text-xs"
+                className="sm:text-lg text-base"
               >
-                <p className="leading-relaxed text-justify">
-                  My journey began as a passionate writer and evolved into a
-                  strategic copywriting career. I specialize in transforming
-                  ideas into compelling content that helps brands grow.
+                <p className="leading-relaxed text-gray-700">
+                Min reise startet med å utvikle <span className="font-semibold text-gray-900">digitale løsninger</span> for oppstartsbedrifter,
+                og i dag hjelper jeg <span className="font-semibold text-gray-900">små bedrifter</span> med å få <span className="font-bold bg-gradient-to-r from-red-500 to-orange-600 bg-clip-text text-transparent">profesjonelle nettsider</span>, samt større bedrifter med å utvikle <span className="font-semibold text-gray-900">enterprise software</span>!
+                Med <span className="font-bold text-red-500">Nett-Stillaset</span> har jeg laget en <span className="font-semibold text-gray-900">komplett plattform</span> som tar hånd om både <span className="font-semibold text-gray-900">oppsett</span>, <span className="font-semibold text-gray-900">drift</span> og <span className="font-semibold text-gray-900">support</span>.
                 </p>
               </TimelineContent>
               <TimelineContent
@@ -232,12 +231,12 @@ export default function About() {
                 animationNum={11}
                 timelineRef={heroRef}
                 customVariants={revealVariants}
-                className="sm:text-base text-xs"
+                className="sm:text-lg text-base"
               >
-                <p className="leading-relaxed text-justify">
-                  Every brand has a story, and I specialize in telling yours
-                  with clarity and impact. By blending creativity with strategy,
-                  I write content that resonates with audiences.
+                <p className="leading-relaxed text-gray-700">
+                Hver bedrift har <span className="font-semibold text-gray-900">unike behov</span>, og min styrke er å kombinere <span className="font-semibold text-gray-900">teknisk kompetanse</span> med <span className="font-semibold text-gray-900">forståelse for brukeren</span>.
+                Jeg bygger løsninger som ikke bare <span className="font-semibold text-gray-900">ser bra ut</span>, men som <span className="font-bold bg-gradient-to-r from-red-500 to-orange-600 bg-clip-text text-transparent">fungerer stabilt</span> og <span className="font-bold text-gray-900">skalerer</span> med bedriften din.
+                Når du samarbeider med meg, snakker du <span className="font-bold bg-gradient-to-r from-red-500 to-orange-600 bg-clip-text text-transparent">direkte med utvikleren</span>, <span className="font-semibold text-gray-900">ingen mellomledd</span>, ingen unødvendig ventetid.
                 </p>
               </TimelineContent>
             </TimelineContent>
@@ -247,33 +246,36 @@ export default function About() {
             <div className="text-right">
               <TimelineContent
                 as="div"
-                animationNum={12}
-                timelineRef={heroRef}
-                customVariants={revealVariants}
-                className="text-red-500 text-2xl font-bold mb-2"
-              >
-                SANGVI
-              </TimelineContent>
-              <TimelineContent
-                as="div"
-                animationNum={13}
-                timelineRef={heroRef}
-                customVariants={revealVariants}
-                className="text-gray-600 text-sm mb-8"
-              >
-                Copywriter | Content Strategist
-              </TimelineContent>
-
-              <TimelineContent
-                as="div"
                 animationNum={14}
                 timelineRef={heroRef}
                 customVariants={revealVariants}
                 className="mb-6"
               >
-                <p className="text-gray-900 font-medium mb-4">
-                  Ready to transform your brand&apos;s message into results?
-                </p>
+                <h2 className="text-gray-900 font-semibold mb-4 text-2xl sm:text-3xl md:text-4xl leading-tight">
+                  Klar for å få skreddersydd en
+                  <br />
+                  <span className="inline-flex items-center gap-2">
+                    <WordAnimator
+                      words={[
+                        "nettside",
+                        "bloggside",
+                        "landingsside",
+                        "bedriftsside",
+                        "dugnadsside",
+                        "portefølje",
+                        "foreningsside",
+                        "restaurantmeny",
+                        "håndverkerside",
+                        "booking-side",
+                        "nettavis"
+                      ]}
+                      duration={1.5}
+                      className="dark:bg-neutral-800 bg-gray-200"
+                    />
+                  </span>
+                  <br />
+                  uten hodebry?
+                </h2>
               </TimelineContent>
 
               <TimelineContent
@@ -281,9 +283,9 @@ export default function About() {
                 animationNum={15}
                 timelineRef={heroRef}
                 customVariants={revealVariants}
-                className="bg-neutral-900 hover:bg-neutral-950 shadow-lg shadow-neutral-900 border border-neutral-700 flex w-fit ml-auto gap-2 hover:gap-4 transition-all duration-300 ease-in-out text-white px-5 py-3 rounded-lg cursor-pointer font-semibold"
+                className="text-base font-medium h-12 px-6 rounded-xl text-white flex items-center gap-2 bg-gradient-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 transition-all shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 group w-fit ml-auto"
               >
-                LET&apos;S COLLABORATE <ArrowRight className="" />
+                La oss ta en prat <ArrowRight className="group-hover:translate-x-1 transition-transform" />
               </TimelineContent>
             </div>
           </div>

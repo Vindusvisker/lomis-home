@@ -1,6 +1,7 @@
 'use client'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Hero, Projects1, Feature1, About, FAQ } from './_components'
+import Pricing from './_components/Pricing'
 import { Poppins } from 'next/font/google'
 import { useTheme } from '@/providers/Theme'
 
@@ -11,14 +12,20 @@ const poppins = Poppins({
 })
 
 export default function HomePage() {
-  const { theme } = useTheme()
+  const { setTheme } = useTheme()
+
+  useEffect(() => {
+    // Force light theme on home page
+    setTheme('light')
+  }, [setTheme])
 
   return (
     <div className={poppins.className}>
-      <Hero localTheme={theme || 'light'} />
+      <Hero localTheme="light" />
       <Feature1 />
       <Projects1 />
       <About />
+      <Pricing />
       <FAQ />
     </div>
   )

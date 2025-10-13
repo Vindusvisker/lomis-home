@@ -18,45 +18,60 @@ type FAQItem = {
 
 const faqData: FAQItem[] = [
   {
-    question: "What services does your AI agency offer?",
+    question: "Hvorfor er abonnement en bedre løsning enn å betale et byrå én gang?",
     answer:
-      "We specialize in custom AI solutions including chatbots, predictive analytics, computer vision, NLP, and automation workflows tailored to your business needs.",
+      "Tradisjonelle byråer tar ofte 15-30 000 kr upfront for en nettside. Hos oss betaler du bare en lav månedspris, og alt er inkludert: oppsett, hosting, drift og support. Du slipper å bekymre deg for tekniske feil eller dyre oppdateringer, vi tar oss av alt fortløpende.",
   },
   {
-    question: "Can you integrate AI into our existing systems?",
+    question: "Kan jeg ikke bare lage en nettside selv?",
     answer:
-      "Absolutely! We offer seamless integration with CRMs, ERPs, databases, APIs, and other third-party tools your business relies on.",
+      "Jo, det kan du. Men de fleste småbedrifter har ikke tid eller lyst til å bruke titalls timer på å lære design, SEO, sikkerhet og drift. Med Nett-Stillaset får du en ferdig løsning på én uke, bygget med moderne teknologi og optimalisert fra start.",
   },
   {
-    question: "What if the AI model doesn't perform well?",
+    question: "Kan jeg tilpasse siden selv etter at den er satt opp?",
     answer:
-      "We conduct thorough testing and offer ongoing optimization post-launch. If something's off, we'll tweak it until it delivers results.",
+      "Ja! Du får et brukervennlig CMS (Payload) med guider og enkle moduler. Der kan du legge til bloggposter, oppdatere tekst og bilder selv helt uten tekniske kunnskaper. Trenger du større endringer, kan du kontakte oss for support eller nye features.",
   },
   {
-    question: "Do you provide documentation and training?",
+    question: "Hvilken plattform bygger dere nettsidene i?",
     answer:
-      "Yes, we provide clear documentation and offer team training to help you and your staff understand and make the most of the AI systems we implement.",
+      "Vi bruker moderne webteknologi (Next.js + Payload CMS) i stedet for WordPress og Elementor. Det betyr lynrask ytelse, bedre sikkerhet og fleksibilitet for fremtiden. Du får et system som er bygget for 2025, ikke 2010.",
   },
   {
-    question: "What's your pricing model?",
+    question: "Hva skjer hvis jeg trenger mer enn det som er inkludert?",
     answer:
-      "We offer flexible pricing based on project complexity and duration—ranging from fixed project fees to retainer and hourly models.",
+      "Én time support hver måned er inkludert. Hvis du trenger større endringer eller nye features, avtaler vi pris på forhånd (750–1500 kr/time avhengig av omfang). Du kan også få én gratis feature ved oppstart – som for eksempel en ekstra infoside, booking eller nyhetsbrev.",
   },
   {
-    question: "How do we get started?",
+    question: "Er det bindingstid på abonnementet?",
     answer:
-      "Just reach out via our contact form or email. We'll schedule a free consultation to understand your needs and propose the best AI strategy for you.",
+      "Nei, kun én måneds oppsigelse. Du betaler så lenge du ønsker å bruke løsningen. Hvis du ønsker å avslutte, kan du få med deg innhold og domene.",
   },
   {
-    question: "Do you offer support post-deployment?",
+    question: "Hvordan fungerer domenet?",
     answer:
-      "Yes, our partnership doesn't end after delivery. We offer maintenance plans, bug fixes, performance monitoring, and continuous updates.",
+      "Enten kan vi registrere domene for deg og håndtere alt det tekniske, eller så kan du beholde det selv og vi setter opp siden på ditt eksisterende domene. Du velger hva som passer best",
   },
   {
-    question: "Can we see previous case studies or demos?",
+    question: "Hvor lang tid tar det å få nettsiden ferdig?",
     answer:
-      "Definitely! We're happy to share relevant case studies and showcase live demos of our previous AI solutions, depending on NDA limitations.",
+      "Vanlig leveringstid er én uke. Vi setter opp en ferdig nettside basert på din bedrift, som vi kan tilpasse videre med farger, bilder og tekst.",
   },
+  {
+    question: "Hva koster det egentlig?",
+    answer:
+      "De første 3 månedene betaler du kun 150 kr/mnd. Etter det koster abonnementet 999 kr/mnd, og da er alt inkludert: hosting, drift, sikkerhet og support. Du kan også velge å betale kvartalsvis eller årlig.",
+  },
+  {
+    question: "Hva skiller dere fra byråer som Nettsmed?",
+    answer:
+      "Vi bygger ikke på WordPress eller Elementor. Vi har utviklet vårt eget moderne system som gir raskere sider, enklere drift og høyere sikkerhet. Hos oss snakker du direkte med utvikleren, ikke et mellomledd. Du får personlig service og et system som vokser med deg.",
+  },
+  {
+    question: "Hva skjer hvis jeg slutter å betale?",
+    answer:
+      "Slutter du å betale, avsluttes abonnementet og nettsiden tas ned. Domenet ditt får du beholde, og alt innholdet kan eksporteres slik at du eier tekst og bilder. Selve systemet (kode og plattform) er en del av tjenesten vår og følger ikke med videre.",
+  }
 ];
 
 export default function Faqs1() {
