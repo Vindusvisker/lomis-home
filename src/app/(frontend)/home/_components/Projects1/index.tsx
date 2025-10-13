@@ -109,9 +109,9 @@ const Projects1 = () => {
           customVariants={revealVariants}
           className="lg:text-5xl sm:text-4xl text-3xl font-medium text-gray-900 mb-4 text-center"
         >
-          Our Latest{" "}
+          Våre Siste{" "}
           <span className="font-semibold bg-gradient-to-r from-red-500 to-orange-600 bg-clip-text text-transparent">
-            Projects
+          Prosjekter
           </span>
         </TimelineContent>
         <TimelineContent
@@ -121,8 +121,9 @@ const Projects1 = () => {
           customVariants={revealVariants}
           className="text-gray-600 text-center max-w-2xl mx-auto"
         >
-          Explore our portfolio of stunning projects that showcase creativity and innovation
-        </TimelineContent>
+         Utforsk et utvalg av nettsider vi har satt opp for små bedrifter. 
+         Hver side er skreddersydd til kundens behov, med fokus på enkel drift, og moderne design.       
+         </TimelineContent>
       </div>
       <TimelineContent
         as="div"
