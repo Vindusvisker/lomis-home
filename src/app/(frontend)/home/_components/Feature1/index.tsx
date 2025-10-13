@@ -27,7 +27,7 @@ const Feature1 = () => {
   };
 
   return (
-    <section className="max-w-7xl mx-auto p-4" ref={featuresRef}>
+    <section className="max-w-7xl mx-auto p-4 pb-36" ref={featuresRef}>
       <article className="max-w-5xl mx-auto pt-4 pb-10 text-center space-y-2 px-8">
         <TimelineContent
           as="h1"
@@ -36,14 +36,17 @@ const Feature1 = () => {
           customVariants={revealVariants}
           className="md:text-5xl sm:text-4xl text-3xl font-medium"
         >
-          Smartere funksjoner, bygget for deg
+          Smartere funksjoner,{" "}
+          <span className="font-semibold bg-gradient-to-r from-red-500 to-orange-600 bg-clip-text text-transparent">
+            bygget for deg
+          </span>
         </TimelineContent>
         <TimelineContent
           as="p"
           animationNum={2}
           timelineRef={featuresRef}
           customVariants={revealVariants}
-          className="text-gray-600 sm:text-base text-sm sm:w-[70%] w-full mx-auto"
+          className="text-gray-600 text-lg sm:text-xl leading-relaxed sm:w-[70%] w-full mx-auto"
         >
           Oppdag verktøyene som gjør det enkelt å eie en nettside, ferdig oppsatt, fleksibel å bruke og alltid oppdatert.
 
@@ -224,7 +227,7 @@ const Feature1 = () => {
                     />
                   </motion.div>
                 </motion.span>
-                <span className="text-xl block">Flere besøkende</span>
+                <span className="text-xl block">Flere besøk</span>
               </div>
             </motion.div>
 
@@ -390,15 +393,23 @@ const Feature1 = () => {
               <Ripple />
             </motion.div>
           </div>
-          <article className="absolute right-0 top-0 left-0 w-full bg-gradient-to-b from-white via-white to-transparent p-6 pb-[100px]">
-            <h3 className="px-1 pt-1 text-black text-2xl font-medium">
+          <article className="absolute right-0 top-0 left-0 w-full bg-gradient-to-b from-white via-white to-transparent p-6 pb-[100px] pointer-events-none">
+            <h3 className="px-1 pt-1 text-black text-2xl font-medium pointer-events-auto">
              Alltid tilgjengelig support
             </h3>
-            <p className="mt-1 px-1 pb-1 font-normal text-gray-600 text-sm w-full">
-            Drift, hosting og sikkerhet er inkludert i prisen. 
-            Du får én time gratis support hver måned, og rask hjelp hvis noe oppstår, så slipper du å bekymre deg for teknikken.
+            <p className="mt-1 px-1 pb-1 font-normal text-gray-600 text-sm w-full pointer-events-auto">
+            🔒 Drift, hosting og sikkerhet er inkludert i prisen.
+            Du får <strong className="text-gray-900">1 time gratis support hver måned</strong>, og rask hjelp hvis noe oppstår, så slipper du å bekymre deg for teknikken.
             </p>
           </article>
+          <div className="absolute bottom-6 left-6 z-10">
+            <a
+              href="/contact"
+              className="inline-flex text-base font-medium h-12 px-6 rounded-xl text-white items-center gap-2 bg-gradient-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 transition-all shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40"
+            >
+              Ta en prat med oss
+            </a>
+          </div>
         </TimelineContent>
       </div>
     </section>

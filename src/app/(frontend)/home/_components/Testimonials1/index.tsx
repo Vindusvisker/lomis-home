@@ -150,6 +150,15 @@ export default function HeroSection() {
               </div>
             </div>
           ))}
+           {/* CTA Button */}
+        <div className="flex">
+          <a
+            href="/contact"
+            className="text-base font-medium h-12 px-6 rounded-xl text-white flex items-center gap-2 bg-gradient-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 transition-all shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40"
+          >
+            Book et møte
+          </a>
+        </div>
         </div>
       </div>
     </div>
