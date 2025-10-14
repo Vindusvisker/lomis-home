@@ -2,7 +2,7 @@
 import React from 'react'
 import { Poppins } from 'next/font/google'
 import { motion } from 'framer-motion'
-import { Palette, Wrench, Puzzle, Users, ArrowRight, CheckCircle2 } from 'lucide-react'
+import { Palette, Wrench, Puzzle, Users, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
 const poppins = Poppins({
@@ -43,7 +43,7 @@ const services = [
     features: ['Booking', 'E-handel', 'Integrasjoner'],
   },
   {
-    title: 'Bli Forhandler',
+    title: 'Bli Reseller',
     description: 'Selg våre tjenester til dine kunder og tjen provisjon på hvert salg.',
     icon: Users,
     href: '/services/reseller',
@@ -58,7 +58,7 @@ export default function ServicesPage() {
   return (
     <div className={poppins.className}>
       {/* Hero Section */}
-      <section className="min-h-auto pt-32 pb-20">
+      <section className="min-h-auto pt-32 pb-5 bg-white">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
           <div className="text-center space-y-8">
             {/* Breadcrumb */}
@@ -114,8 +114,8 @@ export default function ServicesPage() {
 
       {/* Services Grid */}
       <section className="py-20 bg-gradient-to-b from-white to-neutral-50">
-        <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
-          <div className="grid md:grid-cols-2 gap-8">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
             {services.map((service, index) => {
               const Icon = service.icon
               return (
@@ -125,38 +125,45 @@ export default function ServicesPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.6 + index * 0.15 }}
                 >
-                  <Link href={service.href}>
-                    <div className="group h-full p-8 rounded-2xl bg-white border-2 border-gray-200 hover:border-transparent hover:shadow-xl transition-all duration-300 relative overflow-hidden">
-                      {/* Gradient border on hover */}
-                      <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10`} />
-                      <div className="absolute inset-[2px] bg-white rounded-2xl -z-10" />
+                  <Link href={service.href} className="block h-full">
+                    <div className="group relative h-full p-8 lg:p-10 rounded-3xl bg-white border border-gray-200 hover:border-gray-300 shadow-sm hover:shadow-2xl transition-all duration-500 overflow-hidden">
+                      {/* Animated gradient background on hover */}
+                      <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-5 transition-opacity duration-500`} />
 
-                      {/* Icon */}
-                      <div className={`inline-flex items-center justify-center w-14 h-14 rounded-xl ${service.bgColor} mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                        <Icon className={`w-7 h-7 ${service.iconColor}`} />
-                      </div>
+                      {/* Decorative blob */}
+                      <div className={`absolute -right-12 -top-12 w-48 h-48 rounded-full bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-10 blur-3xl transition-all duration-700`} />
 
-                      {/* Content */}
-                      <h3 className="text-2xl font-semibold text-gray-900 mb-3 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-orange-600 group-hover:to-red-600 transition-all">
-                        {service.title}
-                      </h3>
-                      <p className="text-gray-600 text-base leading-relaxed mb-6">
-                        {service.description}
-                      </p>
+                      <div className="relative z-10">
+                        {/* Icon with enhanced styling */}
+                        <div className="mb-6 flex items-center justify-between">
+                          <div className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl ${service.bgColor} shadow-sm group-hover:shadow-md group-hover:scale-110 transition-all duration-300`}>
+                            <Icon className={`w-8 h-8 ${service.iconColor}`} />
+                          </div>
+                          <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <ArrowRight className={`w-6 h-6 ${service.iconColor} group-hover:translate-x-1 transition-transform`} />
+                          </div>
+                        </div>
 
-                      {/* Features */}
-                      <ul className="space-y-2 mb-6">
-                        {service.features.map((feature) => (
-                          <li key={feature} className="flex items-center gap-2 text-sm text-gray-600">
-                            <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0" />
-                            {feature}
-                          </li>
-                        ))}
-                      </ul>
+                        {/* Content */}
+                        <h3 className={`text-3xl font-bold text-gray-900 mb-4 group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:text-transparent ${service.color} transition-all duration-300`}>
+                          {service.title}
+                        </h3>
+                        <p className="text-gray-600 text-base leading-relaxed mb-6">
+                          {service.description}
+                        </p>
 
-                      {/* Arrow */}
-                      <div className="flex items-center justify-end">
-                        <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-orange-600 group-hover:translate-x-1 transition-all" />
+                        {/* Features with enhanced styling */}
+                        <div className="space-y-3">
+                          {service.features.map((feature) => (
+                            <div key={feature} className="flex items-center gap-3">
+                              <div className={`w-1.5 h-1.5 rounded-full bg-gradient-to-r ${service.color}`} />
+                              <span className="text-sm font-medium text-gray-700">{feature}</span>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Bottom accent line */}
+                        <div className={`mt-8 h-1 w-0 group-hover:w-full bg-gradient-to-r ${service.color} transition-all duration-500 rounded-full`} />
                       </div>
                     </div>
                   </Link>

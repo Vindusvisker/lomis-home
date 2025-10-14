@@ -33,9 +33,10 @@ export function Footer() {
     {
       title: 'Tjenester',
       links: [
-        { label: 'Webutvikling', href: '/tjenester/webutvikling' },
-        { label: 'Design', href: '/tjenester/design' },
-        { label: 'Konsultering', href: '/tjenester/konsultering' },
+        { label: 'Nettdesign', href: '/services/webdesign' },
+        { label: 'Drift og Vedlikehold', href: '/services/maintenance' },
+        { label: 'Tilleggstjenester', href: '/services/add-ons' },
+        { label: 'Vil du bli reseller?', href: '/services/reseller' },
       ],
     },
     {

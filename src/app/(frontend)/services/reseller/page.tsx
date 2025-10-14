@@ -1,10 +1,8 @@
 'use client'
-import React from 'react'
+import React, { useRef } from 'react'
 import { Poppins } from 'next/font/google'
-import { motion } from 'framer-motion'
 import {
   Users,
-  TrendingUp,
   Award,
   Headphones,
   FileText,
@@ -17,6 +15,7 @@ import {
   GraduationCap
 } from 'lucide-react'
 import Link from 'next/link'
+import { TimelineContent } from '@/components/ui/timeline-animation'
 
 const poppins = Poppins({
   weight: ['300', '400', '500', '600', '700'],
@@ -27,51 +26,51 @@ const poppins = Poppins({
 const benefits = [
   {
     icon: DollarSign,
-    title: 'Høy Provisjon',
-    description: 'Opptil 30% provisjon på alle salg. Jo mer du selger, desto mer tjener du.',
+    title: 'Høy provisjon',
+    description: 'Opptil 30% provisjon på alle salg det første året kunden forblir aktiv. Tjen mer jo mer du selger.',
   },
   {
     icon: Headphones,
-    title: 'Full Support',
-    description: 'Vi tar oss av all teknisk support, så du kan fokusere på salg og kundeservice.',
+    title: 'Full support',
+    description: 'Vi håndterer all drift og teknisk support. Du fokuserer på salget.',
   },
   {
     icon: FileText,
-    title: 'Marketing-materiell',
-    description: 'Få tilgang til profesjonelle presentasjoner, brosjyrer og salgsmateriell.',
+    title: 'Markedsføringsmateriell',
+    description: 'Tilgang til presentasjoner, brosjyrer og ferdige salgsargumenter.',
   },
   {
     icon: Zap,
-    title: 'Rask Utbetaling',
-    description: 'Månedlig utbetaling av provisjon - enkelt og forutsigbart.',
+    title: 'Rask utbetaling',
+    description: 'Provisjon utbetales månedlig – enkelt og forutsigbart.',
   },
   {
     icon: Award,
-    title: 'White Label',
-    description: 'Selg tjenestene under ditt eget merkenavn med white label-løsning.',
+    title: 'White label',
+    description: 'Selg under eget brand med vår white-label-løsning.',
   },
   {
     icon: GraduationCap,
     title: 'Opplæring',
-    description: 'Komplett opplæring i produktene og hvordan du selger dem effektivt.',
+    description: 'Kort opplæring i produktet og hvordan du lykkes i salg.',
   },
 ]
 
 const whoIsItFor = [
   {
     icon: Briefcase,
-    title: 'Konsulenter & Byråer',
-    description: 'Utvid tjenestetilbudet ditt uten å ansette utviklere.',
+    title: 'Konsulenter og byråer',
+    description: 'Utvid tjenestene uten å ansette utviklere.',
   },
   {
     icon: Users,
     title: 'Markedsførere',
-    description: 'Tilby nettsider som en del av din markedsføringspakke.',
+    description: 'Tilby nettsider som del av dine kampanjer og retainer-avtaler.',
   },
   {
     icon: Target,
     title: 'Selgere',
-    description: 'Ny inntektskilde med høy provisjon og lav risiko.',
+    description: 'Ny inntektsstrøm med høy provisjon og lav risiko.',
   },
 ]
 
@@ -79,43 +78,43 @@ const howItWorks = [
   {
     step: '1',
     title: 'Registrer deg',
-    description: 'Fyll ut søknadsskjema og få tilgang til forhandlerportalen vår.',
+    description: 'Send inn søknad og få tilgang til partnerportalen.',
   },
   {
     step: '2',
     title: 'Få opplæring',
-    description: 'Gjennomfør vår opplæring og få tilgang til salgsmateriell.',
+    description: 'Kort onboarding + tilgang til salgs- og demomateriell.',
   },
   {
     step: '3',
-    title: 'Selg tjenester',
-    description: 'Start å selge våre tjenester til dine kunder.',
+    title: 'Selg tjenestene',
+    description: 'Book møter, vi demonstrerer og leverer – du eier relasjonen.',
   },
   {
     step: '4',
     title: 'Motta provisjon',
-    description: 'Få utbetalt provisjon månedlig - enkelt og oversiktlig.',
+    description: 'Månedlige utbetalinger med full oversikt pr. kunde.',
   },
 ]
 
 const commissionTiers = [
   {
-    tier: 'Bronze',
+    tier: 'Nivå 1',
     sales: '0-5',
     commission: '20%',
     perks: ['Grunnleggende support', 'Standard materiell', 'Månedlig utbetaling'],
   },
   {
-    tier: 'Sølv',
+    tier: 'Nivå 2',
     sales: '6-15',
     commission: '25%',
     perks: ['Prioritert support', 'Premium materiell', 'Månedlig utbetaling', 'Co-marketing'],
-    popular: true,
-  },
+    },
   {
-    tier: 'Gull',
+    tier: 'Nivå 3',
     sales: '16+',
     commission: '30%',
+    popular: true,
     perks: [
       'Dedikert kontaktperson',
       'Eksklusivt materiell',
@@ -127,18 +126,41 @@ const commissionTiers = [
 ]
 
 export default function ResellerPage() {
+  const heroRef = useRef<HTMLElement>(null)
+  const benefitsRef = useRef<HTMLElement>(null)
+  const whoIsItForRef = useRef<HTMLElement>(null)
+  const howItWorksRef = useRef<HTMLElement>(null)
+  const commissionTiersRef = useRef<HTMLElement>(null)
+  const ctaRef = useRef<HTMLElement>(null)
+
+  const revealVariants = {
+    visible: (i: number) => ({
+      y: 0,
+      opacity: 1,
+      transition: {
+        delay: i * 0.1,
+        duration: 0.3,
+      },
+    }),
+    hidden: {
+      y: 20,
+      opacity: 0,
+    },
+  }
+
   return (
     <div className={poppins.className}>
       {/* Hero Section */}
-      <section className="min-h-auto pt-32 pb-20">
+      <section ref={heroRef} className="min-h-auto pt-32 pb-5 bg-white">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
           <div className="text-center space-y-8">
             {/* Breadcrumb */}
-            <motion.div
+            <TimelineContent
+              timelineRef={heroRef}
+              animationNum={0}
+              customVariants={revealVariants}
+              once={true}
               className="flex items-center justify-center gap-2 text-sm text-gray-600"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
             >
               <a href="/" className="hover:text-orange-600 transition-colors">
                 Hjem
@@ -148,103 +170,116 @@ export default function ResellerPage() {
                 Tjenester
               </a>
               <span>/</span>
-              <span className="text-gray-900 font-medium">Bli Forhandler</span>
-            </motion.div>
+              <span className="text-gray-900 font-medium">Bli Reseller</span>
+            </TimelineContent>
 
             {/* Main Heading */}
             <div>
-              <motion.span
+              <TimelineContent
+                timelineRef={heroRef}
+                animationNum={1}
+                customVariants={revealVariants}
+                once={true}
+                as="span"
                 className="inline-block text-sm font-semibold text-green-600 mb-4"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
               >
-                BLI FORHANDLER
-              </motion.span>
-              <motion.h1
+                BLI RESELLER
+              </TimelineContent>
+              <TimelineContent
+                timelineRef={heroRef}
+                animationNum={2}
+                customVariants={revealVariants}
+                once={true}
+                as="h1"
                 className="lg:text-7xl md:text-6xl text-5xl font-semibold text-gray-900 mb-6"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
               >
                 Tjen penger på{' '}
                 <span className="bg-gradient-to-r from-green-500 to-emerald-600 bg-clip-text text-transparent">
                   nettsideløsninger
                 </span>
-              </motion.h1>
+              </TimelineContent>
             </div>
 
             {/* Subtitle */}
-            <motion.p
+            <TimelineContent
+              timelineRef={heroRef}
+
+              customVariants={revealVariants}
+              animationNum={3}
+              once={true}
+              as="p"
               className="text-gray-600 text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
             >
-              Bli en del av vårt forhandlernettverk og selg profesjonelle nettsider til dine kunder.
-              Ingen teknisk kunnskap kreves - vi tar oss av alt det tekniske.
-            </motion.p>
+              Bli en del av partnernettverket vårt og selg profesjonelle nettsider til dine kunder.
+              Ingen teknisk kompetanse nødvendig, vi leverer, drifter og støtter.
+            </TimelineContent>
 
             {/* Stats */}
-            <motion.div
+            <TimelineContent
+              timelineRef={heroRef}
+
+              customVariants={revealVariants}
+              animationNum={4}
+              once={true}
               className="flex flex-wrap items-center justify-center gap-8 pt-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.6 }}
             >
               <div className="text-center">
                 <div className="text-3xl font-bold text-gray-900 mb-1">Opptil 30%</div>
-                <div className="text-sm text-gray-600">Provisjon</div>
+                <div className="text-sm text-gray-600">Provisjon første året</div>
               </div>
               <div className="w-px h-12 bg-gray-300" />
               <div className="text-center">
-                <div className="text-3xl font-bold text-gray-900 mb-1">100+</div>
-                <div className="text-sm text-gray-600">Aktive forhandlere</div>
+                <div className="text-3xl font-bold text-gray-900 mb-1">2+</div>
+                <div className="text-sm text-gray-600">Aktive resellere</div>
               </div>
               <div className="w-px h-12 bg-gray-300" />
               <div className="text-center">
-                <div className="text-3xl font-bold text-gray-900 mb-1">24/7</div>
+                <div className="text-3xl font-bold text-gray-900 mb-1">Ukentlig</div>
                 <div className="text-sm text-gray-600">Support</div>
               </div>
-            </motion.div>
+            </TimelineContent>
           </div>
         </div>
       </section>
 
       {/* Benefits Section */}
-      <section className="py-20 bg-gradient-to-b from-white to-neutral-50">
+      <section ref={benefitsRef} className="py-20 bg-gradient-to-b from-white to-neutral-50">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
-          <motion.div
+          <TimelineContent
+            timelineRef={benefitsRef}
+
+            customVariants={revealVariants}
+            animationNum={0}
+            once={true}
             className="text-center mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
           >
             <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-4">
-              Hvorfor bli forhandler?
+              Hvorfor bli reseller?
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Alt du trenger for å lykkes som forhandler
+              Alt du trenger for å lykkes som reseller
             </p>
-          </motion.div>
+          </TimelineContent>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {benefits.map((benefit, index) => {
               const Icon = benefit.icon
               return (
-                <motion.div
+                <TimelineContent
                   key={benefit.title}
+                  timelineRef={benefitsRef}
+
+                  customVariants={revealVariants}
+                  animationNum={index + 1}
+                  once={true}
                   className="p-6 rounded-xl bg-white border border-gray-200 hover:border-green-500 hover:shadow-lg transition-all duration-300"
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.8 + index * 0.1 }}
                 >
                   <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-green-50 mb-4">
                     <Icon className="w-6 h-6 text-green-600" />
                   </div>
                   <h3 className="text-xl font-semibold text-gray-900 mb-2">{benefit.title}</h3>
                   <p className="text-gray-600 text-sm leading-relaxed">{benefit.description}</p>
-                </motion.div>
+                </TimelineContent>
               )
             })}
           </div>
@@ -252,39 +287,43 @@ export default function ResellerPage() {
       </section>
 
       {/* Who is it for */}
-      <section className="py-20 bg-neutral-50">
+      <section ref={whoIsItForRef} className="py-20 bg-neutral-50">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
-          <motion.div
+          <TimelineContent
+            timelineRef={whoIsItForRef}
+
+            customVariants={revealVariants}
+            animationNum={0}
+            once={true}
             className="text-center mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
           >
             <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-4">
               Hvem passer dette for?
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Forhandlerprogrammet passer perfekt for
+              Resellerprogrammet passer perfekt for
             </p>
-          </motion.div>
+          </TimelineContent>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {whoIsItFor.map((item, index) => {
               const Icon = item.icon
               return (
-                <motion.div
+                <TimelineContent
                   key={item.title}
+                  timelineRef={whoIsItForRef}
+
+                  customVariants={revealVariants}
+                  animationNum={index + 1}
+                  once={true}
                   className="p-8 rounded-2xl bg-white border-2 border-gray-200 hover:border-green-500 transition-all duration-300 text-center"
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 1.2 + index * 0.15 }}
                 >
                   <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-50 mb-4">
                     <Icon className="w-8 h-8 text-green-600" />
                   </div>
                   <h3 className="text-xl font-semibold text-gray-900 mb-2">{item.title}</h3>
                   <p className="text-gray-600 text-sm">{item.description}</p>
-                </motion.div>
+                </TimelineContent>
               )
             })}
           </div>
@@ -292,13 +331,15 @@ export default function ResellerPage() {
       </section>
 
       {/* How it works */}
-      <section className="py-20 bg-white">
+      <section ref={howItWorksRef} className="py-20 bg-neutral-50">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
-          <motion.div
+          <TimelineContent
+            timelineRef={howItWorksRef}
+
+            customVariants={revealVariants}
+            animationNum={0}
+            once={true}
             className="text-center mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
           >
             <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-4">
               Slik fungerer det
@@ -306,16 +347,18 @@ export default function ResellerPage() {
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               Kom i gang på bare noen få enkle steg
             </p>
-          </motion.div>
+          </TimelineContent>
 
           <div className="grid md:grid-cols-4 gap-6">
             {howItWorks.map((item, index) => (
-              <motion.div
+              <TimelineContent
                 key={item.step}
+                timelineRef={howItWorksRef}
+
+                customVariants={revealVariants}
+                animationNum={index + 1}
+                once={true}
                 className="relative"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 1.5 + index * 0.15 }}
               >
                 <div className="p-6 rounded-xl bg-neutral-50 border border-gray-200 h-full">
                   <div className="w-12 h-12 rounded-full bg-gradient-to-r from-green-500 to-emerald-600 text-white flex items-center justify-center text-xl font-bold mb-4">
@@ -327,51 +370,55 @@ export default function ResellerPage() {
                 {index < howItWorks.length - 1 && (
                   <div className="hidden md:block absolute top-12 -right-3 w-6 h-0.5 bg-gradient-to-r from-green-500 to-emerald-600" />
                 )}
-              </motion.div>
+              </TimelineContent>
             ))}
           </div>
         </div>
       </section>
 
       {/* Commission Tiers */}
-      <section className="py-20 bg-neutral-50">
+      <section ref={commissionTiersRef} className="py-20 bg-neutral-50">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-10">
-          <motion.div
+          <TimelineContent
+            timelineRef={commissionTiersRef}
+
+            customVariants={revealVariants}
+            animationNum={0}
+            once={true}
             className="text-center mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
           >
             <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-4">
               Provisjonsnivåer
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Jo mer du selger, desto mer tjener du
+              Jo mer du selger, desto mer tjener du. Provisjon gjelder det første året kunden er aktiv.
             </p>
-          </motion.div>
+          </TimelineContent>
 
           <div className="grid md:grid-cols-3 gap-8">
             {commissionTiers.map((tier, index) => (
-              <motion.div
+              <TimelineContent
                 key={tier.tier}
+                timelineRef={commissionTiersRef}
+
+                customVariants={revealVariants}
+                animationNum={index + 1}
+                once={true}
                 className={`relative p-8 rounded-2xl bg-white border-2 ${
                   tier.popular ? 'border-green-500 shadow-xl' : 'border-gray-200'
                 } transition-all duration-300`}
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 1.8 + index * 0.15 }}
               >
                 {tier.popular && (
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2">
                     <span className="inline-block px-4 py-1 rounded-full bg-gradient-to-r from-green-500 to-emerald-600 text-white text-sm font-semibold">
-                      Mest populært
+                      Partneravtale
                     </span>
                   </div>
                 )}
 
                 <div className="text-center mb-6">
                   <h3 className="text-2xl font-semibold text-gray-900 mb-2">{tier.tier}</h3>
-                  <div className="text-sm text-gray-600 mb-4">{tier.sales} salg/måned</div>
+                  <div className="text-sm text-gray-600 mb-4">{tier.sales} salg/kvartalet</div>
                   <div className="text-5xl font-bold bg-gradient-to-r from-green-500 to-emerald-600 bg-clip-text text-transparent">
                     {tier.commission}
                   </div>
@@ -386,23 +433,25 @@ export default function ResellerPage() {
                     </li>
                   ))}
                 </ul>
-              </motion.div>
+              </TimelineContent>
             ))}
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-white">
+      <section ref={ctaRef} className="py-20 bg-white">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 2.1 }}
+          <TimelineContent
+            timelineRef={ctaRef}
+
+            customVariants={revealVariants}
+            animationNum={0}
+            once={true}
             className="text-center space-y-6"
           >
             <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900">
-              Klar til å bli forhandler?
+              Klar til å bli reseller?
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               Søk i dag og begynn å tjene penger på nettsider allerede neste måned.
@@ -422,7 +471,7 @@ export default function ResellerPage() {
                 Se alle tjenester
               </Link>
             </div>
-          </motion.div>
+          </TimelineContent>
         </div>
       </section>
     </div>

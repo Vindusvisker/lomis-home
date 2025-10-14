@@ -80,7 +80,7 @@ export default function MaintenancePage() {
   return (
     <div className={poppins.className}>
       {/* Hero Section */}
-      <section className="min-h-auto pt-32 pb-20">
+      <section className="min-h-auto pt-32 pb-5 bg-white">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
           <div className="text-center space-y-8">
             {/* Breadcrumb */}
@@ -178,8 +178,8 @@ export default function MaintenancePage() {
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-20 bg-neutral-50">
+      {/* Infrastructure & Plans Section */}
+      <section className="py-20">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
           <motion.div
             className="text-center mb-16"
@@ -188,72 +188,135 @@ export default function MaintenancePage() {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-4">
-              Dette inkluderer vi
+              Hva er inkludert i driften?
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Omfattende vedlikehold som holder nettsiden din i toppform
+              Vi bruker moderne skyteknologi fra Vercel og Neon DB for å gi deg rask, sikker og pålitelig hosting
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map((feature, index) => {
-              const Icon = feature.icon
-              return (
-                <motion.div
-                  key={feature.title}
-                  className="p-6 rounded-xl bg-white border border-gray-200 hover:border-blue-500 hover:shadow-lg transition-all duration-300"
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.8 + index * 0.1 }}
-                >
-                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-blue-50 mb-4">
-                    <Icon className="w-6 h-6 text-blue-600" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">{feature.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{feature.description}</p>
-                </motion.div>
-              )
-            })}
+          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {/* Standard Plan Infrastructure */}
+            <motion.div
+              className="p-8 rounded-2xl bg-gradient-to-br from-blue-50 to-cyan-50 border-2 border-blue-200"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.8 }}
+            >
+              <div className="mb-6">
+                <h3 className="text-2xl font-semibold text-gray-900 mb-2">Standard Plan</h3>
+                <p className="text-blue-700 font-medium">Vercel Hobby + Neon Free</p>
+              </div>
+
+              <div className="space-y-4">
+                <div>
+                  <h4 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
+                    <Zap className="w-5 h-5 text-blue-600" />
+                    Hosting (Vercel Hobby)
+                  </h4>
+                  <ul className="space-y-2 text-sm text-gray-700 ml-7">
+                    <li>• 100 GB båndbredde/måned</li>
+                    <li>• Lynraske nettsider med Edge-nettverk</li>
+                    <li>• Automatisk skalering</li>
+                    <li>• Gratis SSL-sertifikat</li>
+                    <li>• Deploy på sekunder</li>
+                  </ul>
+                </div>
+
+                <div className="pt-4 border-t border-blue-200">
+                  <h4 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
+                    <Shield className="w-5 h-5 text-blue-600" />
+                    Database (Neon Free)
+                  </h4>
+                  <ul className="space-y-2 text-sm text-gray-700 ml-7">
+                    <li>• 0.5 GB lagring</li>
+                    <li>• Ubegrenset antall spørringer</li>
+                    <li>• Automatisk backup</li>
+                    <li>• Point-in-time restore</li>
+                    <li>• Branching for testing</li>
+                  </ul>
+                </div>
+
+                <div className="pt-4 border-t border-blue-200">
+                  <p className="text-sm text-gray-600 italic">
+                    Perfekt for de fleste små og mellomstore nettsider med normal trafikk
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Enterprise Plan Infrastructure */}
+            <motion.div
+              className="p-8 rounded-2xl bg-gradient-to-br from-gray-900 to-gray-800 text-white border-2 border-gray-700"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 1.0 }}
+            >
+              <div className="mb-6">
+                <h3 className="text-2xl font-semibold mb-2">Enterprise Plan</h3>
+                <p className="text-blue-400 font-medium">Vercel Pro + Neon Scale</p>
+              </div>
+
+              <div className="space-y-4">
+                <div>
+                  <h4 className="font-semibold mb-2 flex items-center gap-2">
+                    <Zap className="w-5 h-5 text-blue-400" />
+                    Hosting (Vercel Pro)
+                  </h4>
+                  <ul className="space-y-2 text-sm text-gray-300 ml-7">
+                    <li>• 1 TB båndbredde/måned</li>
+                    <li>• Prioritert Edge-nettverk</li>
+                    <li>• Avansert analytics</li>
+                    <li>• Team-samarbeid</li>
+                    <li>• Passordbeskytte sider</li>
+                    <li>• Prioritert support</li>
+                  </ul>
+                </div>
+
+                <div className="pt-4 border-t border-gray-700">
+                  <h4 className="font-semibold mb-2 flex items-center gap-2">
+                    <Shield className="w-5 h-5 text-blue-400" />
+                    Database (Neon Scale)
+                  </h4>
+                  <ul className="space-y-2 text-sm text-gray-300 ml-7">
+                    <li>• 10 GB lagring (skalerbart)</li>
+                    <li>• Høyere ytelse</li>
+                    <li>• Lengre backup-periode</li>
+                    <li>• Dedikerte ressurser</li>
+                    <li>• Prioritert support</li>
+                  </ul>
+                </div>
+
+                <div className="pt-4 border-t border-gray-700">
+                  <p className="text-sm text-gray-400 italic">
+                    For store nettsider med høy trafikk og avanserte krav
+                  </p>
+                </div>
+              </div>
+            </motion.div>
           </div>
+
+          <motion.div
+            className="mt-12 p-6 rounded-xl bg-blue-50 border border-blue-200 max-w-4xl mx-auto"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1.2 }}
+          >
+            <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+              <HeadphonesIcon className="w-5 h-5 text-blue-600" />
+              Trenger du mer?
+            </h4>
+            <p className="text-gray-700 text-sm leading-relaxed">
+              Hvis nettsiden din vokser utover grensene i Standard-planen, oppgraderer vi deg til Enterprise ved avtale.
+              Du betaler kun for det du faktisk bruker, ingen overraskelser. Vi monitorerer trafikk og ressursbruk
+              og varsler deg i god tid før eventuelle begrensninger nås.
+            </p>
+          </motion.div>
         </div>
       </section>
 
       {/* Pricing Section */}
       <PricingSection />
-
-      {/* CTA Section */}
-      <section className="py-20 bg-neutral-50">
-        <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.5 }}
-            className="text-center space-y-6"
-          >
-            <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900">
-              La oss ta oss av det tekniske
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Kontakt oss i dag og få et uforpliktende tilbud på drift av din nettside.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-              <a
-                href="/contact"
-                className="inline-flex items-center gap-2 text-base font-medium h-14 px-8 rounded-xl text-white bg-gradient-to-r from-blue-500 to-cyan-600 hover:from-blue-600 hover:to-cyan-700 transition-all shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/40 group"
-              >
-                Kontakt oss
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </a>
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 text-base font-medium h-14 px-8 rounded-xl text-gray-900 border-2 border-gray-200 hover:border-blue-500 hover:bg-blue-50 transition-all"
-              >
-                Se alle tjenester
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
     </div>
   )
 }

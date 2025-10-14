@@ -58,7 +58,7 @@ export default function WebdesignPage() {
   return (
     <div className={poppins.className}>
       {/* Hero Section */}
-      <section className="min-h-auto pt-32 pb-20">
+      <section className="min-h-auto pt-32 pb-5 bg-white">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
           <div className="text-center space-y-8">
             {/* Breadcrumb */}

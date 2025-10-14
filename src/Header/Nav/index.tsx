@@ -16,9 +16,10 @@ const staticMenuItems = [
     title: 'Tjenester',
     href: '/services',
     dropdown: [
-      { title: 'Webutvikling', href: '/services/web-development' },
-      { title: 'Design', href: '/services/design' },
-      { title: 'Konsultasjon', href: '/services/consulting' },
+      { title: 'Nettdesign', href: '/services/webdesign' },
+      { title: 'Drift og Vedlikehold', href: '/services/maintenance' },
+      { title: 'Tilleggstjenester', href: '/services/add-ons' },
+      { title: 'Vil du bli reseller?', href: '/services/reseller' },
     ],
   },
   { title: 'Referanser', href: '/references' },
@@ -32,7 +33,7 @@ const staticMenuItems = [
     ],
     },
   { title: 'Om-oss', href: '/#about' },
-  { title: 'Kontakt', href: '/contact' },  
+  { title: 'Kontakt', href: '/contact' },
 ]
 
 interface HeaderNavProps {
