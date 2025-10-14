@@ -40,7 +40,7 @@ export function Footer() {
     {
       title: 'Selskap',
       links: [
-        { label: 'Om oss', href: '/about' },
+        { label: 'Om oss', href: '/#about' },
         { label: 'Referanser', href: '/references' },
         { label: 'Kontakt', href: '/contact' },
       ],
@@ -121,13 +121,13 @@ export function Footer() {
                 {/* Right side - Action buttons */}
                 <div className="flex flex-col items-stretch gap-3 sm:gap-4 w-full lg:w-auto lg:shrink-0">
                   <a
-                    href="mailto:naymur@ui-layouts.com"
+                    href="mailto:hello@nett-stillaset.no"
                     className="flex items-center justify-center bg-secondary text-secondary-foreground border shadow-none h-14 sm:h-16 lg:h-20 rounded-2xl px-6 sm:px-8 lg:px-10 text-base sm:text-lg font-medium hover:bg-secondary/80 transition-colors"
                   >
                     Send oss en e-post
                   </a>
                   <a
-                    href="https://cal.com/ui-layouts"
+                    href="/contact"
                     target="_blank"
                     className="flex items-center justify-center bg-primary text-primary-foreground hover:bg-primary/90 h-14 sm:h-16 lg:h-20 rounded-2xl px-6 sm:px-8 lg:px-11 gap-2 sm:gap-3 text-base sm:text-lg font-medium transition-colors"
                     rel="noreferrer"

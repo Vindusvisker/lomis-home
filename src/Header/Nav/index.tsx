@@ -31,7 +31,7 @@ const staticMenuItems = [
       { title: 'Dokumentasjon', href: '/help/documentation' },
     ],
     },
-  { title: 'Om-oss', href: '/about' },
+  { title: 'Om-oss', href: '/#about' },
   { title: 'Kontakt', href: '/contact' },  
 ]
 

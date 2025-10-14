@@ -6,6 +6,7 @@ import { cn } from "@/utilities/ui";
 import { Play, Star, Users } from "lucide-react";
 import { motion } from "framer-motion";
 import Testimonials1 from "../Testimonials1";
+import Link from "next/link";
 
 interface StreamLineHeroProps {
   localTheme: "light" | "dark";
@@ -90,13 +91,13 @@ export default function StreamLineHero({ localTheme }: StreamLineHeroProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.9 }}
               >
-                <button className="text-base font-medium h-12 px-6 rounded-xl text-white flex items-center gap-2 bg-gradient-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 transition-all shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 group">
+                <Link href="/contact" className="text-base font-medium h-12 px-6 rounded-xl text-white flex items-center gap-2 bg-gradient-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 transition-all shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 group">
                  Ta en prat med oss
-                </button>
-                <button className="text-base font-medium h-12 px-6 dark:text-white text-gray-900 flex items-center gap-2 rounded-xl border-2 border-gray-200 dark:border-gray-700 hover:border-orange-500 dark:hover:border-orange-500 hover:bg-orange-50 dark:hover:bg-orange-950/20 transition-all group">
+                </Link>
+                <Link href="/projects" className="text-base font-medium h-12 px-6 dark:text-white text-gray-900 flex items-center gap-2 rounded-xl border-2 border-gray-200 dark:border-gray-700 hover:border-orange-500 dark:hover:border-orange-500 hover:bg-orange-50 dark:hover:bg-orange-950/20 transition-all group">
                   <Play className="w-4 h-4 group-hover:scale-110 transition-transform" />
                   Se våre prosjekter
-                </button>
+                </Link>
               </motion.div>
               <motion.div
                 className="flex items-center gap-8 text-sm dark:text-gray-300 text-gray-600"

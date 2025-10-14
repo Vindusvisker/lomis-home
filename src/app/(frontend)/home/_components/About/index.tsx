@@ -5,6 +5,7 @@ import WordAnimator from "@/components/ui/word-animator";
 import { ArrowRight } from "lucide-react";
 import { FaFacebook, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
 import { useRef } from "react";
+import Link from "next/link";
 
 export default function About() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -39,7 +40,7 @@ export default function About() {
     },
   };
   return (
-    <section className="py-8 px-4" ref={heroRef}>
+    <section id="about" className="py-8 px-4" ref={heroRef}>
       <div className="max-w-6xl mx-auto">
         <div className="relative">
           {/* Header with social icons */}
@@ -279,13 +280,17 @@ export default function About() {
               </TimelineContent>
 
               <TimelineContent
-                as="button"
+                as="div"
                 animationNum={15}
                 timelineRef={heroRef}
                 customVariants={revealVariants}
-                className="text-base font-medium h-12 px-6 rounded-xl text-white flex items-center gap-2 bg-gradient-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 transition-all shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 group w-fit ml-auto"
               >
-                La oss ta en prat <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+                <Link
+                  href="/contact"
+                  className="text-base font-medium h-12 px-6 rounded-xl text-white flex items-center gap-2 bg-gradient-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 transition-all shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 group w-fit ml-auto"
+                >
+                  La oss ta en prat <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+                </Link>
               </TimelineContent>
             </div>
           </div>

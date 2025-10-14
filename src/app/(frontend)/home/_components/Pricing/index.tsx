@@ -13,6 +13,7 @@ import {
   AccordionItem,
   AccordionPanel,
 } from "@/components/ui/accordion";
+import Link from "next/link";
 
 const plans = [
   {
@@ -314,8 +315,9 @@ export default function PricingSection5() {
               </CardHeader>
 
               <CardContent className="pt-0">
-                <button
-                  className={`w-full mb-6 p-4 text-xl rounded-2xl transition-all duration-300 ${
+                <Link
+                  href="/contact"
+                  className={`w-full mb-6 p-4 text-xl rounded-2xl transition-all duration-300 flex items-center justify-center ${
                     plan.popular
                       ? "bg-gradient-to-t from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-lg shadow-orange-500 hover:shadow-xl hover:shadow-orange-600 border border-orange-400 text-white"
                       : plan.buttonVariant === "outline"
@@ -324,7 +326,7 @@ export default function PricingSection5() {
                   }`}
                 >
                   {plan.buttonText}
-                </button>
+                </Link>
 
                 <div className="space-y-3 pt-4 border-t border-neutral-200">
                   <h4 className="font-semibold text-base text-gray-900 mb-3">
