@@ -69,10 +69,10 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, posts, project
               height="32"
             />
           </picture>
-          Ship faster with{" "}
-          <span className="font-semibold">UI-Layouts Pro</span>
+          Introduksjonstilbud: Start for kun{" "}
+          <span className="font-semibold">150 kr/mnd de</span>
           <span className="md:inline-block hidden">
-            – 50+ Tailwind & React components for production-ready UIs
+          første 3 månedene! Les mer
           </span>
         </p>
         <ArrowUpRight
