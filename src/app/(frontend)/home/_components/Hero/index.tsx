@@ -117,15 +117,18 @@ export default function StreamLineHero({ localTheme }: StreamLineHeroProps) {
           </div>
         </div>
         <div className="py-5 relative px-4">
+          <p className="text-center text-sm font-medium dark:text-gray-400 text-gray-500 uppercase tracking-wider mb-2">
+            Vi bygger nettsider med banebrytende teknologi
+          </p>
           <Marquee className="[--duration:20s]">
             {reviews.map((review) => (
               <div className="flex px-4 items-center" key={review.name}>
                 <img
                   src={review.src}
                   alt="booking"
-                  width="60"
-                  height="60"
-                  className="md:w-16 w-10 object-contain"
+                  width="80"
+                  height="80"
+                  className="md:w-24 w-16 object-contain"
                 />
               </div>
             ))}

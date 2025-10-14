@@ -24,22 +24,22 @@ export default function HeroSection() {
       logo: "projects/logos/logo-1.jpg",
     },
     {
+      percentage: "99,9%",
+      label: "oppetid, kundene dine finner deg dag og natt.",
+      isIncrease: true,
+      logo: "projects/logos/logo-6.jpg",
+    },
+    {
       percentage: "70%",
-      label: "lavere kostnader enn tradisjonelle web-byråer",
-      isIncrease: true,
-      logo: "projects/logos/logo-2.jpg",
-    },
-    {
-      percentage: "60%",
-      label: "flere kunder gjennom en oppdatert nettside",
-      isIncrease: true,
-      logo: "projects/logos/logo-3.jpg",
-    },
-    {
-      percentage: "100%",
-      label: "hosting, drift og support inkludert",
+      label: "raskere nettsider, og google løfter deg i søk.",
       isIncrease: true,
       logo: "projects/logos/logo-4.jpg",
+    },
+    {
+      percentage: "90%",
+      label: "enklere å oppdatere innholdt",
+      isIncrease: true,
+      logo: "projects/logos/logo-5.jpg",
     },
     
   ];
@@ -76,11 +76,9 @@ export default function HeroSection() {
                   className="max-w-xs bg-white text-black p-4 rounded-2xl shadow-lg border-none z-50"
                 >
                   <p className="mb-2 text-sm">
-                    &quot;It&apos;s great to have a good sense of where my money is going
-                    and be able to adjust as necessary. I love the
-                    transparency.&quot;
+                    &quot;Du får en enkel innlogging der du kan oppdatere siden selv, like lett som å bruke Word eller Facebook&quot;
                   </p>
-                  <p className="font-medium text-sm">John Doe</p>
+                  <p className="font-medium text-sm">Payload CMS</p>
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
@@ -106,11 +104,10 @@ export default function HeroSection() {
                   className="max-w-xs bg-white text-black p-4 rounded-2xl shadow-lg border-none z-50"
                 >
                   <p className="mb-2 text-sm">
-                    &quot;It&apos;s great to have a good sense of where my money is going
-                    and be able to adjust as necessary. I love the
-                    transparency.&quot;
+                  &quot;Nettsiden din lagres trygt på samme system som verdens største bedrifter bruker,
+                  så du slipper å bekymre deg for sikkerheten.&quot;
                   </p>
-                  <p className="font-medium text-sm">John Doe</p>
+                  <p className="font-medium text-sm">GitHub</p>
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
@@ -130,7 +127,7 @@ export default function HeroSection() {
                 <img
                   src={stat?.logo}
                   alt="company logo"
-                  className="w-[85%] h-10  object-contain grayscale mx-auto translate-y-0 group-hover:-translate-y-12 opacity-100 group-hover:opacity-0 transition-all duration-300 ease-out"
+                  className="w-full h-16 object-contain mx-auto translate-y-0 group-hover:-translate-y-12 opacity-100 group-hover:opacity-0 transition-all duration-300 ease-out"
                 />
                 <div className="absolute left-0 top-8 opacity-0 flex flex-col items-center justify-center w-full group-hover:-top-3.5 group-hover:opacity-100 transition-all duration-300 ease-out">
                   <div className="flex items-center justify-center gap-2 relative">
@@ -154,7 +151,7 @@ export default function HeroSection() {
         <div className="flex">
           <a
             href="/contact"
-            className="text-base font-medium h-12 px-6 rounded-xl text-white flex items-center gap-2 bg-gradient-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 transition-all shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40"
+            className="text-base font-medium mt-2 h-12 px-6 rounded-xl text-white flex items-center gap-2 bg-gradient-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 transition-all shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40"
           >
             Book et møte
           </a>
