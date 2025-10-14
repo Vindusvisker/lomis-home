@@ -1,5 +1,7 @@
 # Payload Website Template
 
+> **Note:** This project uses **Bun** as the package manager and runtime. Replace all `pnpm` commands in this README with `bun` commands (e.g., `bun run dev`, `bun run build`, etc.).
+
 This is the official [Payload Website Template](https://github.com/payloadcms/payload/blob/main/templates/website). Use it to power websites, blogs, or portfolios from small to enterprise. This repo includes a fully-working backend, enterprise-grade admin panel, and a beautifully designed, production-ready website.
 
 You can deploy to Vercel, using Neon and Vercel Blob Storage with one click:
