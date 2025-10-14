@@ -41,8 +41,8 @@ export default function FaqSection({ faqs }: FaqSectionProps) {
       opacity: 1,
       filter: 'blur(0px)',
       transition: {
-        delay: i * 0.15,
-        duration: 0.4,
+        delay: i * 0.05,
+        duration: 0.2,
       },
     }),
     hidden: {

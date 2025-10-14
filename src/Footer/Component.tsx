@@ -1,18 +1,18 @@
-import { getCachedGlobal } from '@/utilities/getGlobals'
+'use client'
 import Link from 'next/link'
 import React from 'react'
-
-import type { Footer } from '@/payload-types'
+import { usePathname } from 'next/navigation'
 
 import { ThemeSelector } from '@/providers/Theme/ThemeSelector'
 import { Logo } from '@/components/Logo/Logo'
 import { FaTwitter, FaLinkedin, FaGithub } from 'react-icons/fa'
 import Marquee from '@/components/ui/marquee'
 
-export async function Footer() {
-  const footerData: Footer = await getCachedGlobal('footer', 1)()
+export function Footer() {
+  const pathname = usePathname()
 
-  const navItems = footerData?.navItems || []
+  // Check if we're on help pages
+  const isHelpPage = pathname?.startsWith('/help')
 
   const projectImages = [
     { src: "/projects/project-1.jpg", alt: "Block Reader" },
@@ -39,9 +39,9 @@ export async function Footer() {
     {
       title: 'Selskap',
       links: [
-        { label: 'Om oss', href: '/om-oss' },
-        { label: 'Referanser', href: '/referanser' },
-        { label: 'Kontakt', href: '/kontakt' },
+        { label: 'Om oss', href: '/about' },
+        { label: 'Referanser', href: '/references' },
+        { label: 'Kontakt', href: '/contact' },
       ],
     },
     {
@@ -49,7 +49,7 @@ export async function Footer() {
       links: [
         { label: 'Artikler', href: '/posts' },
         { label: 'Prosjekter', href: '/projects' },
-        { label: 'Hjelp', href: '/hjelp' },
+        { label: 'Hjelp', href: '/help' },
       ],
     },
     {
@@ -216,9 +216,11 @@ export async function Footer() {
             <p className="text-sm text-gray-600 dark:text-gray-400">
               © Copyright 2025, All Rights Reserved by Nett-Stillas
             </p>
-            <div className="flex items-center gap-4">
-              <ThemeSelector />
-            </div>
+            {!isHelpPage && (
+              <div className="flex items-center gap-4">
+                <ThemeSelector />
+              </div>
+            )}
           </div>
         </div>
       </div>

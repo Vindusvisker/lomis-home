@@ -1,10 +1,21 @@
 'use client'
-import React, { useEffect } from 'react'
+import React from 'react'
 import { Poppins } from 'next/font/google'
-import { useTheme } from '@/providers/Theme'
 import { motion } from 'framer-motion'
-import { MessageCircle, BookOpen, HelpCircle, ArrowRight, Search, Mail } from 'lucide-react'
+import { MessageCircle, BookOpen, HelpCircle, ArrowRight, Mail } from 'lucide-react'
 import Link from 'next/link'
+import {
+  Combobox,
+  ComboboxTrigger,
+  ComboboxContent,
+  ComboboxInput,
+  ComboboxList,
+  ComboboxEmpty,
+  ComboboxGroup,
+  ComboboxItem,
+} from '@/components/ui/combobox'
+import { useRouter } from 'next/navigation'
+import { getComboboxData } from '@/lib/search-data/help-search'
 
 const poppins = Poppins({
   weight: ['300', '400', '500', '600', '700'],
@@ -46,12 +57,15 @@ const helpCategories = [
 ]
 
 export default function HelpPage() {
-  const { setTheme } = useTheme()
+  const router = useRouter()
+  const searchData = getComboboxData()
 
-  useEffect(() => {
-    // Force light theme on help page
-    setTheme('light')
-  }, [setTheme])
+  const handleSearchSelect = (value: string) => {
+    const selectedItem = searchData.find((item) => item.value === value)
+    if (selectedItem?.url) {
+      router.push(selectedItem.url)
+    }
+  }
 
   return (
     <div className={poppins.className}>
@@ -114,14 +128,44 @@ export default function HelpPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
             >
-              <Link href="/help/faq" className="block">
-                <div className="relative group cursor-pointer">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-hover:text-orange-500 transition-colors" size={20} />
-                  <div className="w-full h-14 pl-12 pr-4 rounded-xl border-2 border-gray-200 group-hover:border-orange-500 transition-all bg-white shadow-sm group-hover:shadow-md flex items-center text-gray-400 group-hover:text-gray-600">
-                    Søk i FAQ...
-                  </div>
-                </div>
-              </Link>
+              <Combobox
+                data={searchData}
+                type="artikkel"
+                onValueChange={handleSearchSelect}
+              >
+                <ComboboxTrigger className="w-full h-14 justify-start text-left font-normal text-gray-600 hover:text-gray-900 hover:bg-gray-50">
+                  Søk i FAQ, Support og Dokumentasjon...
+                </ComboboxTrigger>
+                <ComboboxContent popoverOptions={{ className: 'w-[var(--radix-popover-trigger-width)]' }}>
+                  <ComboboxInput placeholder="Skriv for å søke..." />
+                  <ComboboxList className="max-h-[400px]">
+                    <ComboboxEmpty>
+                      <div className="text-center py-6 text-sm text-gray-600">
+                        <p>Ingen resultater funnet.</p>
+                        <p className="mt-2">Prøv å søke med andre søkeord.</p>
+                      </div>
+                    </ComboboxEmpty>
+                    <ComboboxGroup heading="FAQ & Hjelp">
+                      {searchData.map((item) => (
+                        <ComboboxItem
+                          key={item.value}
+                          value={item.value}
+                          keywords={[item.searchTerms || item.label.toLowerCase()]}
+                        >
+                          <div className="flex flex-col gap-1 py-1">
+                            <span className="font-medium text-sm leading-tight">{item.label}</span>
+                            {item.description && (
+                              <span className="text-xs text-gray-500 line-clamp-1">
+                                {item.description}
+                              </span>
+                            )}
+                          </div>
+                        </ComboboxItem>
+                      ))}
+                    </ComboboxGroup>
+                  </ComboboxList>
+                </ComboboxContent>
+              </Combobox>
             </motion.div>
           </div>
         </div>

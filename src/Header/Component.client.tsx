@@ -30,7 +30,15 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, posts, project
   const [visible, setVisible] = useState<boolean>(false)
 
   useEffect(() => {
-    setHeaderTheme(null)
+    // Force light theme on home and help pages
+    const isHomePage = pathname === '/' || pathname === '/home'
+    const isHelpPage = pathname?.startsWith('/help')
+
+    if (isHomePage || isHelpPage) {
+      setHeaderTheme('light')
+    } else {
+      setHeaderTheme(null)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname])
 

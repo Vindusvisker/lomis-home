@@ -1,8 +1,7 @@
 'use client'
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { FaqHero, FaqSection, FaqCta } from './_components'
 import { Poppins } from 'next/font/google'
-import { useTheme } from '@/providers/Theme'
 
 const poppins = Poppins({
   weight: ['300', '400', '500', '600', '700'],
@@ -86,34 +85,10 @@ const faqData: FAQItem[] = [
 ]
 
 export default function FaqPage() {
-  const { setTheme } = useTheme()
-  const [searchQuery, setSearchQuery] = useState('')
-  const [filteredFaqs, setFilteredFaqs] = useState<FAQItem[]>(faqData)
-
-  useEffect(() => {
-    // Force light theme on FAQ page
-    setTheme('light')
-  }, [setTheme])
-
-  useEffect(() => {
-    // Filter FAQs based on search query
-    if (searchQuery.trim() === '') {
-      setFilteredFaqs(faqData)
-    } else {
-      const query = searchQuery.toLowerCase()
-      const filtered = faqData.filter(
-        (faq) =>
-          faq.question.toLowerCase().includes(query) ||
-          faq.answer.toLowerCase().includes(query),
-      )
-      setFilteredFaqs(filtered)
-    }
-  }, [searchQuery])
-
   return (
     <div className={poppins.className}>
-      <FaqHero searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
-      <FaqSection faqs={filteredFaqs} />
+      <FaqHero />
+      <FaqSection faqs={faqData} />
       <FaqCta />
     </div>
   )

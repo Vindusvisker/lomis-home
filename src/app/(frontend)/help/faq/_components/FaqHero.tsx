@@ -1,14 +1,29 @@
 'use client'
 import { motion } from 'framer-motion'
-import { Search } from 'lucide-react'
-import { cn } from '@/utilities/ui'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import {
+  Combobox,
+  ComboboxTrigger,
+  ComboboxContent,
+  ComboboxInput,
+  ComboboxList,
+  ComboboxEmpty,
+  ComboboxGroup,
+  ComboboxItem,
+} from '@/components/ui/combobox'
+import { getComboboxData } from '@/lib/search-data/help-search'
 
-interface FaqHeroProps {
-  searchQuery: string
-  setSearchQuery: (query: string) => void
-}
+export default function FaqHero() {
+  const router = useRouter()
+  const searchData = getComboboxData()
 
-export default function FaqHero({ searchQuery, setSearchQuery }: FaqHeroProps) {
+  const handleSearchSelect = (value: string) => {
+    const selectedItem = searchData.find((item) => item.value === value)
+    if (selectedItem?.url) {
+      router.push(selectedItem.url)
+    }
+  }
   return (
     <section className="min-h-auto bg-white pt-32 pb-20">
       <div className="w-full max-w-5xl mx-auto px-4 sm:px-10">
@@ -20,11 +35,15 @@ export default function FaqHero({ searchQuery, setSearchQuery }: FaqHeroProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <a href="/" className="hover:text-orange-600 transition-colors">
+            <Link href="/" className="hover:text-orange-600 transition-colors">
               Hjem
-            </a>
+            </Link>
             <span>/</span>
-            <span className="text-gray-900 font-medium">Ofte Stilte Spørsmål</span>
+            <Link href="/help" className="hover:text-orange-600 transition-colors">
+              Hjelp
+            </Link>
+            <span>/</span>
+            <span className="text-gray-900 font-medium">FAQ</span>
           </motion.div>
 
           {/* Main Heading */}
@@ -68,34 +87,40 @@ export default function FaqHero({ searchQuery, setSearchQuery }: FaqHeroProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
           >
-            <div className="relative">
-              <Search
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-                size={20}
-              />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Søk etter spørsmål..."
-                className={cn(
-                  'w-full h-14 pl-12 pr-4 rounded-xl border-2 border-gray-200',
-                  'focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20',
-                  'text-gray-900 placeholder:text-gray-400',
-                  'transition-all duration-200',
-                  'bg-white shadow-sm hover:shadow-md',
-                )}
-              />
-            </div>
-            {searchQuery && (
-              <motion.div
-                className="mt-3 text-sm text-gray-600"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-              >
-                Søker etter: <span className="font-medium text-gray-900">{searchQuery}</span>
-              </motion.div>
-            )}
+            <Combobox data={searchData} type="artikkel" onValueChange={handleSearchSelect}>
+              <ComboboxTrigger className="w-full h-14 justify-start text-left font-normal text-gray-600 hover:text-gray-900 hover:bg-gray-50">
+                Søk i FAQ, Support og Dokumentasjon...
+              </ComboboxTrigger>
+              <ComboboxContent popoverOptions={{ className: 'w-[var(--radix-popover-trigger-width)]' }}>
+                <ComboboxInput placeholder="Skriv for å søke..." />
+                <ComboboxList className="max-h-[400px]">
+                  <ComboboxEmpty>
+                    <div className="text-center py-6 text-sm text-gray-600">
+                      <p>Ingen resultater funnet.</p>
+                      <p className="mt-2">Prøv å søke med andre søkeord.</p>
+                    </div>
+                  </ComboboxEmpty>
+                  <ComboboxGroup heading="FAQ & Hjelp">
+                    {searchData.map((item) => (
+                      <ComboboxItem
+                        key={item.value}
+                        value={item.value}
+                        keywords={[item.searchTerms || item.label.toLowerCase()]}
+                      >
+                        <div className="flex flex-col gap-1 py-1">
+                          <span className="font-medium text-sm leading-tight">{item.label}</span>
+                          {item.description && (
+                            <span className="text-xs text-gray-500 line-clamp-1">
+                              {item.description}
+                            </span>
+                          )}
+                        </div>
+                      </ComboboxItem>
+                    ))}
+                  </ComboboxGroup>
+                </ComboboxList>
+              </ComboboxContent>
+            </Combobox>
           </motion.div>
 
           {/* Stats or Quick Links */}
