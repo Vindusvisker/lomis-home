@@ -32,8 +32,8 @@ export function Banner({
   variant = 'normal',
   changeLayout = true,
   message,
-  href = 'https://pro.ui-layouts.com',
-  target = '_blank',
+  href = '/contact',
+  target = '_self',
   height,
   ...props
 }: BannerProps): React.ReactElement {

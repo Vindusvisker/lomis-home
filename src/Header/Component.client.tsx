@@ -52,8 +52,8 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, posts, project
       <Banner
         variant="rainbow"
         className="h-11 md:text-base sm:text-sm text-xs z-50 relative"
-        href="https://pro.ui-layouts.com"
-        target="_blank"
+        href="/contact"
+        target="_self"
       >
         <p className="group-hover:underline underline-offset-4 flex flex-wrap gap-1 items-center">
           <picture>
