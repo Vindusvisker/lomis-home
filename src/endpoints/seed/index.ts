@@ -11,6 +11,7 @@ import { post1 } from './post-1'
 import { post2 } from './post-2'
 import { post3 } from './post-3'
 import { project1 } from './project-1'
+import { reference1 } from './reference-1'
 
 const collections: CollectionSlug[] = [
   'categories',
@@ -24,7 +25,16 @@ const collections: CollectionSlug[] = [
 
 const globals: GlobalSlug[] = ['header', 'footer']
 
-const categories = ['Projects', 'Technology', 'News', 'Finance', 'Design', 'Software', 'Engineering']
+const categories = [
+  { title: 'Projects', slug: 'projects' },
+  { title: 'References', slug: 'references' },
+  { title: 'Technology', slug: 'technology' },
+  { title: 'News', slug: 'news' },
+  { title: 'Finance', slug: 'finance' },
+  { title: 'Design', slug: 'design' },
+  { title: 'Software', slug: 'software' },
+  { title: 'Engineering', slug: 'engineering' },
+]
 
 // Next.js revalidation errors are normal when seeding the database without a server running
 // i.e. running `yarn seed` locally instead of using the admin UI within an active app
@@ -100,7 +110,7 @@ export const seed = async ({
     ),
   ])
 
-  const [demoAuthor, image1Doc, image2Doc, image3Doc, imageHomeDoc, categoriesDocs] = await Promise.all([
+  const [demoAuthor, categoriesDocs] = await Promise.all([
     payload.create({
       collection: 'users',
       data: {
@@ -109,41 +119,47 @@ export const seed = async ({
         password: 'password',
       },
     }),
-    payload.create({
-      collection: 'media',
-      data: image1,
-      file: image1Buffer,
-    }),
-    payload.create({
-      collection: 'media',
-      data: image2,
-      file: image2Buffer,
-    }),
-    payload.create({
-      collection: 'media',
-      data: image3,
-      file: image3Buffer,
-    }),
-    payload.create({
-      collection: 'media',
-      data: imageHero1,
-      file: hero1Buffer,
-    }),
     Promise.all(
       categories.map((category) =>
         payload.create({
           collection: 'categories',
           data: {
-            title: category,
-            slug: category.toLowerCase(),
+            title: category.title,
+            slug: category.slug,
           },
         }),
       ),
     ),
   ])
 
-  // Get the Projects category ID
+  // Create media files sequentially to avoid race conditions
+  const image1Doc = await payload.create({
+    collection: 'media',
+    data: image1,
+    file: image1Buffer,
+  })
+
+  const image2Doc = await payload.create({
+    collection: 'media',
+    data: image2,
+    file: image2Buffer,
+  })
+
+  const image3Doc = await payload.create({
+    collection: 'media',
+    data: image3,
+    file: image3Buffer,
+  })
+
+  const imageHomeDoc = await payload.create({
+    collection: 'media',
+    data: imageHero1,
+    file: hero1Buffer,
+  })
+
+  // Get the Projects and References category IDs
   const projectsCategory = categoriesDocs.find((cat) => cat.slug === 'projects')
+  const referencesCategory = categoriesDocs.find((cat) => cat.slug === 'references')
 
   payload.logger.info(`— Seeding posts...`)
 
@@ -192,6 +208,22 @@ export const seed = async ({
     }),
   })
 
+  payload.logger.info(`— Seeding references...`)
+
+  const reference1Doc = await payload.create({
+    collection: 'posts',
+    depth: 0,
+    context: {
+      disableRevalidate: true,
+    },
+    data: reference1({
+      heroImage: image3Doc,
+      blockImage: image1Doc,
+      author: demoAuthor,
+      referencesCategoryId: referencesCategory?.id || '',
+    }),
+  })
+
   // update each post with related posts
   await payload.update({
     id: post1Doc.id,
@@ -219,6 +251,13 @@ export const seed = async ({
     collection: 'posts',
     data: {
       relatedPosts: [post1Doc.id, post2Doc.id],
+    },
+  })
+  await payload.update({
+    id: reference1Doc.id,
+    collection: 'posts',
+    data: {
+      relatedPosts: [post1Doc.id, post3Doc.id],
     },
   })
 
