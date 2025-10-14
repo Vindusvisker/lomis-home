@@ -234,7 +234,7 @@ const CpuArchitecture = ({
         <text
           x="89"
           y="52.5"
-          fontSize="5"
+          fontSize="4.5"
           fill={animateText ? "url(#cpu-text-gradient)" : "white"}
           fontWeight="500"
           letterSpacing="0.05em"
