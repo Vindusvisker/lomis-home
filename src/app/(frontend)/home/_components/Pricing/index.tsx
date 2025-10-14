@@ -216,7 +216,7 @@ export default function PricingSection5() {
       ref={pricingRef}
     >
       <article className="text-left mb-6 space-y-4 max-w-3xl">
-        <h2 className="md:text-6xl text-4xl font-semibold text-gray-900 mb-4">
+        <h2 className="md:text-6xl text-4xl font-semibold text-gray-900 mb-4 leading-tight md:leading-tight">
           <VerticalCutReveal
             splitBy="words"
             staggerDuration={0.15}

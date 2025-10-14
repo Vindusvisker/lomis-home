@@ -13,6 +13,7 @@ export function Footer() {
 
   // Check if we're on help or contact pages
   const isHelpPage = pathname?.startsWith('/help')
+  const isServicePage = pathname?.startsWith('/service')
   const isContactPage = pathname === '/contact'
 
   const projectImages = [
@@ -221,7 +222,7 @@ export function Footer() {
                 Drevet av <span className="font-semibold">Ruud Digital Solutions</span> | Straume, Norge | Org.nr: 932 375 311
               </p>
             </div>
-            {!isHelpPage && !isContactPage && (
+            {!isHelpPage && !isContactPage && !isServicePage && (
               <div className="flex items-center gap-4">
                 <ThemeSelector />
               </div>
