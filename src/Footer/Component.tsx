@@ -11,8 +11,9 @@ import Marquee from '@/components/ui/marquee'
 export function Footer() {
   const pathname = usePathname()
 
-  // Check if we're on help pages
+  // Check if we're on help or contact pages
   const isHelpPage = pathname?.startsWith('/help')
+  const isContactPage = pathname === '/contact'
 
   const projectImages = [
     { src: "/projects/project-1.jpg", alt: "Block Reader" },
@@ -213,10 +214,14 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-border py-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-gray-600 dark:text-gray-400">
-              © Copyright 2025, All Rights Reserved by Nett-Stillas
-            </p>
-            {!isHelpPage && (
+            <div className="flex flex-col sm:flex-row items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
+              <p>© Copyright 2025, All Rights Reserved by Nett-Stillas</p>
+              <span className="hidden sm:inline">•</span>
+              <p className="text-xs">
+                Drevet av <span className="font-semibold">Ruud Digital Solutions</span> | Straume, Norge | Org.nr: 932 375 311
+              </p>
+            </div>
+            {!isHelpPage && !isContactPage && (
               <div className="flex items-center gap-4">
                 <ThemeSelector />
               </div>

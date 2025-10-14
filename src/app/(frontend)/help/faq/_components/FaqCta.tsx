@@ -79,7 +79,7 @@ export default function FaqCta() {
                   Send oss en melding
                 </a>
                 <a
-                  href="tel:+4712345678"
+                  href="tel:+4795837274"
                   className="inline-flex items-center gap-2 text-base font-medium h-14 px-8 rounded-xl text-gray-900 border-2 border-gray-200 hover:border-orange-500 hover:bg-orange-50 transition-all group"
                 >
                   <Phone className="w-5 h-5 group-hover:scale-110 transition-transform" />
@@ -108,8 +108,8 @@ export default function FaqCta() {
                   <div className="w-px h-4 bg-gray-300" />
                   <div className="flex items-center gap-2">
                     <Phone className="w-4 h-4 text-orange-600" />
-                    <a href="tel:+4712345678" className="hover:text-orange-600 transition-colors">
-                      +47 123 45 678
+                    <a href="tel:+4795837274" className="hover:text-orange-600 transition-colors">
+                      +47 958 37 274
                     </a>
                   </div>
                   <div className="w-px h-4 bg-gray-300" />

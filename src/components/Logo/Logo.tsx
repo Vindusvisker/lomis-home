@@ -15,27 +15,28 @@ export const Logo = (props: Props) => {
 
   return (
     <>
-      {/* Light mode logo (dark text) */}
+      {/* Light mode - original black logo */}
       <img
-        alt="Payload Logo"
-        width={193}
-        height={34}
+        alt="Nett-stillaset Logo"
+        width={250}
+        height={50}
         loading={loading}
         fetchPriority={priority}
         decoding="async"
-        className={clsx('max-w-[9.375rem] w-full h-[34px] dark:hidden', className)}
-        src="https://raw.githubusercontent.com/payloadcms/payload/main/packages/ui/src/assets/payload-logo-dark.svg"
+        className={clsx('w-auto h-[40px] dark:hidden', className)}
+        src="/logo.svg"
       />
-      {/* Dark mode logo (light text) */}
+      {/* Dark mode - white logo */}
       <img
-        alt="Payload Logo"
-        width={193}
-        height={34}
+        alt="Nett-stillaset Logo"
+        width={250}
+        height={50}
         loading={loading}
         fetchPriority={priority}
         decoding="async"
-        className={clsx('max-w-[9.375rem] w-full h-[34px] hidden dark:block', className)}
-        src="https://raw.githubusercontent.com/payloadcms/payload/main/packages/ui/src/assets/payload-logo-light.svg"
+        className={clsx('w-auto h-[40px] hidden dark:block', className)}
+        src="/logo.svg"
+        style={{ filter: 'brightness(0) invert(1)' }}
       />
     </>
   )

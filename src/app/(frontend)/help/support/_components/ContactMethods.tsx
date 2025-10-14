@@ -37,8 +37,8 @@ export default function ContactMethods() {
       icon: Phone,
       title: 'Telefon',
       description: 'Ring oss på hverdager',
-      value: '+47 123 45 678',
-      href: 'tel:+4712345678',
+      value: '+47 958 37 274',
+      href: 'tel:+4795837274',
       color: 'from-green-500 to-emerald-500',
       bgColor: 'bg-green-50',
     },
@@ -136,7 +136,7 @@ export default function ContactMethods() {
         <ul className="space-y-2 text-sm text-gray-700">
           <li className="flex items-start gap-2">
             <span className="text-orange-600 mt-0.5">✓</span>
-            <span>Svar innen 2-4 timer på hverdager</span>
+            <span>Svar innen 2-4 timer i hverdager</span>
           </li>
           <li className="flex items-start gap-2">
             <span className="text-orange-600 mt-0.5">✓</span>
@@ -148,7 +148,7 @@ export default function ContactMethods() {
           </li>
           <li className="flex items-start gap-2">
             <span className="text-orange-600 mt-0.5">✓</span>
-            <span>Support på norsk</span>
+            <span>Support på norsk eller engelsk</span>
           </li>
         </ul>
       </TimelineContent>

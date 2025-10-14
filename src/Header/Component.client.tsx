@@ -30,11 +30,12 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, posts, project
   const [visible, setVisible] = useState<boolean>(false)
 
   useEffect(() => {
-    // Force light theme on home and help pages
+    // Force light theme on home, help, and contact pages
     const isHomePage = pathname === '/' || pathname === '/home'
     const isHelpPage = pathname?.startsWith('/help')
+    const isContactPage = pathname === '/contact'
 
-    if (isHomePage || isHelpPage) {
+    if (isHomePage || isHelpPage || isContactPage) {
       setHeaderTheme('light')
     } else {
       setHeaderTheme(null)
