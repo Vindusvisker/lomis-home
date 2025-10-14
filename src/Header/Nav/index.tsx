@@ -14,25 +14,25 @@ import Image from 'next/image'
 const staticMenuItems = [
   {
     title: 'Tjenester',
-    href: '/tjenester',
+    href: '/services',
     dropdown: [
-      { title: 'Webutvikling', href: '/tjenester/webutvikling' },
-      { title: 'Design', href: '/tjenester/design' },
-      { title: 'Konsultering', href: '/tjenester/konsultering' },
+      { title: 'Webutvikling', href: '/services/web-development' },
+      { title: 'Design', href: '/services/design' },
+      { title: 'Konsultasjon', href: '/services/consulting' },
     ],
   },
-  { title: 'Referanser', href: '/referanser' },
+  { title: 'Referanser', href: '/references' },
   {
     title: 'Hjelp',
-    href: '/hjelp',
+    href: '/help',
     dropdown: [
-      { title: 'FAQ', href: '/hjelp/faq' },
-      { title: 'Support', href: '/hjelp/support' },
-      { title: 'Dokumentasjon', href: '/hjelp/dokumentasjon' },
+      { title: 'FAQ', href: '/help/faq' },
+      { title: 'Support', href: '/help/support' },
+      { title: 'Dokumentasjon', href: '/help/documentation' },
     ],
-  },
-  { title: 'Om oss', href: '/om-oss' },
-  { title: 'Kontakt', href: '/kontakt' },
+    },
+  { title: 'Om-oss', href: '/about' },
+  { title: 'Kontakt', href: '/contact' },  
 ]
 
 interface HeaderNavProps {
