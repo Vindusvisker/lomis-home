@@ -173,10 +173,7 @@ export default function About() {
         {/* Main Content */}
         <div className="grid md:grid-cols-1 gap-8">
           <div>
-            {/* <TimelineContent as="h1" animationNum={8} timelineRef={heroRef} customVariants={revealVariants} className="text-4xl md:text-5xl !leading-[110%] font-semibold text-foreground mb-8">
-              Crafting Words That Make a Difference.
-            </TimelineContent> */}
-            <h1 className="sm:text-4xl md:text-5xl text-2xl !leading-[110%] font-light text-foreground mb-8">
+            <h1 className="sm:text-4xl md:text-5xl text-2xl !leading-[110%] font-light text-foreground mb-8 text-left lg:max-w-none max-w-fit">
               <VerticalCutReveal
                 splitBy="words"
                 staggerDuration={0.1}
@@ -205,9 +202,9 @@ export default function About() {
                 animationNum={10}
                 timelineRef={heroRef}
                 customVariants={revealVariants}
-                className="sm:text-lg text-base"
+                className="text-lg sm:text-xl"
               >
-                <p className="leading-relaxed text-foreground/80 font-light">
+                <p className="leading-relaxed text-muted-foreground">
                 Hei, jeg heter Marcus og derfor startet jeg Lomis! For å gjøre det enkelt å få en moderne, profesjonell side som bare funker. Ingen hodebry, bare en løsning som er rask, trygg og klar på én uke.
                 </p>
               </TimelineContent>
@@ -216,9 +213,9 @@ export default function About() {
                 animationNum={11}
                 timelineRef={heroRef}
                 customVariants={revealVariants}
-                className="sm:text-lg text-base"
+                className="text-lg sm:text-xl"
               >
-                <p className="leading-relaxed text-foreground/80 font-light">
+                <p className="leading-relaxed text-muted-foreground">
                 Jeg tar meg av hele pakken: oppsett, drift, sikkerhet og support. Du slipper tekniske detaljer – jeg bygger løsningen, du får mer tid til kundene dine.
 
                 </p>

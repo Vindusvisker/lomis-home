@@ -11,7 +11,7 @@ import {
   Sparkles
 } from 'lucide-react'
 import Link from 'next/link'
-import PricingSection from '@/app/(frontend)/home/_components/Pricing'
+import FAQSection from '@/app/(frontend)/home/_components/FAQ'
 
 const features = [
   {
@@ -146,8 +146,8 @@ export default function WebdesignPage() {
         </div>
       </section>
 
-      {/* Pricing Section */}
-      <PricingSection />
+      {/* FAQ Section */}
+      <FAQSection />
     </div>
   )
 }

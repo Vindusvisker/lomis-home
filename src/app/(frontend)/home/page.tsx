@@ -1,7 +1,7 @@
 'use client'
 import React, { useEffect } from 'react'
 import { Hero, Projects1, Feature1, About } from './_components'
-import Pricing from './_components/Pricing'
+import FAQ from './_components/FAQ'
 import Testimonials1 from "./_components/Testimonials1";
 import { useTheme } from '@/providers/Theme'
 
@@ -20,7 +20,7 @@ export default function HomePage() {
       <Testimonials1 />
       <Projects1 />
       <About />
-      <Pricing />
+      <FAQ />
     </div>
   )
 }

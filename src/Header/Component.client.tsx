@@ -78,10 +78,10 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, posts, project
               height="32"
             />
           </picture>
-          Introduksjonstilbud: Start for kun{" "}
-          <span className="font-semibold">150 kr/mnd de</span>
+          Introduksjonstilbud:{" "}
+          <span className="font-semibold">uten oppstartskostnad</span>
           <span className="md:inline-block hidden">
-          første 3 månedene! Les mer
+          {" "}- ferdig på én uke. Les mer
           </span>
         </p>
         <ArrowUpRight

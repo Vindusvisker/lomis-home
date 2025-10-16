@@ -10,6 +10,7 @@ import { TimelineContent } from "@/components/ui/timeline-animation";
 import VerticalCutReveal from "@/components/ui/vertical-cut-reveal";
 import { Plus } from "lucide-react";
 import { useRef } from "react";
+import { CpuArchitecture } from "../Hero/cpu-architecture";
 
 type FAQItem = {
   question: string;
@@ -82,8 +83,8 @@ export default function Faqs1() {
       opacity: 1,
       filter: "blur(0px)",
       transition: {
-        delay: i * 0.2,
-        duration: 0.3,
+        delay: i * 0.05,
+        duration: 0.2,
       },
     }),
     hidden: {
@@ -95,46 +96,68 @@ export default function Faqs1() {
 
   return (
     <div
-      className="p-5 mx-auto rounded-2xl max-w-xl shadow-sm mt-4"
+      className="py-20 px-4 md:px-8 lg:px-16 max-w-7xl mx-auto relative"
       ref={faqsRef}
     >
-      <article className="max-w-2xl mx-auto text-center space-y-3 pt-4">
+      {/* CPU Background Graphic */}
+      <div className="absolute inset-0 hidden lg:flex items-center justify-center pointer-events-none overflow-hidden opacity-20 -translate-x-[30%] -translate-y-[-20%]">
+        <CpuArchitecture
+          text="Lomis"
+          className="scale-150 [mask-image:radial-gradient(ellipse_55%_50%_at_50%_50%,#000_70%,transparent_95%)]"
+        />
+      </div>
+
+      <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start relative z-10">
+        {/* Left side - Graphic/Stats */}
+        <div>
+          <article className="space-y-4 mb-8">
+            <TimelineContent
+              as="span"
+              animationNum={0}
+              timelineRef={faqsRef}
+              customVariants={revealVariants}
+              className="text-sm font-normal text-muted-foreground"
+            >
+              SPØRSMÅL & SVAR
+            </TimelineContent>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light">
+              <VerticalCutReveal
+                splitBy="words"
+                staggerDuration={0.08}
+                staggerFrom="first"
+                reverse={true}
+                transition={{
+                  type: "spring",
+                  stiffness: 300,
+                  damping: 35,
+                  delay: 0.2,
+                }}
+              >
+                Alt du trenger å vite
+              </VerticalCutReveal>
+            </h2>
+
+            <TimelineContent
+              as="p"
+              animationNum={1}
+              timelineRef={faqsRef}
+              customVariants={revealVariants}
+              className="text-lg text-muted-foreground leading-relaxed"
+            >
+              Vi har samlet de vanligste spørsmålene her. Finner du ikke svar? Ta gjerne kontakt.
+            </TimelineContent>
+          </article>    
+        </div>
+
+        {/* Right side - FAQ Accordion */}
         <TimelineContent
-          as="span"
-          animationNum={0}
+          as="div"
+          animationNum={5}
           timelineRef={faqsRef}
           customVariants={revealVariants}
-          className="text-sm font-semibold"
         >
-          TRUSTED BY
-        </TimelineContent>
-
-        <h2 className="sm:text-5xl text-4xl font-medium">
-          <VerticalCutReveal
-            splitBy="words"
-            staggerDuration={0.08}
-            staggerFrom="first"
-            reverse={true}
-            containerClassName="justify-center"
-            transition={{
-              type: "spring",
-              stiffness: 300,
-              damping: 35,
-              delay: 0.2,
-            }}
-          >
-            Frequently Asked Questions
-          </VerticalCutReveal>
-        </h2>
-      </article>
-
-      <TimelineContent
-        as="div"
-        animationNum={1}
-        timelineRef={faqsRef}
-        customVariants={revealVariants}
-      >
-        <Accordion defaultValue="item-2">
+          <Accordion defaultValue="item-0">
           {faqData.map((item, index) => (
             <AccordionItem
               key={index}
@@ -174,6 +197,7 @@ export default function Faqs1() {
           ))}
         </Accordion>
       </TimelineContent>
+      </div>
     </div>
   );
 } 
