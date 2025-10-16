@@ -1,6 +1,5 @@
 'use client'
 import React from 'react'
-import { Poppins } from 'next/font/google'
 import { motion } from 'framer-motion'
 import {
   Wrench,
@@ -14,12 +13,6 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import PricingSection from '@/app/(frontend)/home/_components/Pricing'
-
-const poppins = Poppins({
-  weight: ['300', '400', '500', '600', '700'],
-  subsets: ['latin'],
-  display: 'swap',
-})
 
 const features = [
   {
@@ -78,7 +71,7 @@ const whyMaintenance = [
 
 export default function MaintenancePage() {
   return (
-    <div className={poppins.className}>
+    <div>
       {/* Hero Section */}
       <section className="min-h-auto pt-32 pb-5 bg-background">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">

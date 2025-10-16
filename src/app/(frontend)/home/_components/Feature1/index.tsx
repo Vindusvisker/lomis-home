@@ -36,21 +36,16 @@ const Feature1 = () => {
           customVariants={revealVariants}
           className="md:text-5xl sm:text-4xl text-3xl font-medium"
         >
-          Smartere funksjoner,{" "}
-          <span className="font-semibold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-            bygget for deg
-          </span>
+          En nettside som jobber for deg
         </TimelineContent>
         <TimelineContent
           as="p"
           animationNum={2}
           timelineRef={featuresRef}
           customVariants={revealVariants}
-          className="text-muted-foreground text-lg sm:text-xl leading-relaxed sm:w-[70%] w-full mx-auto"
+          className="text-muted-foreground text-lg sm:text-xl leading-relaxed sm:w-[80%] w-full mx-auto"
         >
-          Oppdag verktøyene som gjør det enkelt å eie en nettside, ferdig oppsatt, fleksibel å bruke og alltid oppdatert.
-
-        </TimelineContent>
+Vi bygger nettsider som gir deg en tydelig plass på nettet. Fra første skisse til ferdig side leverer vi kvalitet som varer.       </TimelineContent>
       </article>
       <div className="sm:grid sm:grid-cols-12 gap-4 sm:space-y-0 space-y-4">
         {/* Connecting the Dots */}

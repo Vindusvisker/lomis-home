@@ -1,13 +1,6 @@
 'use client'
 import React from 'react'
 import { FaqHero, FaqSection, FaqCta } from './_components'
-import { Poppins } from 'next/font/google'
-
-const poppins = Poppins({
-  weight: ['300', '400', '500', '600', '700'],
-  subsets: ['latin'],
-  display: 'swap',
-})
 
 export type FAQItem = {
   question: string
@@ -86,7 +79,7 @@ const faqData: FAQItem[] = [
 
 export default function FaqPage() {
   return (
-    <div className={poppins.className}>
+    <div>
       <FaqHero />
       <FaqSection faqs={faqData} />
       <FaqCta />

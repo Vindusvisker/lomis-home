@@ -1,10 +1,7 @@
 "use client";
 import { CpuArchitecture } from "./cpu-architecture";
-import Marquee from "@/components/ui/marquee";
-import { ProgressiveBlur } from "@/components/ui/progressive-blur";
 import { cn } from "@/utilities/ui";
 import { motion } from "framer-motion";
-import Testimonials1 from "../Testimonials1";
 import Link from "next/link";
 
 interface StreamLineHeroProps {
@@ -12,43 +9,10 @@ interface StreamLineHeroProps {
 }
 
 export default function StreamLineHero({ localTheme }: StreamLineHeroProps) {
-
-  const reviews = [
-    {
-      name: "Trale",
-      color: "bg-blue-600",
-      src: "projects/logos/logo-1.jpg",
-    },
-    {
-      name: "Jill",
-      color: "bg-orange-600",
-      src: "projects/logos/logo-2.jpg",
-    },
-    {
-      name: "John",
-      color: "bg-green-600",
-      src: "projects/logos/logo-3.jpg",
-    },
-    {
-      name: "Jane",
-      color: "bg-red-600",
-      src: "projects/logos/logo-4.jpg",
-    },
-    {
-      name: "Jenny",
-      color: "bg-yellow-600",
-      src: "projects/logos/logo-5.jpg",
-    },
-    {
-      name: "James",
-      color: "bg-purple-600",
-      src: "projects/logos/logo-6.jpg",
-    },
-  ];
   return (
     <section
       className={cn(
-        "min-h-screen pb-20",
+        "mx-auto pb-40 pt-20",
         localTheme === "dark" ? "dark bg-background" : "light bg-background",
       )}
     >
@@ -103,44 +67,14 @@ export default function StreamLineHero({ localTheme }: StreamLineHeroProps) {
               </motion.div>
             </motion.div>
           </div>
-          <div className="md:absolute md:top-0 md:mt-0 mt-2 2xl:-right-52 xl:-right-72 sm:-right-80 overflow-hidden -skew-x-12 md:h-[44rem] md:[mask-image:radial-gradient(ellipse_80%_50%_at_100%_50%,#000_70%,transparent_110%)] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_110%)] z-0">
+          <div className="hidden md:block md:absolute md:top-0 md:mt-0 mt-2 2xl:-right-52 xl:-right-72 sm:-right-80 overflow-hidden -skew-x-12 md:h-[44rem] md:[mask-image:radial-gradient(ellipse_80%_50%_at_100%_50%,#000_70%,transparent_110%)] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_110%)] z-0">
             <CpuArchitecture
               text="Lomis"
               className="[mask-image:radial-gradient(ellipse_55%_50%_at_50%_50%,#000_70%,transparent_95%)]"
             />
           </div>
         </div>
-        <div className="py-16 relative px-4">
-          <p className="text-center text-sm font-medium text-muted-foreground uppercase tracking-wider mb-2">
-            Vi bygger nettsider med banebrytende teknologi
-          </p>
-          <Marquee className="[--duration:20s]">
-            {reviews.map((review) => (
-              <div className="flex px-4 items-center" key={review.name}>
-                <img
-                  src={review.src}
-                  alt="booking"
-                  width="80"
-                  height="80"
-                  className="md:w-24 w-16 object-contain"
-                />
-              </div>
-            ))}
-          </Marquee>
-          <ProgressiveBlur
-            className="pointer-events-none absolute top-0 left-0 h-full w-[200px]"
-            direction="left"
-            blurIntensity={1}
-          />
-          <ProgressiveBlur
-            className="pointer-events-none absolute top-0 right-0 h-full w-[200px]"
-            direction="right"
-            blurIntensity={1}
-          />
-        </div>
       </div>
-
-      <Testimonials1 />
     </section>
   );
 }

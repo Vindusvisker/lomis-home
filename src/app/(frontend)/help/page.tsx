@@ -1,6 +1,5 @@
 'use client'
 import React from 'react'
-import { Poppins } from 'next/font/google'
 import { motion } from 'framer-motion'
 import { MessageCircle, BookOpen, HelpCircle, ArrowRight, Mail } from 'lucide-react'
 import Link from 'next/link'
@@ -16,12 +15,6 @@ import {
 } from '@/components/ui/combobox'
 import { useRouter } from 'next/navigation'
 import { getComboboxData } from '@/lib/search-data/help-search'
-
-const poppins = Poppins({
-  weight: ['300', '400', '500', '600', '700'],
-  subsets: ['latin'],
-  display: 'swap',
-})
 
 const helpCategories = [
   {
@@ -59,7 +52,7 @@ export default function HelpPage() {
   }
 
   return (
-    <div className={poppins.className}>
+    <div>
       {/* Hero Section */}
       <section className="min-h-auto pt-32 pb-20">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">

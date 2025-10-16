@@ -57,7 +57,7 @@ export function Banner({
             {...props}
             style={{ height: open ? height : '0' }}
             className={cn(
-              'relative z-50 flex flex-row font-mono items-center justify-center px-4 text-center text-sm font-medium transition-all duration-300',
+              'relative z-50 flex flex-row items-center justify-center px-4 text-center text-sm transition-all duration-300',
               variant === 'rainbow' && ' ',
               'dark:bg-zinc-950 bg-zinc-50',
               !open && 'hidden',

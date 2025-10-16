@@ -49,14 +49,14 @@ export default function HeroSection() {
         {/* Community Badge */}
         <div className="flex justify-center mb-8">
           <div className="bg-secondary px-4 py-1 rounded-full text-s uppercase tracking-wider font-medium text-secondary-foreground">
-          🤝 1 gratis feature ved oppstart
+          Med Lomis får du en nettside som bare funker.
           </div>
         </div>
 
         {/* Main Heading with Images */}
         <div className="text-center max-w-screen-xl mx-auto relative text-foreground">
           <h1 className="text-2xl md:text-3xl lg:text-5xl font-semibold  leading-tight">
-          Vi gjør det enkelt for <br className="sm:hidden" />
+          Hos oss slipper du utdaterte plattformer og tung drift. <br className="sm:hidden" />
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -82,10 +82,10 @@ export default function HeroSection() {
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
-            små bedrifter å få en profesjonell nettside raskt, rimelig
+            Vi gir deg moderne teknologi med fart,
           </h1>
 
-          <h1 className="text-2xl md:text-3xl lg:text-5xl font-bold  leading-tight">
+          <h1 className="text-2xl md:text-3xl lg:text-5xl font-semi-bold  leading-tight">
           <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -111,7 +111,7 @@ export default function HeroSection() {
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
-          og uten hodebry.
+            sikkerhet og fleksibilitet fra dag én.
           </h1>
         </div>
         <div className="sm:flex grid grid-cols-2 gap-8 bg-muted mt-8 w-full mx-auto px-8 py-6 border rounded-2xl border-border">

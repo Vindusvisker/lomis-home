@@ -1,6 +1,5 @@
 'use client'
 import React, { useRef } from 'react'
-import { Poppins } from 'next/font/google'
 import {
   Users,
   Award,
@@ -16,12 +15,6 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { TimelineContent } from '@/components/ui/timeline-animation'
-
-const poppins = Poppins({
-  weight: ['300', '400', '500', '600', '700'],
-  subsets: ['latin'],
-  display: 'swap',
-})
 
 const benefits = [
   {
@@ -149,7 +142,7 @@ export default function ResellerPage() {
   }
 
   return (
-    <div className={poppins.className}>
+    <div>
       {/* Hero Section */}
       <section ref={heroRef} className="min-h-auto pt-32 pb-5 bg-background">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
