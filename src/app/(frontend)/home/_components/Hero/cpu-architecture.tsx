@@ -232,12 +232,13 @@ const CpuArchitecture = ({
         />
         {/* CPU Text */}
         <text
-          x="92.5"
+          x="94"
           y="52.5"
           fontSize="7.5"
           fill={animateText ? "url(#cpu-text-gradient)" : "white"}
           fontWeight="500"
           letterSpacing="0.05em"
+          fontFamily="var(--font-fredoka), sans-serif"
         >
           {text}
         </text>
