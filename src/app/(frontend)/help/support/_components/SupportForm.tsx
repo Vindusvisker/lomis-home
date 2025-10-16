@@ -55,10 +55,10 @@ export default function SupportForm() {
         animationNum={0}
         timelineRef={formRef}
         customVariants={revealVariants}
-        className="bg-white rounded-2xl border-2 border-gray-200 p-8 shadow-lg"
+        className="bg-card rounded-2xl border border-border p-8"
       >
-        <h2 className="text-2xl font-semibold text-gray-900 mb-2">Send oss en melding</h2>
-        <p className="text-gray-600 mb-8">
+        <h2 className="text-2xl font-semibold text-foreground mb-2">Send oss en melding</h2>
+        <p className="text-muted-foreground mb-8">
           Fyll ut skjemaet under, så kommer vi tilbake til deg så snart som mulig.
         </p>
 
@@ -80,7 +80,7 @@ export default function SupportForm() {
             timelineRef={formRef}
             customVariants={revealVariants}
           >
-            <label htmlFor="name" className="block text-sm font-medium text-gray-900 mb-2">
+            <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
               Navn *
             </label>
             <input
@@ -89,7 +89,7 @@ export default function SupportForm() {
               required
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full h-12 px-4 rounded-xl border-2 border-gray-200 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20 transition-all"
+              className="w-full h-12 px-4 rounded-xl border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all bg-background text-foreground"
               placeholder="Ditt fulle navn"
             />
           </TimelineContent>
@@ -101,7 +101,7 @@ export default function SupportForm() {
             timelineRef={formRef}
             customVariants={revealVariants}
           >
-            <label htmlFor="email" className="block text-sm font-medium text-gray-900 mb-2">
+            <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
               E-post *
             </label>
             <input
@@ -110,7 +110,7 @@ export default function SupportForm() {
               required
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full h-12 px-4 rounded-xl border-2 border-gray-200 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20 transition-all"
+              className="w-full h-12 px-4 rounded-xl border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all bg-background text-foreground"
               placeholder="din.epost@eksempel.no"
             />
           </TimelineContent>
@@ -122,7 +122,7 @@ export default function SupportForm() {
             timelineRef={formRef}
             customVariants={revealVariants}
           >
-            <label htmlFor="subject" className="block text-sm font-medium text-gray-900 mb-2">
+            <label htmlFor="subject" className="block text-sm font-medium text-foreground mb-2">
               Emne *
             </label>
             <input
@@ -131,7 +131,7 @@ export default function SupportForm() {
               required
               value={formData.subject}
               onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-              className="w-full h-12 px-4 rounded-xl border-2 border-gray-200 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20 transition-all"
+              className="w-full h-12 px-4 rounded-xl border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all bg-background text-foreground"
               placeholder="Hva gjelder henvendelsen?"
             />
           </TimelineContent>
@@ -143,14 +143,14 @@ export default function SupportForm() {
             timelineRef={formRef}
             customVariants={revealVariants}
           >
-            <label htmlFor="priority" className="block text-sm font-medium text-gray-900 mb-2">
+            <label htmlFor="priority" className="block text-sm font-medium text-foreground mb-2">
               Prioritet
             </label>
             <select
               id="priority"
               value={formData.priority}
               onChange={(e) => setFormData({ ...formData, priority: e.target.value })}
-              className="w-full h-12 px-4 rounded-xl border-2 border-gray-200 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20 transition-all bg-white"
+              className="w-full h-12 px-4 rounded-xl border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all bg-background text-foreground"
             >
               <option value="low">Lav - Generell henvendelse</option>
               <option value="normal">Normal - Vanlig support</option>
@@ -166,7 +166,7 @@ export default function SupportForm() {
             timelineRef={formRef}
             customVariants={revealVariants}
           >
-            <label htmlFor="message" className="block text-sm font-medium text-gray-900 mb-2">
+            <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
               Melding *
             </label>
             <textarea
@@ -175,7 +175,7 @@ export default function SupportForm() {
               rows={6}
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20 transition-all resize-none"
+              className="w-full px-4 py-3 rounded-xl border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all resize-none bg-background text-foreground"
               placeholder="Beskriv ditt problem eller spørsmål i detalj..."
             />
           </TimelineContent>
@@ -190,7 +190,7 @@ export default function SupportForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full h-14 px-8 rounded-xl text-white font-medium bg-gradient-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 transition-all shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full h-14 px-8 rounded-xl text-primary-foreground font-medium bg-primary hover:bg-primary/90 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {isSubmitting ? (
                 <>

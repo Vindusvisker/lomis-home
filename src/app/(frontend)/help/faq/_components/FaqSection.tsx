@@ -63,7 +63,7 @@ export default function FaqSection({ faqs }: FaqSectionProps) {
   const hasResults = faqs.length > 0
 
   return (
-    <section className="py-20 bg-gradient-to-b from-white to-neutral-50" ref={faqRef}>
+    <section className="py-20 bg-background" ref={faqRef}>
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
         {!hasResults ? (
           <TimelineContent
@@ -75,10 +75,10 @@ export default function FaqSection({ faqs }: FaqSectionProps) {
           >
             <div className="max-w-md mx-auto">
               <div className="text-6xl mb-4">🔍</div>
-              <h3 className="text-2xl font-semibold text-gray-900 mb-3">
+              <h3 className="text-2xl font-semibold text-foreground mb-3">
                 Ingen resultater funnet
               </h3>
-              <p className="text-gray-600">
+              <p className="text-muted-foreground">
                 Prøv å søke med andre søkeord, eller ta kontakt med oss direkte for å få svar på
                 ditt spørsmål.
               </p>
@@ -105,14 +105,14 @@ export default function FaqSection({ faqs }: FaqSectionProps) {
                   >
                     {/* Category Header */}
                     <div className="flex items-start gap-4">
-                      <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-lg shadow-orange-500/30">
-                        <Icon className="w-6 h-6 text-white" />
+                      <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                        <Icon className="w-6 h-6 text-primary" />
                       </div>
                       <div>
-                        <h2 className="text-3xl font-semibold text-gray-900 mb-2">
+                        <h2 className="text-3xl font-semibold text-foreground mb-2">
                           {config.title}
                         </h2>
-                        <p className="text-gray-600">{config.description}</p>
+                        <p className="text-muted-foreground">{config.description}</p>
                       </div>
                     </div>
 
@@ -122,7 +122,7 @@ export default function FaqSection({ faqs }: FaqSectionProps) {
                         <AccordionItem
                           key={index}
                           value={`item-${index}`}
-                          className="mb-3 rounded-xl bg-white border border-neutral-200 shadow-sm hover:shadow-md transition-shadow w-full data-[active]:pb-3"
+                          className="mb-3 rounded-xl bg-card border border-border hover:border-primary/30 transition-colors duration-200 w-full data-[active]:pb-3"
                         >
                           <TimelineContent
                             as="div"
@@ -132,10 +132,10 @@ export default function FaqSection({ faqs }: FaqSectionProps) {
                           >
                             <AccordionHeader
                               customIcon
-                              className="hover:no-underline p-0 pl-6 py-4 relative data-[active]:bg-transparent hover:bg-neutral-50 text-neutral-950 hover:text-neutral-950 data-[active]:text-neutral-950 text-base sm:text-lg transition-colors"
+                              className="hover:no-underline p-0 pl-6 py-4 relative data-[active]:bg-transparent hover:bg-muted/50 text-foreground hover:text-foreground data-[active]:text-foreground text-base sm:text-lg transition-colors"
                             >
                               <span className="font-medium pr-4">{faq.question}</span>
-                              <span className="relative group-data-[active]:rotate-90 border border-neutral-200 bg-orange-50 text-orange-600 p-2 -translate-x-1 rounded-xl transition-all duration-300 group-hover:bg-orange-100">
+                              <span className="relative group-data-[active]:rotate-90 border border-border bg-primary/10 text-primary p-2 -translate-x-1 rounded-xl transition-all duration-300 group-hover:bg-primary/20">
                                 <Plus className="group-data-[active]:rotate-90 transition-all duration-300 w-5 h-5" />
                               </span>
                             </AccordionHeader>
@@ -147,10 +147,10 @@ export default function FaqSection({ faqs }: FaqSectionProps) {
                             customVariants={revealVariants}
                           >
                             <AccordionPanel
-                              className="space-y-4 w-full mx-auto bg-white"
-                              articleClassName="pt-3 px-6 pb-2 bg-white"
+                              className="space-y-4 w-full mx-auto bg-card"
+                              articleClassName="pt-3 px-6 pb-2 bg-card"
                             >
-                              <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                                 {faq.answer}
                               </p>
                             </AccordionPanel>

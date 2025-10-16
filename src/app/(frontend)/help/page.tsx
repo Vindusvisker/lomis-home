@@ -29,9 +29,6 @@ const helpCategories = [
     description: 'Finn svar på de vanligste spørsmålene om våre tjenester, priser og teknisk support.',
     icon: HelpCircle,
     href: '/help/faq',
-    color: 'from-orange-500 to-red-500',
-    bgColor: 'bg-orange-50',
-    iconColor: 'text-orange-600',
     stats: '11 artikler',
   },
   {
@@ -39,9 +36,6 @@ const helpCategories = [
     description: 'Kontakt vårt supportteam for personlig hjelp med din nettside eller tekniske spørsmål.',
     icon: MessageCircle,
     href: '/help/support',
-    color: 'from-blue-500 to-cyan-500',
-    bgColor: 'bg-blue-50',
-    iconColor: 'text-blue-600',
     stats: '24/7 tilgjengelig',
   },
   {
@@ -49,9 +43,6 @@ const helpCategories = [
     description: 'Utforsk vår komplette dokumentasjon for å lære alt om plattformen og funksjoner.',
     icon: BookOpen,
     href: '/help/documentation',
-    color: 'from-purple-500 to-pink-500',
-    bgColor: 'bg-purple-50',
-    iconColor: 'text-purple-600',
     stats: 'Kommer snart',
   },
 ]
@@ -75,22 +66,22 @@ export default function HelpPage() {
           <div className="text-center space-y-8">
             {/* Breadcrumb */}
             <motion.div
-              className="flex items-center justify-center gap-2 text-sm text-gray-600"
+              className="flex items-center justify-center gap-2 text-sm text-muted-foreground"
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <a href="/" className="hover:text-orange-600 transition-colors">
+              <a href="/" className="hover:text-primary transition-colors">
                 Hjem
               </a>
               <span>/</span>
-              <span className="text-gray-900 font-medium">Hjelp</span>
+              <span className="text-foreground font-medium">Hjelp</span>
             </motion.div>
 
             {/* Main Heading */}
             <div>
               <motion.span
-                className="inline-block text-sm font-semibold text-orange-600 mb-4"
+                className="inline-block text-sm font-semibold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent mb-4"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
@@ -98,21 +89,18 @@ export default function HelpPage() {
                 HJELPESENTER
               </motion.span>
               <motion.h1
-                className="lg:text-7xl md:text-6xl text-5xl font-semibold text-gray-900 mb-6"
+                className="lg:text-7xl md:text-6xl text-5xl font-semibold text-foreground mb-6"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.3 }}
               >
-                Hvordan kan vi{' '}
-                <span className="bg-gradient-to-r from-red-500 to-orange-600 bg-clip-text text-transparent">
-                  hjelpe deg?
-                </span>
+                Hvordan kan vi hjelpe deg?
               </motion.h1>
             </div>
 
             {/* Subtitle */}
             <motion.p
-              className="text-gray-600 text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed"
+              className="text-muted-foreground text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
@@ -133,14 +121,14 @@ export default function HelpPage() {
                 type="artikkel"
                 onValueChange={handleSearchSelect}
               >
-                <ComboboxTrigger className="w-full h-14 justify-start text-left font-normal text-gray-600 hover:text-gray-900 hover:bg-gray-50">
+                <ComboboxTrigger className="w-full h-14 justify-start text-left font-normal text-muted-foreground bg-card border-border hover:bg-muted hover:text-muted-foreground transition-colors">
                   Søk i FAQ, Support og Dokumentasjon...
                 </ComboboxTrigger>
                 <ComboboxContent popoverOptions={{ className: 'w-[var(--radix-popover-trigger-width)]' }}>
                   <ComboboxInput placeholder="Skriv for å søke..." />
-                  <ComboboxList className="max-h-[400px]">
+                  <ComboboxList className="max-h-[400px] rounded-2xl">
                     <ComboboxEmpty>
-                      <div className="text-center py-6 text-sm text-gray-600">
+                      <div className="text-center py-6 text-sm rounded-2xl text-muted-foreground">
                         <p>Ingen resultater funnet.</p>
                         <p className="mt-2">Prøv å søke med andre søkeord.</p>
                       </div>
@@ -152,10 +140,10 @@ export default function HelpPage() {
                           value={item.value}
                           keywords={[item.searchTerms || item.label.toLowerCase()]}
                         >
-                          <div className="flex flex-col gap-1 py-1">
-                            <span className="font-medium text-sm leading-tight">{item.label}</span>
+                          <div className="flex flex-col gap-1 py-1 rounded-2xl">
+                            <span className="font-medium text-sm  leading-tight">{item.label}</span>
                             {item.description && (
-                              <span className="text-xs text-gray-500 line-clamp-1">
+                              <span className="text-xs text-muted-foreground line-clamp-1">
                                 {item.description}
                               </span>
                             )}
@@ -172,7 +160,7 @@ export default function HelpPage() {
       </section>
 
       {/* Help Categories */}
-      <section className="py-20 bg-gradient-to-b from-white to-neutral-50">
+      <section className="py-20 bg-background">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
           <div className="grid md:grid-cols-3 gap-8">
             {helpCategories.map((category, index) => {
@@ -185,28 +173,24 @@ export default function HelpPage() {
                   transition={{ duration: 0.5, delay: 0.8 + index * 0.15 }}
                 >
                   <Link href={category.href}>
-                    <div className="group h-full p-8 rounded-2xl bg-white border-2 border-gray-200 hover:border-transparent hover:shadow-xl transition-all duration-300 relative overflow-hidden">
-                      {/* Gradient border on hover */}
-                      <div className={`absolute inset-0 bg-gradient-to-br ${category.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10`} />
-                      <div className="absolute inset-[2px] bg-white rounded-2xl -z-10" />
-
+                    <div className="group h-full p-8 rounded-2xl bg-card border border-border hover:border-primary/30 transition-colors duration-200">
                       {/* Icon */}
-                      <div className={`inline-flex items-center justify-center w-14 h-14 rounded-xl ${category.bgColor} mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                        <Icon className={`w-7 h-7 ${category.iconColor}`} />
+                      <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-primary/10 mb-6">
+                        <Icon className="w-7 h-7 text-primary" />
                       </div>
 
                       {/* Content */}
-                      <h3 className="text-2xl font-semibold text-gray-900 mb-3 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-orange-600 group-hover:to-red-600 transition-all">
+                      <h3 className="text-2xl font-semibold text-foreground mb-3">
                         {category.title}
                       </h3>
-                      <p className="text-gray-600 text-base leading-relaxed mb-6">
+                      <p className="text-muted-foreground text-base leading-relaxed mb-6">
                         {category.description}
                       </p>
 
                       {/* Stats */}
                       <div className="flex items-center justify-between">
-                        <span className="text-sm font-medium text-gray-500">{category.stats}</span>
-                        <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-orange-600 group-hover:translate-x-1 transition-all" />
+                        <span className="text-sm font-medium text-muted-foreground">{category.stats}</span>
+                        <ArrowRight className="w-5 h-5 text-foreground/20 group-hover:text-primary transition-colors duration-200" />
                       </div>
                     </div>
                   </Link>
@@ -218,7 +202,7 @@ export default function HelpPage() {
       </section>
 
       {/* Quick Contact Section */}
-      <section className="py-20 bg-neutral-50">
+      <section className="py-20 bg-background">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
@@ -226,25 +210,25 @@ export default function HelpPage() {
             transition={{ duration: 0.6, delay: 1.2 }}
             className="text-center space-y-6"
           >
-            <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-foreground">
               Trenger du umiddelbar hjelp?
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Vårt supportteam er klare til å hjelpe deg med alle dine spørsmål.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
               <a
                 href="/help/support"
-                className="inline-flex items-center gap-2 text-base font-medium h-14 px-8 rounded-xl text-white bg-gradient-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 transition-all shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 group"
+                className="inline-flex items-center gap-2 text-base font-medium h-14 px-8 rounded-xl text-primary-foreground bg-primary hover:bg-primary/90 transition-colors duration-200 group"
               >
-                <MessageCircle className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                <MessageCircle className="w-5 h-5" />
                 Kontakt Support
               </a>
               <a
                 href="mailto:support@nett-stillaset.no"
-                className="inline-flex items-center gap-2 text-base font-medium h-14 px-8 rounded-xl text-gray-900 border-2 border-gray-200 hover:border-orange-500 hover:bg-orange-50 transition-all group"
+                className="inline-flex items-center gap-2 text-base font-medium h-14 px-8 rounded-xl text-foreground border border-border hover:border-primary/30 transition-colors duration-200 group"
               >
-                <Mail className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                <Mail className="w-5 h-5" />
                 Send e-post
               </a>
             </div>

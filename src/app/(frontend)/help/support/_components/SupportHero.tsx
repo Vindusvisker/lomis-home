@@ -3,31 +3,31 @@ import { motion } from 'framer-motion'
 
 export default function SupportHero() {
   return (
-    <section className="min-h-auto bg-white pt-32 pb-16">
+    <section className="min-h-auto bg-background pt-32 pb-16">
       <div className="w-full max-w-5xl mx-auto px-4 sm:px-10">
         <div className="text-center space-y-6">
           {/* Breadcrumb */}
           <motion.div
-            className="flex items-center justify-center gap-2 text-sm text-gray-600"
+            className="flex items-center justify-center gap-2 text-sm text-muted-foreground"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <a href="/" className="hover:text-orange-600 transition-colors">
+            <a href="/" className="hover:text-primary transition-colors">
               Hjem
             </a>
             <span>/</span>
-            <a href="/help" className="hover:text-orange-600 transition-colors">
+            <a href="/help" className="hover:text-primary transition-colors">
               Hjelp
             </a>
             <span>/</span>
-            <span className="text-gray-900 font-medium">Support</span>
+            <span className="text-foreground font-medium">Support</span>
           </motion.div>
 
           {/* Main Heading */}
           <div>
             <motion.span
-              className="inline-block text-sm font-semibold text-orange-600 mb-4"
+              className="inline-block text-sm font-semibold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent mb-4"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
@@ -35,21 +35,18 @@ export default function SupportHero() {
               VI ER HER FOR DEG
             </motion.span>
             <motion.h1
-              className="lg:text-7xl md:text-6xl text-5xl font-semibold text-gray-900 mb-6"
+              className="lg:text-7xl md:text-6xl text-5xl font-semibold text-foreground mb-6"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
             >
-              Kontakt{' '}
-              <span className="bg-gradient-to-r from-red-500 to-orange-600 bg-clip-text text-transparent">
-                Support
-              </span>
+              Kontakt Support
             </motion.h1>
           </div>
 
           {/* Subtitle */}
           <motion.p
-            className="text-gray-600 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed"
+            className="text-muted-foreground text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
@@ -66,8 +63,8 @@ export default function SupportHero() {
             transition={{ duration: 0.6, delay: 0.6 }}
           >
             <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-            <span className="text-gray-600">
-              Gjennomsnittlig responstid: <span className="font-semibold text-gray-900">2-4 timer</span>
+            <span className="text-muted-foreground">
+              Gjennomsnittlig responstid: <span className="font-semibold text-foreground">2-4 timer</span>
             </span>
           </motion.div>
         </div>
