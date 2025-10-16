@@ -44,14 +44,8 @@ export default function HeroSection() {
     
   ];
   return (
-    <div className="bg-background grid place-content-center pb-36 pt-36 px-4 md:px-8 lg:px-16 relative">
+    <div className="bg-background grid place-content-center pb-56 pt-36 px-4 md:px-8 lg:px-16 relative">
       <div className="max-w-6xl mx-auto">
-        {/* Community Badge */}
-        <div className="flex justify-center mb-8">
-          <div className="bg-secondary px-4 py-2 rounded-full text-xs sm:text-sm uppercase tracking-wider font-medium text-secondary-foreground">
-          Med Lomis får du en nettside som bare funker.
-          </div>
-        </div>
 
         {/* Stats left on desktop, top on mobile/tablet */}
         <div className="lg:grid lg:grid-cols-2 lg:gap-12 lg:items-center">
@@ -90,7 +84,7 @@ export default function HeroSection() {
 
           {/* Text Section - Right on desktop, bottom on mobile */}
           <div className="lg:text-left text-center relative text-foreground">
-            <h1 className="text-2xl md:text-3xl lg:text-5xl font-semibold leading-tight">
+            <h1 className="text-2xl md:text-3xl lg:text-5xl font-light leading-tight">
             Hos oss slipper du utdaterte plattformer og tung drift. <br className="sm:hidden" />
               <TooltipProvider>
                 <Tooltip>
@@ -117,11 +111,12 @@ export default function HeroSection() {
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
-              Vi gir deg moderne teknologi med fart,
             </h1>
 
-            <h1 className="text-2xl md:text-3xl lg:text-5xl font-semi-bold leading-tight">
-            <TooltipProvider>
+            <h2 className="text-2xl md:text-3xl lg:text-5xl font-extra-light leading-tight mt-4">
+              Vi gir deg moderne teknologi med fart,
+              <br />
+              <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <div className="inline-block mx-2 align-middle">
@@ -147,7 +142,7 @@ export default function HeroSection() {
                 </Tooltip>
               </TooltipProvider>
               sikkerhet og fleksibilitet fra dag én.
-            </h1>
+            </h2>
 
             {/* CTA Button */}
             <div className="lg:flex lg:justify-start flex justify-center mt-8">

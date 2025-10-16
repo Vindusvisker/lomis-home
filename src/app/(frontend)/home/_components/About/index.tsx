@@ -190,7 +190,7 @@ export default function About() {
             {/* <TimelineContent as="h1" animationNum={8} timelineRef={heroRef} customVariants={revealVariants} className="text-4xl md:text-5xl !leading-[110%] font-semibold text-foreground mb-8">
               Crafting Words That Make a Difference.
             </TimelineContent> */}
-            <h1 className="sm:text-4xl md:text-5xl text-2xl !leading-[110%] font-semibold text-foreground mb-8">
+            <h1 className="sm:text-4xl md:text-5xl text-2xl !leading-[110%] font-light text-foreground mb-8">
               <VerticalCutReveal
                 splitBy="words"
                 staggerDuration={0.1}
