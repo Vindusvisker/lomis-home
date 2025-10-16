@@ -1,6 +1,6 @@
 'use client'
 import React from 'react'
-import { ContactHero, CalendarWidget, ContactInfo } from './_components'
+import { ContactHero, CalendarWidget, ContactInfo} from './_components'
 
 export default function ContactPage() {
   return (
