@@ -3,7 +3,6 @@ import { CpuArchitecture } from "./cpu-architecture";
 import Marquee from "@/components/ui/marquee";
 import { ProgressiveBlur } from "@/components/ui/progressive-blur";
 import { cn } from "@/utilities/ui";
-import { Play } from "lucide-react";
 import { motion } from "framer-motion";
 import Testimonials1 from "../Testimonials1";
 import Link from "next/link";
@@ -63,16 +62,16 @@ export default function StreamLineHero({ localTheme }: StreamLineHeroProps) {
               transition={{ duration: 1, delay: 0.3 }}
             >
               <motion.h2
-                className="lg:text-6xl xl:text-7xl sm:text-5xl text-3xl font-normal text-foreground sm:mb-6 mb-2 leading-tight"
+                className="lg:text-6xl xl:text-7xl sm:text-5xl text-3xl font-semi-bold text-foreground sm:mb-6 mb-2 leading-tight"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.5 }}
               >
-                Profesjonell{" "}
+                Vi får bedriften din{" "}
                 <span className="font-semibold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-                 Nettside
+                på nett
                 </span>{" "}
-                For Små Bedrifter
+                
               </motion.h2>
               <motion.p
                 className="text-muted-foreground text-lg sm:text-xl sm:mb-12 mb-8 leading-relaxed xl:w-[80%] lg:w-[70%] md:w-[60%] w-[90%]"
@@ -80,8 +79,8 @@ export default function StreamLineHero({ localTheme }: StreamLineHeroProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.7 }}
               >
-                Bygg nettsiden din raskt og enkelt
-                Ferdig nettside på én uke, uten oppstartskostnad.
+                Vi i Lomis kan
+                ferdigstille nettsiden din på én uke, uten oppstartskostnad.
                 Hosting, drift og support inkludert.
               </motion.p>
               {/* <Buttons /> */}
@@ -91,12 +90,8 @@ export default function StreamLineHero({ localTheme }: StreamLineHeroProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.9 }}
               >
-                <Link href="/contact" className="text-base font-medium h-12 px-6 rounded-xl bg-primary text-primary-foreground flex items-center gap-2 hover:opacity-90 transition-all shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 group">
-                 Ta en prat med oss
-                </Link>
-                <Link href="/projects" className="text-base font-medium h-12 px-6 text-foreground flex items-center gap-2 rounded-xl border-2 border-border hover:border-primary hover:bg-primary/5 transition-all group">
-                  <Play className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                  Se våre prosjekter
+                <Link href="/projects" className="text-base font-medium h-12 px-6 rounded-xl bg-primary text-primary-foreground flex items-center gap-2 hover:opacity-90 transition-all shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 group">
+                 Se prosjekter
                 </Link>
               </motion.div>
               <motion.div
@@ -113,10 +108,9 @@ export default function StreamLineHero({ localTheme }: StreamLineHeroProps) {
               text="Lomis"
               className="[mask-image:radial-gradient(ellipse_55%_50%_at_50%_50%,#000_70%,transparent_95%)]"
             />
-            <div className="absolute bottom-0 left-0 right-0 -z-10 top-0 dark:bg-[repeating-linear-gradient(135deg,#131313_0px_1px,transparent_1px_16px)] bg-[repeating-linear-gradient(135deg,#d6d6d6_0px_1px,transparent_1px_16px)] [mask-image:radial-gradient(ellipse_35%_50%_at_50%_50%,#000_70%,transparent_95%)]"></div>
           </div>
         </div>
-        <div className="py-5 relative px-4">
+        <div className="py-16 relative px-4">
           <p className="text-center text-sm font-medium text-muted-foreground uppercase tracking-wider mb-2">
             Vi bygger nettsider med banebrytende teknologi
           </p>
