@@ -194,75 +194,75 @@ to { background-position: 200% 0; }
   }
 
   :root {
-    /* Orange & Sage Light Theme */
-    --background: 60 20% 98%;
-    --foreground: 150 15% 20%;
+    /* Orange & Warm Stone Light Theme */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 150 15% 20%;
+    --card-foreground: 0 0% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 150 15% 20%;
+    --popover-foreground: 0 0% 10%;
 
     --primary: 35 100% 52%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 140 15% 92%;
-    --secondary-foreground: 150 15% 20%;
+    --secondary: 30 12% 92%;
+    --secondary-foreground: 30 8% 25%;
 
-    --muted: 140 12% 90%;
-    --muted-foreground: 150 8% 35%;
+    --muted: 30 8% 92%;
+    --muted-foreground: 30 5% 40%;
 
-    --accent: 15 70% 55%;
+    --accent: 20 75% 58%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 140 12% 85%;
-    --input: 140 12% 85%;
+    --border: 30 8% 88%;
+    --input: 30 8% 88%;
     --ring: 35 100% 52%;
 
-    --radius: 0.2rem;
+    --radius: 0.5rem;
 
-    --success: 196 52% 74%;
-    --warning: 34 89% 85%;
-    --error: 10 100% 86%;
+    --success: 142 71% 45%;
+    --warning: 38 92% 50%;
+    --error: 0 84% 60%;
   }
 
   [data-theme='dark'] {
-    /* Orange & Sage Dark Theme */
-    --background: 150 10% 8%;
-    --foreground: 60 20% 98%;
+    /* Orange & Warm Dark Theme */
+    --background: 0 0% 10%;
+    --foreground: 0 0% 98%;
 
-    --card: 150 8% 12%;
-    --card-foreground: 60 20% 98%;
+    --card: 30 5% 15%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 150 8% 12%;
-    --popover-foreground: 60 20% 98%;
+    --popover: 30 5% 15%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 35 100% 52%;
+    --primary: 35 100% 55%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 140 15% 15%;
-    --secondary-foreground: 140 15% 92%;
+    --secondary: 30 8% 20%;
+    --secondary-foreground: 30 12% 90%;
 
-    --muted: 140 10% 20%;
-    --muted-foreground: 140 12% 65%;
+    --muted: 30 5% 25%;
+    --muted-foreground: 30 5% 65%;
 
-    --accent: 15 70% 55%;
+    --accent: 20 75% 58%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 60 20% 98%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 140 10% 25%;
-    --input: 140 10% 20%;
-    --ring: 35 100% 52%;
+    --border: 30 5% 25%;
+    --input: 30 5% 20%;
+    --ring: 35 100% 55%;
 
-    --success: 196 100% 14%;
-    --warning: 34 51% 25%;
-    --error: 10 39% 43%;
+    --success: 142 71% 35%;
+    --warning: 38 92% 45%;
+    --error: 0 84% 50%;
   }
 }
 

@@ -34,7 +34,7 @@ export default function CalendarWidget() {
       >
         <div className="rounded-2xl overflow-hidden shadow-xl border-2 border-gray-200 bg-white">
           <InlineWidget
-            url="https://calendly.com/nett-stillaset/intro"
+            url="https://calendly.com/lomis/intro"
             styles={{
               height: '700px',
               minWidth: '100%',

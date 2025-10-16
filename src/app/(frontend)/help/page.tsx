@@ -225,7 +225,7 @@ export default function HelpPage() {
                 Kontakt Support
               </a>
               <a
-                href="mailto:support@nett-stillaset.no"
+                href="mailto:support@lomis.no"
                 className="inline-flex items-center gap-2 text-base font-medium h-14 px-8 rounded-xl text-foreground border border-border hover:border-primary/30 transition-colors duration-200 group"
               >
                 <Mail className="w-5 h-5" />

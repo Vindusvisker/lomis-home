@@ -17,7 +17,7 @@ export const Logo = (props: Props) => {
     <>
       {/* Light mode - original black logo */}
       <img
-        alt="Nett-stillaset Logo"
+        alt="Lomis Logo"
         width={250}
         height={50}
         loading={loading}
@@ -28,7 +28,7 @@ export const Logo = (props: Props) => {
       />
       {/* Dark mode - white logo */}
       <img
-        alt="Nett-stillaset Logo"
+        alt="Lomis Logo"
         width={250}
         height={50}
         loading={loading}

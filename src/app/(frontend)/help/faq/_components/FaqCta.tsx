@@ -99,10 +99,10 @@ export default function FaqCta() {
                   <div className="flex items-center gap-2">
                     <Mail className="w-4 h-4 text-primary" />
                     <a
-                      href="mailto:support@nett-stillaset.no"
+                      href="mailto:support@lomis.no"
                       className="hover:text-primary transition-colors"
                     >
-                      support@nett-stillaset.no
+                      support@lomis.no
                     </a>
                   </div>
                   <div className="w-px h-4 bg-border" />

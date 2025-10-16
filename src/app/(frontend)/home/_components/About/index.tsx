@@ -54,7 +54,7 @@ export default function About() {
                 customVariants={revealVariants}
                 className="text-sm font-medium text-muted-foreground"
               >
-                BAK NETT-STILLASET
+                BAK LOMIS
               </TimelineContent>
             </div>
             <div className="flex gap-4">
@@ -224,7 +224,7 @@ export default function About() {
                 <p className="leading-relaxed text-foreground">
                 Min reise startet med å utvikle <span className="font-semibold text-foreground">digitale løsninger</span> for oppstartsbedrifter,
                 og i dag hjelper jeg <span className="font-semibold text-foreground">små bedrifter</span> med å få <span className="font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">profesjonelle nettsider</span>, samt større bedrifter med å utvikle <span className="font-semibold text-foreground">enterprise software</span>!
-                Med <span className="font-bold text-primary">Nett-Stillaset</span> har jeg laget en <span className="font-semibold text-foreground">komplett plattform</span> som tar hånd om både <span className="font-semibold text-foreground">oppsett</span>, <span className="font-semibold text-foreground">drift</span> og <span className="font-semibold text-foreground">support</span>.
+                Med <span className="font-bold text-primary">Lomis</span> har jeg laget en <span className="font-semibold text-foreground">komplett plattform</span> som tar hånd om både <span className="font-semibold text-foreground">oppsett</span>, <span className="font-semibold text-foreground">drift</span> og <span className="font-semibold text-foreground">support</span>.
                 </p>
               </TimelineContent>
               <TimelineContent

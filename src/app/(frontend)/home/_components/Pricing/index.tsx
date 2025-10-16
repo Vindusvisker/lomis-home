@@ -73,7 +73,7 @@ const faqData = [
   {
     question: "Kan jeg ikke bare lage en nettside selv?",
     answer:
-      "Jo, det kan du. Men de fleste småbedrifter har ikke tid eller lyst til å bruke titalls timer på å lære design, SEO, sikkerhet og drift. Med Nett-Stillaset får du en ferdig løsning på én uke, bygget med moderne teknologi og optimalisert fra start.",
+      "Jo, det kan du. Men de fleste småbedrifter har ikke tid eller lyst til å bruke titalls timer på å lære design, SEO, sikkerhet og drift. Med Lomis får du en ferdig løsning på én uke, bygget med moderne teknologi og optimalisert fra start.",
   },
   {
     question: "Kan jeg tilpasse siden selv etter at den er satt opp?",

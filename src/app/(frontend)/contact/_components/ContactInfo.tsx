@@ -1,7 +1,7 @@
 'use client'
 import { useRef } from 'react'
 import { TimelineContent } from '@/components/ui/timeline-animation'
-import { Mail, Phone, Clock, MapPin } from 'lucide-react'
+import { Mail, Phone, MapPin } from 'lucide-react'
 
 export default function ContactInfo() {
   const infoRef = useRef<HTMLDivElement>(null)
@@ -28,10 +28,8 @@ export default function ContactInfo() {
       icon: Mail,
       title: 'E-post',
       description: 'Send oss en e-post når som helst',
-      value: 'kontakt@nett-stillaset.no',
-      href: 'mailto:kontakt@nett-stillaset.no',
-      color: 'from-blue-500 to-cyan-500',
-      bgColor: 'bg-blue-50',
+      value: 'kontakt@lomis.no',
+      href: 'mailto:kontakt@lomis.no',
     },
     {
       icon: Phone,
@@ -39,15 +37,7 @@ export default function ContactInfo() {
       description: 'Ring oss på hverdager',
       value: '+47 958 37 274',
       href: 'tel:+4795837274',
-      color: 'from-green-500 to-emerald-500',
-      bgColor: 'bg-green-50',
     },
-  ]
-
-  const businessHours = [
-    { day: 'Mandag - Fredag', hours: '09:00 - 16:00' },
-    { day: 'Lørdag', hours: 'Stengt' },
-    { day: 'Søndag', hours: 'Stengt' },
   ]
 
   return (
@@ -59,7 +49,7 @@ export default function ContactInfo() {
         timelineRef={infoRef}
         customVariants={revealVariants}
       >
-        <h2 className="text-2xl font-semibold text-gray-900 mb-6">
+        <h2 className="text-2xl font-semibold text-foreground mb-6">
           Andre måter å kontakte oss
         </h2>
         <div className="space-y-4">
@@ -75,23 +65,15 @@ export default function ContactInfo() {
                 customVariants={revealVariants}
                 className="block group"
               >
-                <div className="p-6 rounded-2xl bg-white border-2 border-gray-200 hover:border-transparent hover:shadow-xl transition-all duration-300 relative overflow-hidden">
-                  {/* Gradient border on hover */}
-                  <div
-                    className={`absolute inset-0 bg-gradient-to-br ${method.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10`}
-                  />
-                  <div className="absolute inset-[2px] bg-white rounded-2xl -z-10" />
-
+                <div className="p-6 rounded-2xl bg-card border border-border hover:border-primary/30 transition-colors duration-200">
                   <div className="flex items-start gap-4">
-                    <div
-                      className={`flex-shrink-0 w-12 h-12 rounded-xl ${method.bgColor} flex items-center justify-center group-hover:scale-110 transition-transform`}
-                    >
-                      <Icon className="w-6 h-6 text-gray-700" />
+                    <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                      <Icon className="w-6 h-6 text-primary" />
                     </div>
                     <div className="flex-1">
-                      <h3 className="font-semibold text-gray-900 mb-1">{method.title}</h3>
-                      <p className="text-sm text-gray-600 mb-2">{method.description}</p>
-                      <p className="text-sm font-medium text-orange-600 group-hover:text-orange-700">
+                      <h3 className="font-semibold text-foreground mb-1">{method.title}</h3>
+                      <p className="text-sm text-muted-foreground mb-2">{method.description}</p>
+                      <p className="text-sm font-medium text-primary">
                         {method.value}
                       </p>
                     </div>
@@ -103,57 +85,33 @@ export default function ContactInfo() {
         </div>
       </TimelineContent>
 
-      {/* Business Hours */}
-      <TimelineContent
-        as="div"
-        animationNum={4}
-        timelineRef={infoRef}
-        customVariants={revealVariants}
-        className="p-6 rounded-2xl bg-neutral-50 border border-gray-200"
-      >
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center">
-            <Clock className="w-5 h-5 text-orange-600" />
-          </div>
-          <h3 className="font-semibold text-gray-900">Åpningstider</h3>
-        </div>
-        <div className="space-y-2">
-          {businessHours.map((schedule) => (
-            <div key={schedule.day} className="flex justify-between text-sm">
-              <span className="text-gray-600">{schedule.day}</span>
-              <span className="font-medium text-gray-900">{schedule.hours}</span>
-            </div>
-          ))}
-        </div>
-      </TimelineContent>
-
       {/* Location Info */}
       <TimelineContent
         as="div"
         animationNum={5}
         timelineRef={infoRef}
         customVariants={revealVariants}
-        className="p-6 rounded-2xl bg-gradient-to-br from-orange-50 to-red-50 border border-orange-200"
+        className="p-6 rounded-2xl bg-card border border-border"
       >
-        <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-          <MapPin className="w-5 h-5 text-orange-600" />
+        <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2">
+          <MapPin className="w-5 h-5 text-primary" />
           Lokasjon & Info
         </h3>
-        <ul className="space-y-2 text-sm text-gray-700">
+        <ul className="space-y-2 text-sm text-muted-foreground">
           <li className="flex items-start gap-2">
-            <span className="text-orange-600 mt-0.5">✓</span>
+            <span className="text-primary mt-0.5">✓</span>
             <span>Ruud Digital Solutions</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-orange-600 mt-0.5">✓</span>
+            <span className="text-primary mt-0.5">✓</span>
             <span>Straume, Norge</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-orange-600 mt-0.5">✓</span>
+            <span className="text-primary mt-0.5">✓</span>
             <span>Org.nr: 932 375 311</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-orange-600 mt-0.5">✓</span>
+            <span className="text-primary mt-0.5">✓</span>
             <span>Videosamtaler via Google Meet</span>
           </li>
         </ul>

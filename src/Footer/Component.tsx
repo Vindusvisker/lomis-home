@@ -123,7 +123,7 @@ export function Footer() {
                 {/* Right side - Action buttons */}
                 <div className="flex flex-col items-stretch gap-3 sm:gap-4 w-full lg:w-auto lg:shrink-0">
                   <a
-                    href="mailto:hello@nett-stillaset.no"
+                    href="mailto:hello@lomis.no"
                     className="flex items-center justify-center bg-secondary text-secondary-foreground border shadow-none h-14 sm:h-16 lg:h-20 rounded-2xl px-6 sm:px-8 lg:px-10 text-base sm:text-lg font-medium hover:bg-secondary/80 transition-colors"
                   >
                     Send oss en e-post
@@ -173,7 +173,7 @@ export function Footer() {
                 <Logo />
               </Link>
               <p className="text-muted-foreground mb-8 leading-relaxed text-lg">
-              Enkelt. Forutsigbart. Alt inkludert. Nett-Stillaset er din partner på nett. Fra oppsett til drift og support.              </p>
+              Enkelt. Forutsigbart. Lomis er din partner på nett. Fra oppsett til drift og support.              </p>
               <div className="flex gap-4">
                 {socialLinks.map((social, i) => (
                   <Link
@@ -217,7 +217,7 @@ export function Footer() {
         <div className="border-t border-border py-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex flex-col sm:flex-row items-center gap-4 text-sm text-muted-foreground">
-              <p>© Copyright 2025, All Rights Reserved by Nett-Stillas</p>
+              <p>© Copyright 2025, All Rights Reserved by Lomis</p>
               <span className="hidden sm:inline">•</span>
               <p className="text-xs">
                 Drevet av <span className="font-semibold">Ruud Digital Solutions</span> | Straume, Norge | Org.nr: 932 375 311

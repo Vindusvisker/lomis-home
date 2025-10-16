@@ -119,7 +119,7 @@ export const reference1: (args: ReferenceArgs) => RequiredDataFromCollectionSlug
                 format: 0,
                 mode: 'normal',
                 style: '',
-                text: 'Dette lokale bakeriet trengte en moderne nettside som kunne vise frem produktene deres og ta i mot bestillinger online. Med Nett-Stillaset fikk de en komplett løsning på bare én uke, med et brukervennlig administrasjonspanel hvor de enkelt kan oppdatere produkter, priser og åpningstider.',
+                text: 'Dette lokale bakeriet trengte en moderne nettside som kunne vise frem produktene deres og ta i mot bestillinger online. Med Lomis fikk de en komplett løsning på bare én uke, med et brukervennlig administrasjonspanel hvor de enkelt kan oppdatere produkter, priser og åpningstider.',
                 version: 1,
               },
             ],

@@ -28,8 +28,8 @@ export default function ContactMethods() {
       icon: Mail,
       title: 'E-post',
       description: 'Send oss en e-post når som helst',
-      value: 'support@nett-stillaset.no',
-      href: 'mailto:support@nett-stillaset.no',
+      value: 'support@lomis.no',
+      href: 'mailto:support@lomis.no',
     },
     {
       icon: Phone,
