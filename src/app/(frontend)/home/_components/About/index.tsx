@@ -41,7 +41,7 @@ export default function About() {
       <div className="max-w-6xl mx-auto">
         <div className="relative">
           {/* Header with stats and social icons */}
-          <div className="flex justify-between items-center mb-8 w-[85%] absolute lg:top-4 md:top-0 sm:-top-2 -top-3 z-10">
+          <div className="flex lg:flex-row flex-col gap-4 lg:gap-0 lg:justify-between lg:items-center mb-8 lg:w-[85%] w-full lg:absolute relative lg:top-4 top-0 z-10">
             <TimelineContent
               as="div"
               animationNum={0}
@@ -59,7 +59,7 @@ export default function About() {
                 <span className="text-muted-foreground">erfaring</span>
               </div>
             </TimelineContent>
-            <div className="flex gap-4">
+            <div className="flex gap-4 lg:justify-end">
               <TimelineContent
                 as="a"
                 animationNum={1}
@@ -118,7 +118,8 @@ export default function About() {
             customVariants={scaleVariants}
             className="relative group"
           >
-            <svg className="w-full" width={'100%'} height={'100%'} viewBox="0 0 100 40">
+            {/* Desktop SVG with custom clip path */}
+            <svg className="w-full hidden lg:block" width={'100%'} height={'100%'} viewBox="0 0 100 40">
               <defs>
                 <clipPath id="clip-inverted" clipPathUnits={'objectBoundingBox'}>
                   <path
@@ -135,17 +136,25 @@ export default function About() {
                 xlinkHref="https://images.unsplash.com/photo-1718601980986-0ce75101d52d?w=1200&auto=format&fit=crop"
               ></image>
             </svg>
+            {/* Mobile/Tablet rounded square image */}
+            <div className="lg:hidden w-full aspect-square rounded-2xl overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1718601980986-0ce75101d52d?w=1200&auto=format&fit=crop"
+                alt="About"
+                className="w-full h-full object-cover"
+              />
+            </div>
           </TimelineContent>
 
           {/* Name and title */}
-          <div className="flex flex-wrap lg:justify-start justify-between items-center text-sm">
-            <div className="lg:absolute right-0 lg:bottom-[1rem] flex lg:flex-col flex-row-reverse lg:gap-0 gap-3">
+          <div className="flex flex-wrap lg:justify-start justify-between items-center py-3 text-sm">
+            <div className="lg:absolute relative right-0 lg:bottom-[1rem] bottom-0 flex lg:flex-col flex-col-reverse lg:gap-0 gap-3 w-full lg:w-auto justify-between lg:justify-end">
               <TimelineContent
                 as="div"
                 animationNum={6}
                 timelineRef={heroRef}
                 customVariants={revealVariants}
-                className="flex lg:text-4xl sm:text-3xl text-2xl items-center gap-2 mb-2"
+                className="flex lg:text-4xl sm:text-3xl text-2xl items-center gap-2 lg:mb-2 mb-0"
               >
                 <span className="text-primary font-medium">Marcus Ruud</span>
               </TimelineContent>
@@ -154,7 +163,7 @@ export default function About() {
                 animationNum={13}
                 timelineRef={heroRef}
                 customVariants={revealVariants}
-                className="text-muted-foreground text-sm mb-8"
+                className="text-muted-foreground text-sm lg:mb-8 mb-0"
               >
                 Fullstack Utvikler | Gründer
               </TimelineContent>
@@ -199,8 +208,7 @@ export default function About() {
                 className="sm:text-lg text-base"
               >
                 <p className="leading-relaxed text-foreground/80 font-light">
-                Hei! Mitt navn er Marcus, og derfor startet jeg Lomis. For å gjøre det enkelt å få en moderne, profesjonell side som bare funker uten alt hodebryet.
-                Hos Lomis får du en utvikler som forstår både teknologi og hverdagen til norske bedrifter.
+                Hei, jeg heter Marcus og derfor startet jeg Lomis! For å gjøre det enkelt å få en moderne, profesjonell side som bare funker. Ingen hodebry, bare en løsning som er rask, trygg og klar på én uke.
                 </p>
               </TimelineContent>
               <TimelineContent
@@ -211,8 +219,7 @@ export default function About() {
                 className="sm:text-lg text-base"
               >
                 <p className="leading-relaxed text-foreground/80 font-light">
-                Ingen dyre byråer, ingen lange prosesser. Bare en nettside som er rask, trygg, og klar på én uke.
-                Jeg tar meg av hele pakken: oppsett, drift, sikkerhet og support. Du trenger ikke tenke på tekniske detaljer – jeg bygger løsningen, du får mer tid til kundene dine.
+                Jeg tar meg av hele pakken: oppsett, drift, sikkerhet og support. Du slipper tekniske detaljer – jeg bygger løsningen, du får mer tid til kundene dine.
 
                 </p>
               </TimelineContent>
