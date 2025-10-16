@@ -79,9 +79,9 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, posts, project
             />
           </picture>
           Introduksjonstilbud:{" "}
-          <span className="font-semibold">uten oppstartskostnad</span>
+          <span className="font-semibold">Ingen oppstartskostnad</span>
           <span className="md:inline-block hidden">
-          {" "}- ferdig på én uke. Les mer
+          {" "}, ferdig på én uke. Kontakt for en uforpliktet prat
           </span>
         </p>
         <ArrowUpRight

@@ -85,7 +85,7 @@ export function Footer() {
                     key={idx}
                     src={image.src}
                     alt={image.alt}
-                    className="h-40 w-60 rounded-2xl object-cover"
+                    className="h-40 w-60 rounded-2xl object-cover blur-sm"
                   />
                 ))}
               </Marquee>
@@ -95,17 +95,14 @@ export function Footer() {
             <div className="w-full bg-card/90 backdrop-blur-md border border-border rounded-2xl lg:rounded-3xl relative z-10 scale-100 lg:scale-110">
               <div className="flex lg:flex-row flex-col lg:items-center lg:justify-between lg:gap-0 gap-6 py-8 px-6 sm:py-10 sm:px-8 lg:py-16 lg:px-14">
                 <div className="flex flex-col lg:flex-row items-start lg:items-center gap-6 lg:gap-0 w-full">
-                  {/* Left side - Avatar and You label */}
+                  {/* Left side - Avatar */}
                   <div className="flex items-center gap-4 lg:gap-6">
                     <div className="relative">
                       <img
-                        className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl border-2 border-border object-cover"
-                        src="https://media.licdn.com/dms/image/v2/D4D03AQEdzHFPcMCV9w/profile-displayphoto-crop_800_800/B4DZgaGEazG8AI-/0/1752784456328?e=1762992000&v=beta&t=axdyXzLYM5vH3x7lj_w1siniFJi0_W8pfyji59yQyqM"
-                        alt="Founder"
+                        className="h-20 w-20 sm:h-24 sm:w-24 rounded-2xl border-2 border-border object-cover p-4 bg-background"
+                        src="/favicon.svg"
+                        alt="Lomis"
                       />
-                      <div className="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl absolute bottom-0 -right-7 sm:bottom-0 sm:-right-8 flex items-center justify-center bg-secondary text-secondary-foreground border-2 border-border text-sm sm:text-base font-semibold shadow-lg">
-                        Deg
-                      </div>
                     </div>
 
                     {/* Content - beside avatar on mobile, separate on desktop */}
