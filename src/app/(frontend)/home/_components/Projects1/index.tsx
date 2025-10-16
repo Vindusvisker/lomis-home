@@ -38,75 +38,75 @@ const Projects1 = () => {
   const images = [
     {
       src: "/projects/project-1.jpg",
-      alt: "Block Reader Project",
-      title: "Block Reader",
+      alt: "Restaurant Website",
+      title: "Restaurant",
       logo: "projects/logos/block-reader.png",
-      tags: ["Technology", "AI", "Enterprise"],
-      href: "/posts/block-reader",
+      tags: ["Meny", "Booking", "Moderne"],
+      href: "/contact",
     },
     {
       src: "/projects/project-2.jpg",
-      alt: "Forest Fungi Project",
-      title: "Forest Fungi",
+      alt: "Contact Form Website",
+      title: "Kontaktskjema",
       logo: "projects/logos/forest-fungi.png",
-      tags: ["Nature", "Research", "Science"],
-      href: "/posts/forest-fungi",
+      tags: ["Leads", "E-post", "Enkelt"],
+      href: "/contact",
     },
     {
       src: "/projects/project-3.jpg",
-      alt: "Golden Dusk Project",
-      title: "Golden Dusk",
+      alt: "Portfolio Website",
+      title: "Portefølje",
       logo: " projects/logos/golden-dusk.png",
-      tags: ["Photography", "Art", "Design"],
-      href: "/posts/golden-dusk",
+      tags: ["Galleri", "CV", "Kreativt"],
+      href: "/contact",
     },
     {
       src: "/projects/project-4.jpg",
-      alt: "Silent Peaks Project",
-      title: "Silent Peaks",
+      alt: "Small Business Website",
+      title: "Småbedrift",
       logo: "/logos/silent-peaks.png",
-      tags: ["Travel", "Adventure", "Outdoor"],
-      href: "/posts/silent-peaks",
+      tags: ["Lokal", "Tjenester", "Kontakt"],
+      href: "/contact",
     },
     {
       src: "/projects/project-5.jpg",
-      alt: "Emerald Woods Project",
-      title: "Emerald Woods",
+      alt: "Blog Website",
+      title: "Blogg",
       logo: "projects/logos/emerald-woods.png",
-      tags: ["Environment", "Sustainability", "Green"],
-      href: "/posts/emerald-woods",
+      tags: ["Artikler", "CMS", "Nyhetsbrev"],
+      href: "/contact",
     },
     {
       src: "/projects/project-6.jpg",
-      alt: "Falling Mist Project",
-      title: "Falling Mist",
+      alt: "Landing Page",
+      title: "Landingsside",
       logo: "projects/logos/falling-mist.png",
-      tags: ["Weather", "Climate", "Technology"],
-      href: "/posts/falling-mist",
+      tags: ["Leads", "Markedsføring", "Enkelt"],
+      href: "/contact",
     },
     {
       src: "/projects/project-7.jpg",
-      alt: "Midnight Veil Project",
-      title: "Midnight Veil",
+      alt: "Multilingual Website",
+      title: "Flerspråklig",
       logo: "projects/logos/midnight-veil.png",
-      tags: ["Night", "Mystery", "Design"],
-      href: "/posts/midnight-veil",
+      tags: ["Internasjonal", "Oversettelse", "Global"],
+      href: "/contact",
     },
     {
       src: "/projects/project-8.jpg",
-      alt: "Azure Ridge Project",
-      title: "Azure Ridge",
+      alt: "Video Integration Website",
+      title: "Video & Media",
       logo: "projects/logos/azure-ridge.png",
-      tags: ["Mountains", "Exploration", "Travel"],
-      href: "/posts/azure-ridge",
+      tags: ["YouTube", "Galleri", "Optimalisert"],
+      href: "/contact",
     },
     {
       src: "/projects/project-9.jpg",
-      alt: "Cloud Summit Project",
-      title: "Cloud Summit",
+      alt: "Membership Website",
+      title: "Medlemsside",
       logo: "projects/logos/cloud-summit.png",
-      tags: ["Cloud", "Technology", "Innovation"],
-      href: "/posts/cloud-summit",
+      tags: ["Innlogging", "Lukket", "Community"],
+      href: "/contact",
     },
   ];
   return (
@@ -117,22 +117,19 @@ const Projects1 = () => {
           animationNum={1}
           timelineRef={projectsRef}
           customVariants={revealVariants}
-          className="lg:text-5xl sm:text-4xl text-3xl font-medium text-foreground mb-4 text-center"
+          className="lg:text-5xl sm:text-4xl text-3xl font-light text-foreground mb-4 text-center"
         >
-          Våre Siste{" "}
-          <span className="font-semibold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-          Prosjekter
-          </span>
+          Klar for å bli vårt neste sukksessprosjekt?
         </TimelineContent>
         <TimelineContent
           as="p"
           animationNum={2}
           timelineRef={projectsRef}
           customVariants={revealVariants}
-          className="text-muted-foreground text-center max-w-2xl mx-auto"
+          className="text-muted-foreground text-center max-w-2xl mx-auto text-lg"
         >
-         Utforsk et utvalg av nettsider vi har satt opp for små bedrifter. 
-         Hver side er skreddersydd til kundens behov, med fokus på enkel drift, og moderne design.       
+         Fra enkel landingsside til avanserte Ai-implementasjoner, vi tilpasser løsningen
+         etter dine behov. Her er litt av det vi kan lage for deg.
          </TimelineContent>
       </div>
       <TimelineContent
@@ -227,14 +224,14 @@ const Carousel_006 = ({
                 )}
                 onClick={() => {
                   if (current === index) {
-                    router.push(img.href);
+                    router.push('/contact');
                   }
                 }}
               >
                 <img
                   src={img.src}
                   alt={img.alt}
-                  className="h-full w-full scale-105 object-cover"
+                  className="h-full w-full object-cover"
                 />
                 {/* Dark overlay when in middle */}
                 <div className={cn(
@@ -244,10 +241,10 @@ const Carousel_006 = ({
                 {/* Gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
-                {/* Logo at top left */}
-                <div className="absolute top-2 left-2 sm:top-4 sm:left-4 md:top-6 md:left-6 bg-white/90 backdrop-blur-sm rounded-lg sm:rounded-xl md:rounded-2xl p-1.5 sm:p-2 md:p-3 flex items-center gap-2">
+                {/* Logo at top left - Hidden for now */}
+                {/* <div className="absolute top-2 left-2 sm:top-4 sm:left-4 md:top-6 md:left-6 bg-white/90 backdrop-blur-sm rounded-lg sm:rounded-xl md:rounded-2xl p-1.5 sm:p-2 md:p-3 flex items-center gap-2">
                   <img src={img.logo} alt={`${img.title} logo`} className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 object-contain" />
-                </div>
+                </div> */}
 
                 {/* + icon at top right */}
                 <button className="absolute top-2 right-2 sm:top-4 sm:right-4 md:top-6 md:right-6 bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors rounded-full p-1.5 sm:p-2">

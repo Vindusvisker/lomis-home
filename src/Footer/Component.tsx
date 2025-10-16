@@ -43,7 +43,7 @@ export function Footer() {
       title: 'Selskap',
       links: [
         { label: 'Om oss', href: '/#about' },
-        { label: 'Referanser', href: '/references' },
+        // { label: 'Referanser', href: '/references' },
         { label: 'Kontakt', href: '/contact' },
       ],
     },
@@ -51,7 +51,7 @@ export function Footer() {
       title: 'Ressurser',
       links: [
         { label: 'Artikler', href: '/posts' },
-        { label: 'Prosjekter', href: '/projects' },
+        // { label: 'Prosjekter', href: '/projects' },
         { label: 'Hjelp', href: '/help' },
       ],
     },

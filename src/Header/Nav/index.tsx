@@ -49,12 +49,12 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ posts, projects }) => {
   // Build dynamic menu items
   const menuItems = [
     staticMenuItems[0], // Tjenester
-    staticMenuItems[1], // Referanser
-    {
-      title: 'Prosjekter',
-      href: '/projects',
-      dynamicDropdown: projects,
-    },
+    // staticMenuItems[1], // Referanser
+    // {
+    //   title: 'Prosjekter',
+    //   href: '/projects',
+    //   dynamicDropdown: projects,
+    // },
     {
       title: 'Artikler',
       href: '/posts',

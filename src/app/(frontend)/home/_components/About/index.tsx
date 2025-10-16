@@ -133,13 +133,13 @@ export default function About() {
                 preserveAspectRatio="xMidYMid slice"
                 width={'100%'}
                 height={'100%'}
-                xlinkHref="https://images.unsplash.com/photo-1718601980986-0ce75101d52d?w=1200&auto=format&fit=crop"
+                xlinkHref="https://images.unsplash.com/photo-1535957998253-26ae1ef29506?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1036"
               ></image>
             </svg>
             {/* Mobile/Tablet rounded square image */}
             <div className="lg:hidden w-full aspect-square rounded-2xl overflow-hidden">
               <img
-                src="https://images.unsplash.com/photo-1718601980986-0ce75101d52d?w=1200&auto=format&fit=crop"
+                src="https://images.unsplash.com/photo-1535957998253-26ae1ef29506?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1036"
                 alt="About"
                 className="w-full h-full object-cover"
               />
