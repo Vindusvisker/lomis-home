@@ -3,7 +3,7 @@ import { CpuArchitecture } from "./cpu-architecture";
 import Marquee from "@/components/ui/marquee";
 import { ProgressiveBlur } from "@/components/ui/progressive-blur";
 import { cn } from "@/utilities/ui";
-import { Play, Star, Users } from "lucide-react";
+import { Play } from "lucide-react";
 import { motion } from "framer-motion";
 import Testimonials1 from "../Testimonials1";
 import Link from "next/link";
@@ -50,7 +50,7 @@ export default function StreamLineHero({ localTheme }: StreamLineHeroProps) {
     <section
       className={cn(
         "min-h-screen pb-20",
-        localTheme === "dark" ? "dark bg-neutral-950" : "light bg-white",
+        localTheme === "dark" ? "dark bg-background" : "light bg-background",
       )}
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-10 2xl:px-10">
@@ -63,19 +63,19 @@ export default function StreamLineHero({ localTheme }: StreamLineHeroProps) {
               transition={{ duration: 1, delay: 0.3 }}
             >
               <motion.h2
-                className="lg:text-6xl xl:text-7xl sm:text-5xl text-3xl font-normal dark:text-gray-100 text-gray-900 sm:mb-6 mb-2 leading-tight"
+                className="lg:text-6xl xl:text-7xl sm:text-5xl text-3xl font-normal text-foreground sm:mb-6 mb-2 leading-tight"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.5 }}
               >
                 Profesjonell{" "}
-                <span className="font-semibold bg-gradient-to-r from-red-500 to-orange-600 bg-clip-text text-transparent">
+                <span className="font-semibold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
                  Nettside
                 </span>{" "}
                 For Små Bedrifter
               </motion.h2>
               <motion.p
-                className="text-gray-600 dark:text-gray-300 text-lg sm:text-xl sm:mb-12 mb-8 leading-relaxed xl:w-[80%] lg:w-[70%] md:w-[60%] w-[90%]"
+                className="text-muted-foreground text-lg sm:text-xl sm:mb-12 mb-8 leading-relaxed xl:w-[80%] lg:w-[70%] md:w-[60%] w-[90%]"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.7 }}
@@ -91,16 +91,16 @@ export default function StreamLineHero({ localTheme }: StreamLineHeroProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.9 }}
               >
-                <Link href="/contact" className="text-base font-medium h-12 px-6 rounded-xl text-white flex items-center gap-2 bg-gradient-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 transition-all shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 group">
+                <Link href="/contact" className="text-base font-medium h-12 px-6 rounded-xl bg-primary text-primary-foreground flex items-center gap-2 hover:opacity-90 transition-all shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 group">
                  Ta en prat med oss
                 </Link>
-                <Link href="/projects" className="text-base font-medium h-12 px-6 dark:text-white text-gray-900 flex items-center gap-2 rounded-xl border-2 border-gray-200 dark:border-gray-700 hover:border-orange-500 dark:hover:border-orange-500 hover:bg-orange-50 dark:hover:bg-orange-950/20 transition-all group">
+                <Link href="/projects" className="text-base font-medium h-12 px-6 text-foreground flex items-center gap-2 rounded-xl border-2 border-border hover:border-primary hover:bg-primary/5 transition-all group">
                   <Play className="w-4 h-4 group-hover:scale-110 transition-transform" />
                   Se våre prosjekter
                 </Link>
               </motion.div>
               <motion.div
-                className="flex items-center gap-8 text-sm dark:text-gray-300 text-gray-600"
+                className="flex items-center gap-8 text-sm text-muted-foreground"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8, delay: 1.1 }}
@@ -117,7 +117,7 @@ export default function StreamLineHero({ localTheme }: StreamLineHeroProps) {
           </div>
         </div>
         <div className="py-5 relative px-4">
-          <p className="text-center text-sm font-medium dark:text-gray-400 text-gray-500 uppercase tracking-wider mb-2">
+          <p className="text-center text-sm font-medium text-muted-foreground uppercase tracking-wider mb-2">
             Vi bygger nettsider med banebrytende teknologi
           </p>
           <Marquee className="[--duration:20s]">

@@ -27,7 +27,7 @@ const benefits = [
   {
     icon: DollarSign,
     title: 'Høy provisjon',
-    description: 'Opptil 30% provisjon på alle salg det første året kunden forblir aktiv. Tjen mer jo mer du selger.',
+    description: 'Opptil 30% provisjon på alle salg det første året kunden forblir aktiv.',
   },
   {
     icon: Headphones,
@@ -151,7 +151,7 @@ export default function ResellerPage() {
   return (
     <div className={poppins.className}>
       {/* Hero Section */}
-      <section ref={heroRef} className="min-h-auto pt-32 pb-5 bg-white">
+      <section ref={heroRef} className="min-h-auto pt-32 pb-5 bg-background">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
           <div className="text-center space-y-8">
             {/* Breadcrumb */}
@@ -160,17 +160,17 @@ export default function ResellerPage() {
               animationNum={0}
               customVariants={revealVariants}
               once={true}
-              className="flex items-center justify-center gap-2 text-sm text-gray-600"
+              className="flex items-center justify-center gap-2 text-sm text-muted-foreground"
             >
-              <a href="/" className="hover:text-orange-600 transition-colors">
+              <a href="/" className="hover:text-primary transition-colors">
                 Hjem
               </a>
               <span>/</span>
-              <a href="/services" className="hover:text-orange-600 transition-colors">
+              <a href="/services" className="hover:text-primary transition-colors">
                 Tjenester
               </a>
               <span>/</span>
-              <span className="text-gray-900 font-medium">Bli Reseller</span>
+              <span className="text-foreground font-medium">Bli Reseller</span>
             </TimelineContent>
 
             {/* Main Heading */}
@@ -181,7 +181,7 @@ export default function ResellerPage() {
                 customVariants={revealVariants}
                 once={true}
                 as="span"
-                className="inline-block text-sm font-semibold text-green-600 mb-4"
+                className="inline-block text-sm font-semibold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent mb-4"
               >
                 BLI RESELLER
               </TimelineContent>
@@ -191,12 +191,9 @@ export default function ResellerPage() {
                 customVariants={revealVariants}
                 once={true}
                 as="h1"
-                className="lg:text-7xl md:text-6xl text-5xl font-semibold text-gray-900 mb-6"
+                className="lg:text-7xl md:text-6xl text-5xl font-semibold text-foreground mb-6"
               >
-                Tjen penger på{' '}
-                <span className="bg-gradient-to-r from-green-500 to-emerald-600 bg-clip-text text-transparent">
-                  nettsideløsninger
-                </span>
+                Tjen penger på nettsideløsninger
               </TimelineContent>
             </div>
 
@@ -208,7 +205,7 @@ export default function ResellerPage() {
               animationNum={3}
               once={true}
               as="p"
-              className="text-gray-600 text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed"
+              className="text-muted-foreground text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed"
             >
               Bli en del av partnernettverket vårt og selg profesjonelle nettsider til dine kunder.
               Ingen teknisk kompetanse nødvendig, vi leverer, drifter og støtter.
@@ -224,18 +221,18 @@ export default function ResellerPage() {
               className="flex flex-wrap items-center justify-center gap-8 pt-4"
             >
               <div className="text-center">
-                <div className="text-3xl font-bold text-gray-900 mb-1">Opptil 30%</div>
-                <div className="text-sm text-gray-600">Provisjon første året</div>
+                <div className="text-3xl font-bold text-foreground mb-1">Opptil 30%</div>
+                <div className="text-sm text-muted-foreground">Provisjon første året</div>
               </div>
-              <div className="w-px h-12 bg-gray-300" />
+              <div className="w-px h-12 bg-primary/20" />
               <div className="text-center">
-                <div className="text-3xl font-bold text-gray-900 mb-1">2+</div>
-                <div className="text-sm text-gray-600">Aktive resellere</div>
+                <div className="text-3xl font-bold text-foreground mb-1">2+</div>
+                <div className="text-sm text-muted-foreground">Aktive resellere</div>
               </div>
-              <div className="w-px h-12 bg-gray-300" />
+              <div className="w-px h-12 bg-primary/20" />
               <div className="text-center">
-                <div className="text-3xl font-bold text-gray-900 mb-1">Ukentlig</div>
-                <div className="text-sm text-gray-600">Support</div>
+                <div className="text-3xl font-bold text-foreground mb-1">Ukentlig</div>
+                <div className="text-sm text-muted-foreground">Support</div>
               </div>
             </TimelineContent>
           </div>
@@ -243,7 +240,7 @@ export default function ResellerPage() {
       </section>
 
       {/* Benefits Section */}
-      <section ref={benefitsRef} className="py-20 bg-gradient-to-b from-white to-neutral-50">
+      <section ref={benefitsRef} className="py-20 bg-background">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
           <TimelineContent
             timelineRef={benefitsRef}
@@ -253,10 +250,10 @@ export default function ResellerPage() {
             once={true}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-4">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-foreground mb-4">
               Hvorfor bli reseller?
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Alt du trenger for å lykkes som reseller
             </p>
           </TimelineContent>
@@ -272,13 +269,13 @@ export default function ResellerPage() {
                   customVariants={revealVariants}
                   animationNum={index + 1}
                   once={true}
-                  className="p-6 rounded-xl bg-white border border-gray-200 hover:border-green-500 hover:shadow-lg transition-all duration-300"
+                  className="p-6 rounded-xl bg-card border border-border hover:border-primary/30 transition-colors duration-200"
                 >
-                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-green-50 mb-4">
-                    <Icon className="w-6 h-6 text-green-600" />
+                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary/10 mb-4">
+                    <Icon className="w-6 h-6 text-primary" />
                   </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">{benefit.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{benefit.description}</p>
+                  <h3 className="text-xl font-semibold text-foreground mb-2">{benefit.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{benefit.description}</p>
                 </TimelineContent>
               )
             })}
@@ -287,7 +284,7 @@ export default function ResellerPage() {
       </section>
 
       {/* Who is it for */}
-      <section ref={whoIsItForRef} className="py-20 bg-neutral-50">
+      <section ref={whoIsItForRef} className="py-20 bg-background">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
           <TimelineContent
             timelineRef={whoIsItForRef}
@@ -297,10 +294,10 @@ export default function ResellerPage() {
             once={true}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-4">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-foreground mb-4">
               Hvem passer dette for?
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Resellerprogrammet passer perfekt for
             </p>
           </TimelineContent>
@@ -316,13 +313,13 @@ export default function ResellerPage() {
                   customVariants={revealVariants}
                   animationNum={index + 1}
                   once={true}
-                  className="p-8 rounded-2xl bg-white border-2 border-gray-200 hover:border-green-500 transition-all duration-300 text-center"
+                  className="p-8 rounded-2xl bg-card border-2 border-border hover:border-primary/30 transition-colors duration-200 text-center"
                 >
-                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-50 mb-4">
-                    <Icon className="w-8 h-8 text-green-600" />
+                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+                    <Icon className="w-8 h-8 text-primary" />
                   </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">{item.title}</h3>
-                  <p className="text-gray-600 text-sm">{item.description}</p>
+                  <h3 className="text-xl font-semibold text-foreground mb-2">{item.title}</h3>
+                  <p className="text-muted-foreground text-sm">{item.description}</p>
                 </TimelineContent>
               )
             })}
@@ -331,7 +328,7 @@ export default function ResellerPage() {
       </section>
 
       {/* How it works */}
-      <section ref={howItWorksRef} className="py-20 bg-neutral-50">
+      <section ref={howItWorksRef} className="py-20 bg-background">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
           <TimelineContent
             timelineRef={howItWorksRef}
@@ -341,10 +338,10 @@ export default function ResellerPage() {
             once={true}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-4">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-foreground mb-4">
               Slik fungerer det
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Kom i gang på bare noen få enkle steg
             </p>
           </TimelineContent>
@@ -360,15 +357,15 @@ export default function ResellerPage() {
                 once={true}
                 className="relative"
               >
-                <div className="p-6 rounded-xl bg-neutral-50 border border-gray-200 h-full">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-r from-green-500 to-emerald-600 text-white flex items-center justify-center text-xl font-bold mb-4">
+                <div className="p-6 rounded-xl bg-card border border-border h-full">
+                  <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xl font-bold mb-4">
                     {item.step}
                   </div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">{item.title}</h3>
-                  <p className="text-sm text-gray-600">{item.description}</p>
+                  <h3 className="text-lg font-semibold text-foreground mb-2">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground">{item.description}</p>
                 </div>
                 {index < howItWorks.length - 1 && (
-                  <div className="hidden md:block absolute top-12 -right-3 w-6 h-0.5 bg-gradient-to-r from-green-500 to-emerald-600" />
+                  <div className="hidden md:block absolute top-12 -right-3 w-6 h-0.5 bg-primary" />
                 )}
               </TimelineContent>
             ))}
@@ -377,7 +374,7 @@ export default function ResellerPage() {
       </section>
 
       {/* Commission Tiers */}
-      <section ref={commissionTiersRef} className="py-20 bg-neutral-50">
+      <section ref={commissionTiersRef} className="py-20 bg-background">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-10">
           <TimelineContent
             timelineRef={commissionTiersRef}
@@ -387,10 +384,10 @@ export default function ResellerPage() {
             once={true}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-4">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-foreground mb-4">
               Provisjonsnivåer
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Jo mer du selger, desto mer tjener du. Provisjon gjelder det første året kunden er aktiv.
             </p>
           </TimelineContent>
@@ -404,31 +401,31 @@ export default function ResellerPage() {
                 customVariants={revealVariants}
                 animationNum={index + 1}
                 once={true}
-                className={`relative p-8 rounded-2xl bg-white border-2 ${
-                  tier.popular ? 'border-green-500 shadow-xl' : 'border-gray-200'
-                } transition-all duration-300`}
+                className={`relative p-8 rounded-2xl bg-card border-2 ${
+                  tier.popular ? 'border-primary' : 'border-border hover:border-primary/30'
+                } transition-colors duration-200`}
               >
                 {tier.popular && (
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                    <span className="inline-block px-4 py-1 rounded-full bg-gradient-to-r from-green-500 to-emerald-600 text-white text-sm font-semibold">
+                    <span className="inline-block px-4 py-1 rounded-full bg-primary text-primary-foreground text-sm font-semibold">
                       Partneravtale
                     </span>
                   </div>
                 )}
 
                 <div className="text-center mb-6">
-                  <h3 className="text-2xl font-semibold text-gray-900 mb-2">{tier.tier}</h3>
-                  <div className="text-sm text-gray-600 mb-4">{tier.sales} salg/kvartalet</div>
-                  <div className="text-5xl font-bold bg-gradient-to-r from-green-500 to-emerald-600 bg-clip-text text-transparent">
+                  <h3 className="text-2xl font-semibold text-foreground mb-2">{tier.tier}</h3>
+                  <div className="text-sm text-muted-foreground mb-4">{tier.sales} salg/kvartalet</div>
+                  <div className="text-5xl font-bold text-primary">
                     {tier.commission}
                   </div>
-                  <div className="text-sm text-gray-600 mt-1">Provisjon</div>
+                  <div className="text-sm text-muted-foreground mt-1">Provisjon</div>
                 </div>
 
                 <ul className="space-y-3">
                   {tier.perks.map((perk) => (
-                    <li key={perk} className="flex items-start gap-2 text-sm text-gray-600">
-                      <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                    <li key={perk} className="flex items-start gap-2 text-sm text-muted-foreground">
+                      <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                       <span>{perk}</span>
                     </li>
                   ))}
@@ -440,7 +437,7 @@ export default function ResellerPage() {
       </section>
 
       {/* CTA Section */}
-      <section ref={ctaRef} className="py-20 bg-white">
+      <section ref={ctaRef} className="py-20 bg-background">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
           <TimelineContent
             timelineRef={ctaRef}
@@ -450,23 +447,23 @@ export default function ResellerPage() {
             once={true}
             className="text-center space-y-6"
           >
-            <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-foreground">
               Klar til å bli reseller?
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Søk i dag og begynn å tjene penger på nettsider allerede neste måned.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
               <a
                 href="/contact"
-                className="inline-flex items-center gap-2 text-base font-medium h-14 px-8 rounded-xl text-white bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 transition-all shadow-lg shadow-green-500/30 hover:shadow-xl hover:shadow-green-500/40 group"
+                className="inline-flex items-center gap-2 text-base font-medium h-14 px-8 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-all shadow-lg hover:shadow-xl group"
               >
                 Søk nå
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </a>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 text-base font-medium h-14 px-8 rounded-xl text-gray-900 border-2 border-gray-200 hover:border-green-500 hover:bg-green-50 transition-all"
+                className="inline-flex items-center gap-2 text-base font-medium h-14 px-8 rounded-xl text-foreground border-2 border-border hover:border-primary hover:bg-primary/10 transition-all"
               >
                 Se alle tjenester
               </Link>

@@ -72,11 +72,11 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ posts, projects }) => {
             {active === item.title && (
               <motion.div
                 layoutId="navbar-hover"
-                className="absolute inset-0 h-full w-full rounded-full bg-gray-100 dark:bg-neutral-800"
+                className="absolute inset-0 h-full w-full rounded-full bg-secondary"
                 transition={{ type: 'spring', stiffness: 300, damping: 30 }}
               />
             )}
-            <div className="cursor-pointer text-neutral-600 dark:text-neutral-300 px-2 lg:px-4 py-2 relative z-10 flex items-center gap-1 text-sm lg:text-base">
+            <div className="cursor-pointer text-muted-foreground px-2 lg:px-4 py-2 relative z-10 flex items-center gap-1 text-sm lg:text-base">
               <Link href={item.href} className="no-underline hover:opacity-90">
                 {item.title}
               </Link>
@@ -98,7 +98,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ posts, projects }) => {
                   transition={{ duration: 0.15, ease: 'easeOut' }}
                   className="absolute top-full left-0 mt-2"
                 >
-                  <div className="bg-white dark:bg-neutral-950 backdrop-blur-sm rounded-2xl overflow-hidden border border-black/[0.2] dark:border-white/[0.2] shadow-xl">
+                  <div className="bg-card backdrop-blur-sm rounded-2xl overflow-hidden border border-black/[0.2] dark:border-white/[0.2] shadow-xl">
                     <div className="w-max h-full p-4 min-w-[300px]">
                       {'dropdown' in item && item.dropdown ? (
                         <div className="flex flex-col gap-2">
@@ -106,7 +106,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ posts, projects }) => {
                             <Link
                               key={j}
                               href={dropdownItem.href}
-                              className="text-neutral-700 dark:text-neutral-200 hover:text-black dark:hover:text-white no-underline px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-neutral-800 transition-colors"
+                              className="text-foreground no-underline px-3 py-2 rounded-2xl hover:bg-muted transition-colors"
                             >
                               {dropdownItem.title}
                             </Link>
@@ -122,7 +122,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ posts, projects }) => {
                               <Link
                                 key={j}
                                 href={`/posts/${post.slug}`}
-                                className="flex gap-3 no-underline hover:bg-gray-50 dark:hover:bg-neutral-900 p-2 rounded-lg transition-colors"
+                                className="flex gap-3 no-underline hover:bg-muted p-2 rounded-2xl transition-colors"
                               >
                                 {imageUrl && (
                                   <div className="relative w-[120px] h-[60px] shrink-0 rounded-md overflow-hidden">
@@ -135,10 +135,10 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ posts, projects }) => {
                                   </div>
                                 )}
                                 <div className="flex-1 min-w-0 max-w-[240px]">
-                                  <h4 className="text-sm font-bold mb-1 text-black dark:text-white truncate">
+                                  <h4 className="text-sm font-bold mb-1 text-foreground truncate">
                                     {post.title}
                                   </h4>
-                                  <p className="text-neutral-700 text-xs dark:text-neutral-300 line-clamp-2">
+                                  <p className="text-muted-foreground text-xs line-clamp-2">
                                     {typeof post.meta === 'object' && post.meta?.description || 'Read more...'}
                                   </p>
                                 </div>
@@ -157,7 +157,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ posts, projects }) => {
         <div className="relative">
           <Link href="/search" className="flex items-center px-2 lg:px-4 py-2">
             <span className="sr-only">Search</span>
-            <SearchIcon className="w-4 lg:w-5 text-neutral-600 dark:text-neutral-300" />
+            <SearchIcon className="w-4 lg:w-5 text-muted-foreground" />
           </Link>
         </div>
       </nav>
@@ -166,7 +166,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ posts, projects }) => {
       <div className="lg:hidden">
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="p-2 text-neutral-600 dark:text-neutral-300"
+          className="p-2 text-muted-foreground"
           aria-label="Toggle menu"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -181,14 +181,14 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ posts, projects }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="absolute top-full left-0 right-0 mt-2 mx-4 bg-white dark:bg-neutral-950 rounded-2xl shadow-lg border border-neutral-200 dark:border-neutral-800 lg:hidden"
+            className="absolute top-full left-0 right-0 mt-2 mx-4 bg-card rounded-2xl shadow-lg border border-border lg:hidden"
           >
             <nav className="flex flex-col p-4">
               {menuItems.map((item, i) => (
                 <Link
                   key={i}
                   href={item.href}
-                  className="py-3 px-2 text-neutral-600 dark:text-neutral-300 no-underline text-lg block border-b border-neutral-200 dark:border-neutral-800 last:border-0"
+                  className="py-3 px-2 text-muted-foreground no-underline text-lg block border-b border-border last:border-0"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {item.title}
@@ -196,7 +196,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ posts, projects }) => {
               ))}
               <Link
                 href="/search"
-                className="py-3 px-2 flex items-center gap-2 text-neutral-600 dark:text-neutral-300"
+                className="py-3 px-2 flex items-center gap-2 text-muted-foreground"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <SearchIcon className="w-5 h-5" />

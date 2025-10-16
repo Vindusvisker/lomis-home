@@ -37,7 +37,7 @@ const Feature1 = () => {
           className="md:text-5xl sm:text-4xl text-3xl font-medium"
         >
           Smartere funksjoner,{" "}
-          <span className="font-semibold bg-gradient-to-r from-red-500 to-orange-600 bg-clip-text text-transparent">
+          <span className="font-semibold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
             bygget for deg
           </span>
         </TimelineContent>
@@ -46,7 +46,7 @@ const Feature1 = () => {
           animationNum={2}
           timelineRef={featuresRef}
           customVariants={revealVariants}
-          className="text-gray-600 text-lg sm:text-xl leading-relaxed sm:w-[70%] w-full mx-auto"
+          className="text-muted-foreground text-lg sm:text-xl leading-relaxed sm:w-[70%] w-full mx-auto"
         >
           Oppdag verktøyene som gjør det enkelt å eie en nettside, ferdig oppsatt, fleksibel å bruke og alltid oppdatert.
 
@@ -59,7 +59,7 @@ const Feature1 = () => {
           animationNum={0}
           timelineRef={featuresRef}
           customVariants={revealVariants}
-          className="sm:col-span-6 flex flex-col items-center justify-center overflow-hidden relative w-full border border-neutral-200 bg-gradient-to-b from-neutral-100 rounded-2xl h-[450px]"
+          className="sm:col-span-6 flex flex-col items-center justify-center overflow-hidden relative w-full border border-border bg-gradient-to-b from-muted rounded-2xl h-[450px]"
         >
           <motion.div
             className="h-20 w-20 font-semibold bg-neutral-100 rounded-full shadow-[inset_3px_4px_5px_0px_rgba(183,183,183,0.5),inset_-2px_-2px_5px_0px_rgba(255,255,255,0.5)] grid place-items-center"
@@ -73,9 +73,9 @@ const Feature1 = () => {
             }}
           >
             <motion.img
-              src="/logo-icon.png"
+              src="/favicon.svg"
               alt="Logo"
-              className="w-10 h-10"
+              className="w-15 h-15 translate-y-[3px]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 2.0, duration: 0.5 }}
@@ -145,11 +145,11 @@ const Feature1 = () => {
             />
           </OrbitingCircles>
 
-          <article className="absolute right-0 bottom-0 left-0 w-full bg-gradient-to-t from-white via-white to-transparent p-6 pt-[100px]">
-            <h3 className="px-1 pt-1 text-black text-2xl font-medium">
+          <article className="absolute right-0 bottom-0 left-0 w-full bg-gradient-to-t from-card via-card to-transparent p-6 pt-[100px]">
+            <h3 className="px-1 pt-1 text-foreground text-2xl font-medium">
             Vi kobler sammen alt du trenger
             </h3>
-            <p className="mt-1 px-1 pb-1 font-normal text-gray-600 text-sm w-full">
+            <p className="mt-1 px-1 pb-1 font-normal text-muted-foreground text-sm w-full">
             Vi setter opp kontaktskjema, booking, kart og nyhetsbrev, slik at nettsiden din blir et effektivt verktøy i hverdagen.
             </p>
           </article>
@@ -161,7 +161,7 @@ const Feature1 = () => {
           animationNum={1}
           timelineRef={featuresRef}
           customVariants={revealVariants}
-          className="sm:col-span-6 border border-neutral-200 rounded-2xl p-4 group flex flex-col justify-between gap-5"
+          className="sm:col-span-6 border border-border rounded-2xl p-4 group flex flex-col justify-between gap-5 bg-gradient-to-t from-muted overflow-hidden relative"
         >
           <article>
             <motion.h1
@@ -173,7 +173,7 @@ const Feature1 = () => {
               Bli funnet på Google
             </motion.h1>
             <motion.p
-              className="lg:text-sm text-xs text-gray-600"
+              className="lg:text-sm text-xs text-muted-foreground"
               initial={{ y: -10, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 2.0, duration: 0.5 }}
@@ -183,7 +183,7 @@ const Feature1 = () => {
           </article>
 
           <motion.div
-            className="bg-neutral-100 rounded-md w-full h-80 mx-auto overflow-hidden"
+            className="rounded-md w-full h-80 mx-auto overflow-hidden"
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 2.2, duration: 0.6 }}
@@ -194,7 +194,7 @@ const Feature1 = () => {
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 2.4, duration: 0.5 }}
             >
-              <h1 className="text-2xl capitalize font-medium">SEO</h1>
+              <h1 className="text-2xl capitalize font-medium"> </h1>
               <div className="text-end">
                 <motion.span
                   className="text-xl font-semibold flex gap-2 items-center"
@@ -232,18 +232,18 @@ const Feature1 = () => {
                 transition={{ delay: 3.5, duration: 0.5 }}
               />
               <motion.div
-                className="h-72 w-72 rounded-full bg-neutral-100 relative z-10 flex justify-center items-center"
+                className="h-72 w-72 rounded-full bg-muted relative z-10 flex justify-center items-center"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 3.2, duration: 0.6, type: "spring" }}
               >
                 <motion.span
-                  className="text-8xl font-semibold -translate-y-10"
+                  className="text-7xl font-semibold"
                   initial={{ y: 0 }}
-                  animate={{ y: -40 }}
+                  animate={{ y: -50 }}
                   transition={{ delay: 3.2, duration: 0.6, type: "spring" }}
                 >
-                  10%
+                  SEO
                 </motion.span>
               </motion.div>
             </div>
@@ -256,18 +256,10 @@ const Feature1 = () => {
           animationNum={2}
           timelineRef={featuresRef}
           customVariants={revealVariants}
-          className="sm:col-span-7 relative border border-neutral-200 p-4 rounded-2xl overflow-hidden"
+          className="sm:col-span-7 relative border border-border rounded-2xl overflow-hidden"
         >
-          <article className="w-full bg-gradient-to-t font-helvetica from-white via-white to-transparent">
-            <h3 className="px-1 pt-1 text-black text-2xl font-medium">
-             Stå sterkere på nett
-            </h3>
-            <p className="mt-1 px-1 pb-1 font-normal text-gray-600 text-sm w-full">
-            En moderne nettside gjør deg mer synlig uansett hvor kundene dine leter! enten det er Google, Facebook eller andre kanaler. 
-            Vi hjelper deg å gi et profesjonelt førsteinntrykk som leder flere til bedriften din.
-            </p>
-          </article>
-          <div className="relative space-y-4 pt-6">
+          <div className="relative h-full w-full p-4 bg-gradient-to-b from-muted">
+          <div className="relative space-y-4 pt-40">
             {[
               {
                 width: "60%",
@@ -331,6 +323,16 @@ const Feature1 = () => {
               </motion.div>
             ))}
           </div>
+          <article className="absolute right-0 top-0 left-0 w-full bg-gradient-to-b from-card via-card to-transparent p-6 pb-[100px] pointer-events-none">
+            <h3 className="px-1 pt-1 text-foreground text-2xl font-medium pointer-events-auto">
+             Stå sterkere på nett
+            </h3>
+            <p className="mt-1 px-1 pb-1 font-normal text-muted-foreground text-sm w-full pointer-events-auto">
+            En moderne nettside gjør deg mer synlig uansett hvor kundene dine leter! enten det er Google, Facebook eller andre kanaler.
+            Vi hjelper deg å gi et profesjonelt førsteinntrykk som leder flere til bedriften din.
+            </p>
+          </article>
+          </div>
         </TimelineContent>
 
         {/* Synchronized Chat */}
@@ -339,13 +341,11 @@ const Feature1 = () => {
           animationNum={3}
           timelineRef={featuresRef}
           customVariants={revealVariants}
-          className="sm:col-span-5 relative rounded-2xl overflow-hidden border border-neutral-200"
+          className="sm:col-span-5 relative rounded-2xl overflow-hidden border border-border"
         >
-          <div className="relative h-[450px] w-full grid place-content-center">
-            <motion.img
-              src="/logo-icon.png"
-              alt="Logo"
-              className="w-24 h-24"
+          <div className="relative h-[500px] w-full grid place-content-center">
+            <motion.div
+              className="relative z-10 rounded-full bg-card shadow-xl ring-border"
               initial={{ scale: 0, rotate: -180 }}
               animate={{
                 scale: [0, 1.2, 1],
@@ -357,7 +357,16 @@ const Feature1 = () => {
                 times: [0, 0.6, 1],
                 ease: "easeOut",
               }}
-            />
+            >
+              <motion.img
+                src="/favicon.svg"
+                alt="Logo"
+                className="w-24 h-24 translate-y-[3px]"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 3.0, duration: 0.5 }}
+              />
+            </motion.div>
 
             <motion.div
               initial={{ scale: 0, opacity: 0 }}
@@ -367,19 +376,19 @@ const Feature1 = () => {
               <Ripple />
             </motion.div>
           </div>
-          <article className="absolute right-0 top-0 left-0 w-full bg-gradient-to-b from-white via-white to-transparent p-6 pb-[100px] pointer-events-none">
-            <h3 className="px-1 pt-1 text-black text-2xl font-medium pointer-events-auto">
+          <article className="absolute right-0 top-0 left-0 w-full bg-gradient-to-b from-card via-card to-transparent p-6 pb-[100px] pointer-events-none">
+            <h3 className="px-1 pt-1 text-foreground text-2xl font-medium pointer-events-auto">
              Alltid tilgjengelig support
             </h3>
-            <p className="mt-1 px-1 pb-1 font-normal text-gray-600 text-sm w-full pointer-events-auto">
-            🔒 Drift, hosting og sikkerhet er inkludert i prisen.
-            Du får <strong className="text-gray-900">1 time gratis support hver måned</strong>, og rask hjelp hvis noe oppstår, så slipper du å bekymre deg for teknikken.
+            <p className="mt-1 px-1 pb-1 font-normal text-muted-foreground text-sm w-full pointer-events-auto">
+            Drift, hosting og sikkerhet er inkludert i prisen.
+            Du får <strong className="text-foreground">1 time gratis support hver måned</strong>, og rask hjelp hvis noe oppstår, så slipper du å bekymre deg for teknikken.
             </p>
           </article>
           <div className="absolute bottom-6 left-6 z-10">
             <a
               href="/contact"
-              className="inline-flex text-base font-medium h-12 px-6 rounded-xl text-white items-center gap-2 bg-gradient-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 transition-all shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40"
+              className="inline-flex text-base font-medium h-12 px-6 rounded-xl bg-primary text-primary-foreground items-center gap-2 hover:opacity-90 transition-all shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40"
             >
               Ta en prat med oss
             </a>

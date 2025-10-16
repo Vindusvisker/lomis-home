@@ -117,10 +117,10 @@ const Projects1 = () => {
           animationNum={1}
           timelineRef={projectsRef}
           customVariants={revealVariants}
-          className="lg:text-5xl sm:text-4xl text-3xl font-medium text-gray-900 mb-4 text-center"
+          className="lg:text-5xl sm:text-4xl text-3xl font-medium text-foreground mb-4 text-center"
         >
           Våre Siste{" "}
-          <span className="font-semibold bg-gradient-to-r from-red-500 to-orange-600 bg-clip-text text-transparent">
+          <span className="font-semibold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
           Prosjekter
           </span>
         </TimelineContent>
@@ -129,7 +129,7 @@ const Projects1 = () => {
           animationNum={2}
           timelineRef={projectsRef}
           customVariants={revealVariants}
-          className="text-gray-600 text-center max-w-2xl mx-auto"
+          className="text-muted-foreground text-center max-w-2xl mx-auto"
         >
          Utforsk et utvalg av nettsider vi har satt opp for små bedrifter. 
          Hver side er skreddersydd til kundens behov, med fokus på enkel drift, og moderne design.       
@@ -319,7 +319,7 @@ const Carousel_006 = ({
                 onClick={() => api?.scrollTo(index)}
                 className={cn(
                   "h-2 w-2 cursor-pointer rounded-full transition-all",
-                  current === index ? "bg-black" : "bg-[#D9D9D9]",
+                  current === index ? "bg-primary" : "bg-muted",
                 )}
                 aria-label={`Go to slide ${index + 1}`}
               />

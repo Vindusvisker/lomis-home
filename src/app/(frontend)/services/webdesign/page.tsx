@@ -58,31 +58,31 @@ export default function WebdesignPage() {
   return (
     <div className={poppins.className}>
       {/* Hero Section */}
-      <section className="min-h-auto pt-32 pb-5 bg-white">
+      <section className="min-h-auto pt-32 pb-5 bg-background">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
           <div className="text-center space-y-8">
             {/* Breadcrumb */}
             <motion.div
-              className="flex items-center justify-center gap-2 text-sm text-gray-600"
+              className="flex items-center justify-center gap-2 text-sm text-muted-foreground"
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <a href="/" className="hover:text-orange-600 transition-colors">
+              <a href="/" className="hover:text-primary transition-colors">
                 Hjem
               </a>
               <span>/</span>
-              <a href="/services" className="hover:text-orange-600 transition-colors">
+              <a href="/services" className="hover:text-primary transition-colors">
                 Tjenester
               </a>
               <span>/</span>
-              <span className="text-gray-900 font-medium">Nettdesign</span>
+              <span className="text-foreground font-medium">Nettdesign</span>
             </motion.div>
 
             {/* Main Heading */}
             <div>
               <motion.span
-                className="inline-block text-sm font-semibold text-orange-600 mb-4"
+                className="iinline-block text-sm font-semibold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent mb-4"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
@@ -90,21 +90,18 @@ export default function WebdesignPage() {
                 NETTDESIGN
               </motion.span>
               <motion.h1
-                className="lg:text-7xl md:text-6xl text-5xl font-semibold text-gray-900 mb-6"
+                className="lg:text-7xl md:text-6xl text-5xl font-semibold text-foreground mb-6"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.3 }}
               >
-                Profesjonelle nettsider som{' '}
-                <span className="bg-gradient-to-r from-red-500 to-orange-600 bg-clip-text text-transparent">
-                  konverterer
-                </span>
+                Profesjonelle nettsider som konverterer
               </motion.h1>
             </div>
 
             {/* Subtitle */}
             <motion.p
-              className="text-gray-600 text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed"
+              className="text-muted-foreground text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
@@ -117,7 +114,7 @@ export default function WebdesignPage() {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-gradient-to-b from-white to-neutral-50">
+      <section className="py-20 bg-background">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
           <motion.div
             className="text-center mb-16"
@@ -125,10 +122,10 @@ export default function WebdesignPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-4">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-foreground mb-4">
               Dette får du med vårt nettdesign
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Alt du trenger for en profesjonell nettside som leverer resultater
             </p>
           </motion.div>
@@ -139,16 +136,16 @@ export default function WebdesignPage() {
               return (
                 <motion.div
                   key={feature.title}
-                  className="p-6 rounded-xl bg-white border border-gray-200 hover:border-orange-500 hover:shadow-lg transition-all duration-300"
+                  className="p-6 rounded-xl bg-card border border-border hover:border-primary/30 transition-colors duration-200"
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
                 >
-                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-orange-50 mb-4">
-                    <Icon className="w-6 h-6 text-orange-600" />
+                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary/10 mb-4">
+                    <Icon className="w-6 h-6 text-primary" />
                   </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">{feature.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{feature.description}</p>
+                  <h3 className="text-xl font-semibold text-foreground mb-2">{feature.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{feature.description}</p>
                 </motion.div>
               )
             })}

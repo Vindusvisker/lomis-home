@@ -139,7 +139,7 @@ export default function Faqs1() {
             <AccordionItem
               key={index}
               value={`item-${index}`}
-              className="mb-0 rounded-xl bg-neutral-100 border border-neutral-200 w-full data-[active]:pb-3 mt-3"
+              className="mb-0 rounded-xl bg-muted border border-border w-full data-[active]:pb-3 mt-3"
             >
               <TimelineContent
                 as="div"
@@ -149,10 +149,10 @@ export default function Faqs1() {
               >
                 <AccordionHeader
                   customIcon
-                  className="hover:no-underline p-0 pl-4 py-1 relative data-[active]:bg-transparent hover:bg-transparent text-neutral-950 hover:text-neutral-950  data-[active]:text-neutral-950 sm:text-base text-sm"
+                  className="hover:no-underline p-0 pl-4 py-1 relative data-[active]:bg-transparent hover:bg-transparent text-foreground hover:text-foreground data-[active]:text-foreground sm:text-base text-sm"
                 >
                   <span className="font-medium">{item.question}</span>
-                  <span className="relative group-data-[active]:rotate-90 border border-neutral-200 bg-white text-neutral-950 p-2 -translate-x-1 rounded-xl">
+                  <span className="relative group-data-[active]:rotate-90 border border-border bg-card text-foreground p-2 -translate-x-1 rounded-xl">
                     <Plus className="group-data-[active]:rotate-90 transition-all duration-300" />
                   </span>
                 </AccordionHeader>
@@ -164,8 +164,8 @@ export default function Faqs1() {
                 customVariants={revealVariants}
               >
                 <AccordionPanel
-                  className="space-y-4 w-full mx-auto  bg-neutral-100"
-                  articleClassName="pt-3 px-2 bg-neutral-100"
+                  className="space-y-4 w-full mx-auto bg-muted"
+                  articleClassName="pt-3 px-2 bg-muted"
                 >
                   <p className="text-sm sm:text-base">{item.answer}</p>
                 </AccordionPanel>

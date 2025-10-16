@@ -42,9 +42,6 @@ const addOns = [
       'Responsive videoer',
       'Analytics',
     ],
-    color: 'from-red-500 to-pink-500',
-    bgColor: 'bg-red-50',
-    iconColor: 'text-red-600',
     popular: false,
   },
   {
@@ -60,9 +57,6 @@ const addOns = [
       'Spam-beskyttelse',
       'Enkel integrasjon',
     ],
-    color: 'from-orange-500 to-red-500',
-    bgColor: 'bg-orange-50',
-    iconColor: 'text-orange-600',
     popular: false,
   },
   {
@@ -78,9 +72,6 @@ const addOns = [
       'Statistikk og rapporter',
       'Mailchimp/SendGrid',
     ],
-    color: 'from-purple-500 to-pink-500',
-    bgColor: 'bg-purple-50',
-    iconColor: 'text-purple-600',
     popular: true,
   },
   {
@@ -96,9 +87,6 @@ const addOns = [
       'Eksport av data',
       'Enkel statistikk',
     ],
-    color: 'from-cyan-500 to-blue-500',
-    bgColor: 'bg-cyan-50',
-    iconColor: 'text-cyan-600',
     popular: false,
   },
   {
@@ -114,9 +102,6 @@ const addOns = [
       'Automatisk språkdeteksjon',
       'Oversettelsesverktøy',
     ],
-    color: 'from-teal-500 to-cyan-500',
-    bgColor: 'bg-teal-50',
-    iconColor: 'text-teal-600',
     popular: false,
   },
   {
@@ -132,9 +117,6 @@ const addOns = [
       'Skalerbart oppsett',
       'Månedsrapporter',
     ],
-    color: 'from-fuchsia-500 to-purple-500',
-    bgColor: 'bg-fuchsia-50',
-    iconColor: 'text-fuchsia-600',
     popular: false,
   },
   {
@@ -150,9 +132,6 @@ const addOns = [
       'SMS-varsler',
       'Tilpassbar logikk',
     ],
-    color: 'from-blue-500 to-cyan-500',
-    bgColor: 'bg-blue-50',
-    iconColor: 'text-blue-600',
     popular: true,
   },
   {
@@ -168,9 +147,6 @@ const addOns = [
       'Sikker betaling',
       'Automatiske kvitteringer',
     ],
-    color: 'from-violet-500 to-purple-500',
-    bgColor: 'bg-violet-50',
-    iconColor: 'text-violet-600',
     popular: false,
   },
   {
@@ -186,9 +162,6 @@ const addOns = [
       'Abonnementer',
       'Brukeradministrasjon',
     ],
-    color: 'from-indigo-500 to-blue-500',
-    bgColor: 'bg-indigo-50',
-    iconColor: 'text-indigo-600',
     popular: false,
   },
   {
@@ -204,9 +177,6 @@ const addOns = [
       'Meldingssystem',
       'Filnedlasting',
     ],
-    color: 'from-amber-500 to-orange-500',
-    bgColor: 'bg-amber-50',
-    iconColor: 'text-amber-600',
     popular: false,
   },
   {
@@ -222,9 +192,6 @@ const addOns = [
       'Rapportering',
       'Skreddersydd oppsett',
     ],
-    color: 'from-sky-500 to-blue-500',
-    bgColor: 'bg-sky-50',
-    iconColor: 'text-sky-600',
     popular: false,
   },
   {
@@ -240,9 +207,6 @@ const addOns = [
       'Tilpassede grafer og widgets',
       'Eksport til Excel/PDF',
     ],
-    color: 'from-emerald-500 to-teal-500',
-    bgColor: 'bg-emerald-50',
-    iconColor: 'text-emerald-600',
     popular: false,
   },
 ]
@@ -260,31 +224,31 @@ export default function AddOnsPage() {
   return (
     <div className={poppins.className}>
       {/* Hero Section */}
-      <section className="min-h-auto pt-32 pb-5 bg-white">
+      <section className="min-h-auto pt-32 pb-5 bg-background">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
           <div className="text-center space-y-8">
             {/* Breadcrumb */}
             <motion.div
-              className="flex items-center justify-center gap-2 text-sm text-gray-600"
+              className="flex items-center justify-center gap-2 text-sm text-muted-foreground"
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <a href="/" className="hover:text-orange-600 transition-colors">
+              <a href="/" className="hover:text-primary transition-colors">
                 Hjem
               </a>
               <span>/</span>
-              <a href="/services" className="hover:text-orange-600 transition-colors">
+              <a href="/services" className="hover:text-primary transition-colors">
                 Tjenester
               </a>
               <span>/</span>
-              <span className="text-gray-900 font-medium">Tilleggstjenester</span>
+              <span className="text-foreground font-medium">Tilleggstjenester</span>
             </motion.div>
 
             {/* Main Heading */}
             <div>
               <motion.span
-                className="inline-block text-sm font-semibold text-purple-600 mb-4"
+                className="inline-block text-sm font-semibold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent mb-4"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
@@ -292,21 +256,18 @@ export default function AddOnsPage() {
                 TILLEGGSTJENESTER
               </motion.span>
               <motion.h1
-                className="lg:text-7xl md:text-6xl text-5xl font-semibold text-gray-900 mb-6"
+                className="lg:text-7xl md:text-6xl text-5xl font-semibold text-foreground mb-6"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.3 }}
               >
-                Utvid mulighetene med{' '}
-                <span className="bg-gradient-to-r from-purple-500 to-pink-600 bg-clip-text text-transparent">
-                  kraftige tillegg
-                </span>
+                Utvid mulighetene med kraftige tillegg
               </motion.h1>
             </div>
 
             {/* Subtitle */}
             <motion.p
-              className="text-gray-600 text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed"
+              className="text-muted-foreground text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
@@ -318,56 +279,48 @@ export default function AddOnsPage() {
       </section>
 
       {/* Add-ons Grid */}
-      <section className="py-20 bg-gradient-to-b from-white to-neutral-50">
+      <section className="py-20 bg-background">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-10">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {addOns.map((addOn, index) => {
               const Icon = addOn.icon
               return (
                 <motion.div
                   key={addOn.title}
-                  className={`group p-6 rounded-2xl bg-white border-2 ${addOn.popular ? 'border-purple-500' : 'border-gray-200'} hover:border-transparent hover:shadow-xl transition-all duration-300 relative overflow-visible`}
+                  className={`relative p-6 rounded-xl bg-card border transition-colors duration-200 ${
+                    addOn.popular
+                      ? 'border-primary/50 hover:border-primary'
+                      : 'border-border hover:border-primary/30'
+                  }`}
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.6 + index * 0.05 }}
                 >
-                  {/* Popular badge */}
                   {addOn.popular && (
-                    <div className="absolute -top-3 -right-3">
-                      <span className="inline-block px-3 py-1 rounded-full bg-gradient-to-r from-purple-500 to-pink-600 text-white text-xs font-semibold shadow-lg">
-                        Populært valg
-                      </span>
+                    <div className="absolute -top-2 -right-2 px-2 py-1 rounded-full bg-primary text-primary-foreground text-xs font-medium">
+                      Populært
                     </div>
                   )}
 
-                  {/* Gradient border on hover */}
-                  <div className={`absolute inset-0 bg-gradient-to-br ${addOn.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10`} />
-                  <div className="absolute inset-[2px] bg-white rounded-2xl -z-10" />
-
-                  {/* Icon */}
-                  <div className={`inline-flex items-center justify-center w-12 h-12 rounded-lg ${addOn.bgColor} mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                    <Icon className={`w-6 h-6 ${addOn.iconColor}`} />
+                  <div className="p-2 rounded-lg bg-primary/10 inline-flex mb-4">
+                    <Icon className="w-5 h-5 text-primary" />
                   </div>
 
-                  {/* Title and Price */}
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">{addOn.title}</h3>
+                  <h3 className="text-base font-semibold text-foreground mb-1">{addOn.title}</h3>
                   <div className="flex items-baseline gap-1 mb-3">
-                    <span className="text-2xl font-bold text-gray-900">{addOn.price}</span>
-                    <span className="text-sm text-gray-600">{addOn.period}</span>
+                    <span className="text-lg font-bold text-primary">{addOn.price}</span>
+                    <span className="text-xs text-muted-foreground">{addOn.period}</span>
                   </div>
 
-                  {/* Description */}
-                  <p className="text-gray-600 text-sm leading-relaxed mb-4">{addOn.description}</p>
+                  <p className="text-muted-foreground text-xs leading-relaxed mb-4">{addOn.description}</p>
 
-                  {/* Features */}
-                  <ul className="space-y-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {addOn.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2 text-sm text-gray-600">
-                        <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
-                        <span>{feature}</span>
-                      </li>
+                      <span key={feature} className="px-2 py-0.5 rounded-md bg-secondary/50 text-xs text-foreground/60">
+                        {feature}
+                      </span>
                     ))}
-                  </ul>
+                  </div>
                 </motion.div>
               )
             })}
@@ -375,20 +328,20 @@ export default function AddOnsPage() {
 
           {/* Disclaimer */}
           <motion.div
-            className="mt-12 p-6 rounded-xl bg-white border border-gray-200 max-w-4xl mx-auto"
+            className="mt-16 pt-6 border-t border-border max-w-4xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 1 }}
           >
-            <p className="text-sm text-gray-600 text-center leading-relaxed">
-              <strong className="text-gray-900">Viktig informasjon:</strong> Alle priser er eks. mva. og avhenger av dine spesifikke behov og kompleksitet. Vi gir alltid en detaljert pris før oppstart, slik at det ikke blir noen overraskelser underveis.
+            <p className="text-xs text-muted-foreground text-center leading-relaxed">
+              Alle priser er eks. mva. og avhenger av dine spesifikke behov og kompleksitet.
             </p>
           </motion.div>
         </div>
       </section>
 
       {/* Custom Add-ons Section */}
-      <section className="py-20 bg-neutral-50">
+      <section className="py-20 bg-background">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
           <motion.div
             className="text-center mb-12"
@@ -396,49 +349,35 @@ export default function AddOnsPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 text-sm font-semibold text-purple-600 mb-4">
-              TILPASSEDE LØSNINGER
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-4">
-              Trenger du noe spesielt?
+            <h2 className="text-2xl font-semibold text-foreground mb-2">
+              Tilpassede løsninger
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Vi kan utvikle tilpassede løsninger basert på dine spesifikke behov
+            <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
+              Vi kan utvikle løsninger basert på dine spesifikke behov
             </p>
           </motion.div>
 
           <motion.div
-            className="max-w-4xl mx-auto"
+            className="relative max-w-4xl mx-auto p-8 rounded-2xl bg-card border border-border hover:border-primary/30 transition-colors duration-200"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            <div className="p-8 rounded-2xl bg-white border-2 border-gray-200">
-              <h3 className="text-xl font-semibold text-gray-900 mb-6">
-                Eksempler på tilpassede tillegg:
-              </h3>
-              <div className="grid md:grid-cols-2 gap-4">
-                {customAddOns.map((item) => (
-                  <div key={item} className="flex items-center gap-3">
-                    <div className="w-2 h-2 rounded-full bg-gradient-to-r from-purple-500 to-pink-500" />
-                    <span className="text-gray-700">{item}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-8 pt-8 border-t border-gray-200">
-                <p className="text-gray-600 mb-4">
-                  Har du en ide eller et spesifikt behov? Kontakt oss for en uforpliktende samtale
-                  om hva vi kan lage for deg.
-                </p>
-                <a
-                  href="/contact"
-                  className="inline-flex items-center gap-2 text-base font-medium h-12 px-6 rounded-xl text-white bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 transition-all shadow-lg shadow-purple-500/30"
-                >
-                  Kontakt oss
-                  <ArrowRight className="w-5 h-5" />
-                </a>
-              </div>
+            <div className="grid md:grid-cols-2 gap-x-8 gap-y-3 mb-8">
+              {customAddOns.map((item) => (
+                <div key={item} className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                  <span className="text-sm text-muted-foreground">{item}</span>
+                </div>
+              ))}
             </div>
+            <a
+              href="/contact"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 hover:bg-primary/20 text-sm font-medium text-primary transition-colors duration-200"
+            >
+              Kontakt oss
+              <ArrowRight className="w-4 h-4" />
+            </a>
           </motion.div>
         </div>
       </section>

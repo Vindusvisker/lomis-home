@@ -112,7 +112,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, posts, project
           }}
           className={cn(
             'relative mx-auto rounded-full bg-transparent px-4 transition-colors duration-200',
-            visible && 'bg-white/80 dark:bg-neutral-950/80',
+            visible && 'bg-card/80',
           )}
         >
           <div className="py-2 lg:py-4 flex justify-between items-center">

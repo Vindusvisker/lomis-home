@@ -172,7 +172,7 @@ export function Footer() {
               <Link href="/" className="inline-block mb-6">
                 <Logo />
               </Link>
-              <p className="text-gray-600 dark:text-gray-300 mb-8 leading-relaxed text-lg">
+              <p className="text-muted-foreground mb-8 leading-relaxed text-lg">
               Enkelt. Forutsigbart. Alt inkludert. Nett-Stillaset er din partner på nett. Fra oppsett til drift og support.              </p>
               <div className="flex gap-4">
                 {socialLinks.map((social, i) => (
@@ -181,10 +181,10 @@ export function Footer() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-12 h-12 rounded-full bg-gray-100 dark:bg-neutral-800 hover:bg-gray-200 dark:hover:bg-neutral-700 flex items-center justify-center transition-colors"
+                    className="w-12 h-12 rounded-full bg-secondary hover:bg-secondary/80 flex items-center justify-center transition-colors"
                     aria-label={social.label}
                   >
-                    <social.icon className="w-5 h-5 text-gray-700 dark:text-gray-300" />
+                    <social.icon className="w-5 h-5 text-secondary-foreground" />
                   </Link>
                 ))}
               </div>
@@ -193,7 +193,7 @@ export function Footer() {
             {/* Footer Links Sections */}
             {footerSections.map((section, i) => (
               <div key={i} className="lg:col-span-1">
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-5 text-lg">
+                <h3 className="font-semibold text-foreground mb-5 text-lg">
                   {section.title}
                 </h3>
                 <ul className="space-y-4">
@@ -201,7 +201,7 @@ export function Footer() {
                     <li key={j}>
                       <Link
                         href={link.href}
-                        className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors text-base"
+                        className="text-muted-foreground hover:text-gray-900 dark:hover:text-white transition-colors text-base"
                       >
                         {link.label}
                       </Link>
@@ -216,7 +216,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-border py-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="flex flex-col sm:flex-row items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
+            <div className="flex flex-col sm:flex-row items-center gap-4 text-sm text-muted-foreground">
               <p>© Copyright 2025, All Rights Reserved by Nett-Stillas</p>
               <span className="hidden sm:inline">•</span>
               <p className="text-xs">
