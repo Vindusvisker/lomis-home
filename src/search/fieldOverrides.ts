@@ -10,6 +10,16 @@ export const searchFields: Field[] = [
     },
   },
   {
+    name: 'content',
+    type: 'textarea',
+    label: 'Extracted Content',
+    index: true,
+    admin: {
+      readOnly: true,
+      description: 'All text content extracted from layout blocks and hero',
+    },
+  },
+  {
     name: 'meta',
     label: 'Meta',
     type: 'group',

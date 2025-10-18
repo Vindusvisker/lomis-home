@@ -7,8 +7,9 @@ import type { Header as HeaderType } from '@/payload-types'
 import type { NavPost } from '../Component'
 
 import Link from 'next/link'
-import { SearchIcon, Menu, X, ChevronDown } from 'lucide-react'
+import { Menu, X, ChevronDown } from 'lucide-react'
 import Image from 'next/image'
+import { CommandMenu } from '@/components/CommandMenu'
 
 // Hardcoded menu structure with dropdown support
 const staticMenuItems = [
@@ -154,12 +155,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ posts, projects }) => {
             </AnimatePresence>
           </div>
         ))}
-        <div className="relative">
-          <Link href="/search" className="flex items-center px-2 lg:px-4 py-2">
-            <span className="sr-only">Search</span>
-            <SearchIcon className="w-4 lg:w-5 text-muted-foreground" />
-          </Link>
-        </div>
+        <CommandMenu />
       </nav>
 
       {/* Mobile Hamburger */}
@@ -194,14 +190,9 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ posts, projects }) => {
                   {item.title}
                 </Link>
               ))}
-              <Link
-                href="/search"
-                className="py-3 px-2 flex items-center gap-2 text-muted-foreground"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <SearchIcon className="w-5 h-5" />
-                <span>Search</span>
-              </Link>
+              <div className="py-3 px-2 border-t border-border">
+                <CommandMenu />
+              </div>
             </nav>
           </motion.div>
         )}
