@@ -32,6 +32,7 @@ const HowItWorks = () => {
       title: "Vi lager et utkast for deg",
       description:
         "Du får se en ferdig mockup (frisør-preset med bilder/booking). Ingen forpliktelser.",
+      decoration: "decoration1",
     },
     {
       id: 2,
@@ -40,6 +41,7 @@ const HowItWorks = () => {
       title: "Tilpass med innhold",
       description:
         "Du sender bilder, priser og booking-lenke (Timma/Ledigtime e.l.). Jeg fikser resten.",
+      decoration: "decoration2",
     },
     {
       id: 3,
@@ -48,6 +50,7 @@ const HowItWorks = () => {
       title: "Live på én uke",
       description:
         "Mobilvennlig, rask og klar for Google/Maps—hosting, drift og sikkerhet er inkludert.",
+      decoration: "decoration3",
     },
     {
       id: 4,
@@ -56,6 +59,7 @@ const HowItWorks = () => {
       title: "Prøv gratis i 2 uker",
       description:
         "Test siden i sanntid. Liker du den, fortsetter vi. Hvis ikke, tar jeg den ned—enkelt.",
+      decoration: "decoration4",
     },
   ];
 

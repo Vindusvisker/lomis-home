@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 
 import { cn } from "@/utilities/ui";
+import decorations from "./decorations";
 
 interface CardData {
   id: number | string;
@@ -14,6 +15,7 @@ interface CardData {
   title?: string;
   description?: string;
   step?: string;
+  decoration?: string; // Custom decoration component identifier
 }
 
 interface StickyCard002Props {
@@ -129,24 +131,46 @@ const StickyCard002 = ({
                 alt={card.alt || ""}
                 className="absolute inset-0 h-full w-full object-cover rounded-2xl"
               />
-              {/* Text overlay */}
+
+              {/* Multi-section overlay */}
               {(card.step || card.title || card.description) && (
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent rounded-2xl flex flex-col justify-end p-8">
-                  {card.step && (
-                    <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white text-black text-lg font-bold mb-4">
-                      {card.step}
-                    </span>
+                <div className="absolute inset-0 rounded-2xl flex flex-col p-6 lg:p-8">
+                  {/* Top section - Content card with step badge */}
+                  <div className="backdrop-blur-xl bg-white/95 dark:bg-black/90 rounded-2xl p-6 lg:p-8 shadow-2xl border border-white/20 relative overflow-visible">
+                    <div className="flex items-start gap-4 lg:gap-6">
+                      {/* Step number badge */}
+                      {card.step && (
+                        <div className="shrink-0 inline-flex items-center justify-center w-14 h-14 lg:w-16 lg:h-16 rounded-full bg-gradient-to-br from-primary to-accent text-white text-2xl lg:text-3xl font-bold shadow-lg">
+                          {card.step}
+                        </div>
+                      )}
+
+                      {/* Text content */}
+                      <div className="flex-1 min-w-0">
+                        {card.title && (
+                          <h3 className="text-foreground text-2xl lg:text-3xl font-bold mb-2 lg:mb-3">
+                            {card.title}
+                          </h3>
+                        )}
+                        {card.description && (
+                          <p className="text-muted-foreground text-sm lg:text-base leading-relaxed">
+                            {card.description}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Dynamic decoration component based on card.decoration */}
+                  {card.decoration && decorations[card.decoration] && (
+                    (() => {
+                      const DecorationComponent = decorations[card.decoration];
+                      return <DecorationComponent />;
+                    })()
                   )}
-                  {card.title && (
-                    <h3 className="text-white text-3xl font-bold mb-3">
-                      {card.title}
-                    </h3>
-                  )}
-                  {card.description && (
-                    <p className="text-white/90 text-lg leading-relaxed">
-                      {card.description}
-                    </p>
-                  )}
+
+                  {/* Bottom section - spacer for image visibility */}
+                  <div className="flex-1" />
                 </div>
               )}
             </div>
