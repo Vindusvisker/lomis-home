@@ -116,7 +116,7 @@ const StickyCard002 = ({
       <div className="sticky-cards relative flex h-screen w-full items-center justify-center overflow-hidden p-3 lg:p-8">
         <div
           className={cn(
-            "relative h-[90%] w-full max-w-sm overflow-hidden rounded-lg sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-2xl 2xl:max-w-3xl",
+            "relative h-[90%] w-full max-w-md overflow-hidden rounded-lg sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-4xl 2xl:max-w-7xl",
             containerClassName,
           )}
         >
