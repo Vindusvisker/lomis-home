@@ -3,6 +3,7 @@ import { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Send, Loader2 } from 'lucide-react'
 import { TimelineContent } from '@/components/ui/timeline-animation'
+import { submitSupportForm } from '../actions'
 
 export default function SupportForm() {
   const [formData, setFormData] = useState({
@@ -19,16 +20,29 @@ export default function SupportForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
+    setSubmitStatus('idle')
 
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 2000))
+    try {
+      // Call server action to send email
+      const result = await submitSupportForm(formData)
 
-    setIsSubmitting(false)
-    setSubmitStatus('success')
-    setFormData({ name: '', email: '', subject: '', priority: 'normal', message: '' })
+      setIsSubmitting(false)
 
-    // Reset success message after 5 seconds
-    setTimeout(() => setSubmitStatus('idle'), 5000)
+      if (result.success) {
+        setSubmitStatus('success')
+        setFormData({ name: '', email: '', subject: '', priority: 'normal', message: '' })
+
+        // Reset success message after 5 seconds
+        setTimeout(() => setSubmitStatus('idle'), 5000)
+      } else {
+        setSubmitStatus('error')
+        console.error('Email sending failed:', result.error)
+      }
+    } catch (error) {
+      setIsSubmitting(false)
+      setSubmitStatus('error')
+      console.error('Unexpected error:', error)
+    }
   }
 
   const revealVariants = {
@@ -69,6 +83,16 @@ export default function SupportForm() {
             className="mb-6 p-4 bg-green-50 border border-green-200 rounded-xl text-green-800"
           >
             ✓ Meldingen din er sendt! Vi kommer tilbake til deg innen 24 timer.
+          </motion.div>
+        )}
+
+        {submitStatus === 'error' && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-red-800"
+          >
+            ✗ Noe gikk galt ved sending av meldingen. Prøv igjen eller kontakt oss direkte på kontakt@lomis.no
           </motion.div>
         )}
 
