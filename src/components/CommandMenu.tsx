@@ -14,6 +14,7 @@ import {
 import { DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { VisuallyHidden } from '@/components/ui/visually-hidden'
 import { FileText } from 'lucide-react'
+import { Loader } from '@/components/ui/loader'
 
 interface SearchResult {
   id: string | number
@@ -121,11 +122,17 @@ export function CommandMenu() {
           onValueChange={setQuery}
         />
         <CommandList>
-          <CommandEmpty>
-            {isLoading ? 'Søker...' : query ? 'Ingen resultater funnet.' : 'Skriv for å søke'}
-          </CommandEmpty>
+          {isLoading ? (
+            <div className="flex items-center justify-center py-12">
+              <Loader />
+            </div>
+          ) : (
+            <>
+              <CommandEmpty>
+                {query ? 'Ingen resultater funnet.' : 'Skriv for å søke'}
+              </CommandEmpty>
 
-          {!query && results.length === 0 && (
+              {!query && results.length === 0 && (
             <>
               <CommandGroup heading="Populære sider">
                 <CommandItem
@@ -197,27 +204,29 @@ export function CommandMenu() {
             </>
           )}
 
-          {results.length > 0 && (
-            <CommandGroup heading="Resultater">
-              {results.map((result) => {
-                const docType = result.doc?.relationTo || 'static'
-                return (
-                  <CommandItem
-                    key={`${docType}-${result.id}`}
-                    value={result.title}
-                    onSelect={() => handleSelect(result)}
-                  >
-                    <FileText className="mr-2 h-4 w-4" />
-                    <div className="flex flex-col">
-                      <span>{result.title}</span>
-                      <span className="text-xs text-muted-foreground">
-                        {docType === 'posts' ? 'Artikkel' : 'Side'}
-                      </span>
-                    </div>
-                  </CommandItem>
-                )
-              })}
-            </CommandGroup>
+              {results.length > 0 && (
+                <CommandGroup heading="Resultater">
+                  {results.map((result) => {
+                    const docType = result.doc?.relationTo || 'static'
+                    return (
+                      <CommandItem
+                        key={`${docType}-${result.id}`}
+                        value={result.title}
+                        onSelect={() => handleSelect(result)}
+                      >
+                        <FileText className="mr-2 h-4 w-4" />
+                        <div className="flex flex-col">
+                          <span>{result.title}</span>
+                          <span className="text-xs text-muted-foreground">
+                            {docType === 'posts' ? 'Artikkel' : 'Side'}
+                          </span>
+                        </div>
+                      </CommandItem>
+                    )
+                  })}
+                </CommandGroup>
+              )}
+            </>
           )}
         </CommandList>
       </CommandDialog>
