@@ -4,9 +4,11 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
+import confetti from "canvas-confetti";
 
 import { cn } from "@/utilities/ui";
 import decorations from "./decorations";
+import { WobbleCard } from "@/components/ui/wobble-card";
 
 interface CardData {
   id: number | string;
@@ -89,6 +91,16 @@ const StickyCard002 = ({
         );
       }
 
+      // Add some padding after the last transition, then fire confetti
+      scrollTimeline.to({}, { duration: 1 }, totalCards - 1); // Padding after last card
+      scrollTimeline.call(() => {
+        confetti({
+          particleCount: 100,
+          spread: 70,
+          origin: { y: 0.6 },
+        });
+      });
+
       const resizeObserver = new ResizeObserver(() => {
         ScrollTrigger.refresh();
       });
@@ -134,13 +146,23 @@ const StickyCard002 = ({
 
               {/* Multi-section overlay */}
               {(card.step || card.title || card.description) && (
-                <div className="absolute inset-0 rounded-2xl flex flex-col p-6 lg:p-8">
-                  {/* Top section - Content card with step badge */}
-                  <div className="backdrop-blur-xl bg-white/95 dark:bg-black/90 rounded-2xl p-6 lg:p-8 shadow-2xl border border-white/20 relative overflow-visible">
+                <div className="absolute inset-0 rounded-2xl flex flex-col pt-14 md:pt-12 lg:pt-8 px-6 pb-6 lg:p-8 pointer-events-none z-10">
+                  {/* Step number badge - Outside on mobile/tablet, inside on desktop */}
+                  {card.step && (
+                    <div className="absolute top-6 md:top-8 left-6 lg:relative lg:top-0 lg:left-0 lg:hidden shrink-0 inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary text-white text-2xl font-bold shadow-lg pointer-events-auto z-20">
+                      {card.step}
+                    </div>
+                  )}
+
+                  {/* Top section - WobbleCard with content */}
+                  <WobbleCard
+                    containerClassName="backdrop-blur-xl bg-background/95 border border-border pointer-events-auto"
+                    className="p-6 lg:p-8"
+                  >
                     <div className="flex items-start gap-4 lg:gap-6">
-                      {/* Step number badge */}
+                      {/* Step number badge - Desktop only */}
                       {card.step && (
-                        <div className="shrink-0 inline-flex items-center justify-center w-14 h-14 lg:w-16 lg:h-16 rounded-full bg-gradient-to-br from-primary to-accent text-white text-2xl lg:text-3xl font-bold shadow-lg">
+                        <div className="hidden lg:inline-flex shrink-0 items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-primary to-accent text-white text-3xl font-bold shadow-lg">
                           {card.step}
                         </div>
                       )}
@@ -159,7 +181,7 @@ const StickyCard002 = ({
                         )}
                       </div>
                     </div>
-                  </div>
+                  </WobbleCard>
 
                   {/* Dynamic decoration component based on card.decoration */}
                   {card.decoration && decorations[card.decoration] && (
