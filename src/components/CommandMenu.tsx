@@ -25,8 +25,18 @@ interface SearchResult {
   }
 }
 
-export function CommandMenu() {
-  const [open, setOpen] = React.useState(false)
+interface CommandMenuProps {
+  onOpen?: () => void
+  externalOpen?: boolean
+  onExternalOpenChange?: (open: boolean) => void
+}
+
+export function CommandMenu({ onOpen, externalOpen, onExternalOpenChange }: CommandMenuProps = {}) {
+  const [internalOpen, setInternalOpen] = React.useState(false)
+
+  // Use external control if provided, otherwise use internal state
+  const open = externalOpen !== undefined ? externalOpen : internalOpen
+  const setOpen = onExternalOpenChange || setInternalOpen
   const [query, setQuery] = React.useState('')
   const [results, setResults] = React.useState<SearchResult[]>([])
   const [isLoading, setIsLoading] = React.useState(false)
@@ -86,30 +96,48 @@ export function CommandMenu() {
     }
   }
 
+  const handleOpen = () => {
+    if (onOpen) {
+      // Close mobile menu first, then open search dialog after animation completes
+      onOpen()
+      setTimeout(() => {
+        setOpen(true)
+      }, 300)
+    } else {
+      // Desktop: open immediately
+      setOpen(true)
+    }
+  }
+
   return (
     <>
-      {/* Trigger button for mobile/desktop */}
-      <button
-        onClick={() => setOpen(true)}
-        className="hidden lg:flex items-center gap-2 px-3 py-1.5 text-sm text-muted-foreground bg-muted/50 rounded-md border border-border hover:bg-muted transition-colors"
-        aria-label="Søk"
-      >
-        <span className="text-sm">Søk...</span>
-        <div className="flex items-center gap-1">
-          <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-background px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
-            <span className="text-xs">⌘</span>K
-          </kbd>
-        </div>
-      </button>
+      {/* Only show trigger buttons if not externally controlled */}
+      {externalOpen === undefined && (
+        <>
+          {/* Trigger button for mobile/desktop */}
+          <button
+            onClick={handleOpen}
+            className="hidden lg:flex items-center gap-2 px-3 py-1.5 text-sm text-muted-foreground bg-muted/50 rounded-md border border-border hover:bg-muted transition-colors"
+            aria-label="Søk"
+          >
+            <span className="text-sm">Søk...</span>
+            <div className="flex items-center gap-1">
+              <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-background px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
+                <span className="text-xs">⌘</span>K
+              </kbd>
+            </div>
+          </button>
 
-      {/* Mobile search button - icon only */}
-      <button
-        onClick={() => setOpen(true)}
-        className="lg:hidden flex items-center px-2 py-2"
-        aria-label="Søk"
-      >
-        <span className="text-sm text-muted-foreground">Søk...</span>
-      </button>
+          {/* Mobile search button - icon only */}
+          <button
+            onClick={handleOpen}
+            className="lg:hidden flex items-center px-2 py-2"
+            aria-label="Søk"
+          >
+            <span className="text-sm text-muted-foreground">Søk...</span>
+          </button>
+        </>
+      )}
 
       <CommandDialog open={open} onOpenChange={setOpen}>
         <VisuallyHidden>

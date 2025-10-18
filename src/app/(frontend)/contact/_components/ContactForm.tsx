@@ -1,0 +1,232 @@
+'use client'
+import { useState, useRef } from 'react'
+import { motion } from 'framer-motion'
+import { Send, Loader2 } from 'lucide-react'
+import { TimelineContent } from '@/components/ui/timeline-animation'
+import { submitContactForm } from '../actions'
+
+export default function ContactForm() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    message: '',
+    budget: '',
+  })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
+  const formRef = useRef<HTMLDivElement>(null)
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSubmitting(true)
+    setSubmitStatus('idle')
+
+    try {
+      // Call server action to send email
+      const result = await submitContactForm(formData)
+
+      setIsSubmitting(false)
+
+      if (result.success) {
+        setSubmitStatus('success')
+        setFormData({ name: '', email: '', phone: '', message: '', budget: '' })
+
+        // Reset success message after 5 seconds
+        setTimeout(() => setSubmitStatus('idle'), 5000)
+      } else {
+        setSubmitStatus('error')
+        console.error('Email sending failed:', result.error)
+      }
+    } catch (error) {
+      setIsSubmitting(false)
+      setSubmitStatus('error')
+      console.error('Unexpected error:', error)
+    }
+  }
+
+  const revealVariants = {
+    visible: (i: number) => ({
+      y: 0,
+      opacity: 1,
+      filter: 'blur(0px)',
+      transition: {
+        delay: i * 0.1,
+        duration: 0.4,
+      },
+    }),
+    hidden: {
+      filter: 'blur(10px)',
+      y: 20,
+      opacity: 0,
+    },
+  }
+
+  return (
+    <div ref={formRef}>
+      <TimelineContent
+        as="div"
+        animationNum={0}
+        timelineRef={formRef}
+        customVariants={revealVariants}
+        className="bg-card rounded-2xl border border-border p-8"
+      >
+        <h2 className="text-2xl font-semibold text-foreground mb-2">Send oss en melding</h2>
+        <p className="text-muted-foreground mb-8">
+          Fortell oss litt om dine tanker, så sender vi deg et forslag på løsning, pris og tidsramme
+        </p>
+
+        {submitStatus === 'success' && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-6 p-4 bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-800 rounded-xl text-green-800 dark:text-green-200"
+          >
+            ✓ Takk for din henvendelse! Vi kommer tilbake til deg innen 24 timer.
+          </motion.div>
+        )}
+
+        {submitStatus === 'error' && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-6 p-4 bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-800 rounded-xl text-red-800 dark:text-red-200"
+          >
+            ✗ Noe gikk galt ved sending av meldingen. Prøv igjen eller kontakt oss direkte på kontakt@lomis.no
+          </motion.div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-6">
+          {/* Name */}
+          <TimelineContent
+            as="div"
+            animationNum={1}
+            timelineRef={formRef}
+            customVariants={revealVariants}
+          >
+            <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
+              Navn
+            </label>
+            <input
+              type="text"
+              id="name"
+              required
+              value={formData.name}
+              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              className="w-full h-12 px-4 rounded-xl border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all bg-background text-foreground"
+              placeholder="Ditt navn"
+            />
+          </TimelineContent>
+
+          {/* Email */}
+          <TimelineContent
+            as="div"
+            animationNum={2}
+            timelineRef={formRef}
+            customVariants={revealVariants}
+          >
+            <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
+              E-post
+            </label>
+            <input
+              type="email"
+              id="email"
+              required
+              value={formData.email}
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              className="w-full h-12 px-4 rounded-xl border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all bg-background text-foreground"
+              placeholder="Din e-post"
+            />
+          </TimelineContent>
+
+          {/* Phone */}
+          <TimelineContent
+            as="div"
+            animationNum={3}
+            timelineRef={formRef}
+            customVariants={revealVariants}
+          >
+            <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
+              Telefon
+            </label>
+            <input
+              type="tel"
+              id="phone"
+              value={formData.phone}
+              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+              className="w-full h-12 px-4 rounded-xl border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all bg-background text-foreground"
+              placeholder="Ditt telefonnummer"
+            />
+          </TimelineContent>
+
+          {/* Message */}
+          <TimelineContent
+            as="div"
+            animationNum={4}
+            timelineRef={formRef}
+            customVariants={revealVariants}
+          >
+            <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
+              Din henvendelse/prosjekt
+            </label>
+            <textarea
+              id="message"
+              required
+              rows={6}
+              value={formData.message}
+              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+              className="w-full px-4 py-3 rounded-xl border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all resize-none bg-background text-foreground"
+              placeholder="Skriv noen ord om hva slags ønsker, spørsmål eller behov du har."
+            />
+          </TimelineContent>
+
+          {/* Budget */}
+          <TimelineContent
+            as="div"
+            animationNum={5}
+            timelineRef={formRef}
+            customVariants={revealVariants}
+          >
+            <label htmlFor="budget" className="block text-sm font-medium text-foreground mb-2">
+              Budsjett
+            </label>
+            <input
+              type="text"
+              id="budget"
+              value={formData.budget}
+              onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+              className="w-full h-12 px-4 rounded-xl border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all bg-background text-foreground"
+              placeholder="Hvor mye penger ønsker du å bruke på prosjektet?"
+            />
+          </TimelineContent>
+
+          {/* Submit Button */}
+          <TimelineContent
+            as="div"
+            animationNum={6}
+            timelineRef={formRef}
+            customVariants={revealVariants}
+          >
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full h-14 px-8 rounded-xl text-primary-foreground font-medium bg-primary hover:bg-primary/90 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                  Sender...
+                </>
+              ) : (
+                <>
+                  <Send className="w-5 h-5" />
+                  Send melding
+                </>
+              )}
+            </button>
+          </TimelineContent>
+        </form>
+      </TimelineContent>
+    </div>
+  )
+}

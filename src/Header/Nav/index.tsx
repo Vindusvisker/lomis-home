@@ -46,6 +46,7 @@ interface HeaderNavProps {
 export const HeaderNav: React.FC<HeaderNavProps> = ({ posts, projects }) => {
   const [active, setActive] = useState<string | null>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
 
   // Build dynamic menu items
   const menuItems = [
@@ -191,12 +192,27 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ posts, projects }) => {
                 </Link>
               ))}
               <div className="py-3 px-2 border-t border-border">
-                <CommandMenu />
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false)
+                    setTimeout(() => setSearchOpen(true), 250)
+                  }}
+                  className="flex items-center px-2 py-2 w-full text-left"
+                  aria-label="Søk"
+                >
+                  <span className="text-sm text-muted-foreground">Søk...</span>
+                </button>
               </div>
             </nav>
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* CommandMenu rendered outside mobile menu so it persists - hidden div, no layout impact */}
+      <CommandMenu
+        externalOpen={searchOpen}
+        onExternalOpenChange={setSearchOpen}
+      />
     </>
   )
 }
