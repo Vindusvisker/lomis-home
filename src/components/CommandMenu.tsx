@@ -48,12 +48,12 @@ export function CommandMenu({ onOpen, externalOpen, onExternalOpenChange }: Comm
     const down = (e: KeyboardEvent) => {
       if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
         e.preventDefault()
-        setOpen((open) => !open)
+        setOpen(!open)
       }
     }
     document.addEventListener('keydown', down)
     return () => document.removeEventListener('keydown', down)
-  }, [])
+  }, [open, setOpen])
 
   // Search when query changes
   React.useEffect(() => {

@@ -70,23 +70,23 @@ const whoIsItFor = [
 const howItWorks = [
   {
     step: '1',
-    title: 'Registrer deg',
-    description: 'Send inn søknad og få tilgang til partnerportalen.',
+    title: 'Send oss kundeinfo',
+    description: 'Hvis du kommer over en potensiell kunde, send oss bare kundens navn og kontaktinformasjon.',
   },
   {
     step: '2',
-    title: 'Få opplæring',
-    description: 'Kort onboarding + tilgang til salgs- og demomateriell.',
+    title: 'Vi tar over',
+    description: 'Lomis kontakter kunden direkte og leder dem gjennom våre tjenester og løsninger.',
   },
   {
     step: '3',
-    title: 'Selg tjenestene',
-    description: 'Book møter, vi demonstrerer og leverer – du eier relasjonen.',
+    title: 'Kunde konverteres',
+    description: 'Vi håndterer hele salgsprosessen og sikrer at kunden får den beste løsningen.',
   },
   {
     step: '4',
-    title: 'Motta provisjon',
-    description: 'Månedlige utbetalinger med full oversikt pr. kunde.',
+    title: 'Du mottar provisjon',
+    description: '20-30% provisjon på all fakturering det første året, utbetalt til ENK, AS eller privat.',
   },
 ]
 
@@ -232,6 +232,52 @@ export default function ResellerPage() {
         </div>
       </section>
 
+      {/* How it works */}
+      <section ref={howItWorksRef} className="py-20 bg-background">
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
+          <TimelineContent
+            timelineRef={howItWorksRef}
+
+            customVariants={revealVariants}
+            animationNum={0}
+            once={true}
+            className="text-center mb-16"
+          >
+            <h2 className="text-3xl sm:text-4xl font-semibold text-foreground mb-4">
+              Slik fungerer det
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Kom i gang på bare noen få enkle steg
+            </p>
+          </TimelineContent>
+
+          <div className="grid md:grid-cols-4 gap-6">
+            {howItWorks.map((item, index) => (
+              <TimelineContent
+                key={item.step}
+                timelineRef={howItWorksRef}
+
+                customVariants={revealVariants}
+                animationNum={index + 1}
+                once={true}
+                className="relative"
+              >
+                <div className="p-6 rounded-xl bg-card border border-border h-full">
+                  <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xl font-bold mb-4">
+                    {item.step}
+                  </div>
+                  <h3 className="text-lg font-semibold text-foreground mb-2">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground">{item.description}</p>
+                </div>
+                {index < howItWorks.length - 1 && (
+                  <div className="hidden md:block absolute top-12 -right-3 w-6 h-0.5 bg-primary" />
+                )}
+              </TimelineContent>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Benefits Section */}
       <section ref={benefitsRef} className="py-20 bg-background">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
@@ -316,52 +362,6 @@ export default function ResellerPage() {
                 </TimelineContent>
               )
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section ref={howItWorksRef} className="py-20 bg-background">
-        <div className="w-full max-w-6xl mx-auto px-4 sm:px-10">
-          <TimelineContent
-            timelineRef={howItWorksRef}
-
-            customVariants={revealVariants}
-            animationNum={0}
-            once={true}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl sm:text-4xl font-semibold text-foreground mb-4">
-              Slik fungerer det
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Kom i gang på bare noen få enkle steg
-            </p>
-          </TimelineContent>
-
-          <div className="grid md:grid-cols-4 gap-6">
-            {howItWorks.map((item, index) => (
-              <TimelineContent
-                key={item.step}
-                timelineRef={howItWorksRef}
-
-                customVariants={revealVariants}
-                animationNum={index + 1}
-                once={true}
-                className="relative"
-              >
-                <div className="p-6 rounded-xl bg-card border border-border h-full">
-                  <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xl font-bold mb-4">
-                    {item.step}
-                  </div>
-                  <h3 className="text-lg font-semibold text-foreground mb-2">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground">{item.description}</p>
-                </div>
-                {index < howItWorks.length - 1 && (
-                  <div className="hidden md:block absolute top-12 -right-3 w-6 h-0.5 bg-primary" />
-                )}
-              </TimelineContent>
-            ))}
           </div>
         </div>
       </section>
