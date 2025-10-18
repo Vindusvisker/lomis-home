@@ -38,14 +38,12 @@ export default function StreamLineHero({ localTheme }: StreamLineHeroProps) {
                 
               </motion.h2>
               <motion.p
-                className="text-muted-foreground text-lg sm:text-xl sm:mb-12 mb-8 leading-relaxed xl:w-[80%] lg:w-[70%] md:w-[60%] w-[90%]"
+                className="text-muted-foreground text-lg sm:text-xl sm:mb-8 mb-6 leading-relaxed xl:w-[80%] lg:w-[70%] md:w-[60%] w-[90%]"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.7 }}
               >
-                Vi i Lomis kan
-                ferdigstille nettsiden din på én uke, uten oppstartskostnad.
-                Hosting, drift og support inkludert.
+                Prøv gratis i 2 uker · Ingen binding · Live på én uke
               </motion.p>
               {/* <Buttons /> */}
               <motion.div
@@ -55,7 +53,7 @@ export default function StreamLineHero({ localTheme }: StreamLineHeroProps) {
                 transition={{ duration: 0.8, delay: 0.9 }}
               >
                 <Link href="/contact" className="text-base font-medium h-12 px-6 rounded-xl bg-primary text-primary-foreground flex items-center gap-2 hover:opacity-90 transition-all shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 group">
-                 Ta en prat med oss
+                  Book 15 min demo
                 </Link>
               </motion.div>
               <motion.div
