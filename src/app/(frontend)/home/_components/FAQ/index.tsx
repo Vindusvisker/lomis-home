@@ -61,12 +61,12 @@ const faqData: FAQItem[] = [
   {
     question: "Kan jeg prøve før jeg forplikter meg?",
     answer:
-      "Ja! Du får prøve nettsiden gratis i 2 uker. Vi lager et utkast (f.eks. frisør-preset med bilder og booking), og du tester den i sanntid. Liker du den, fortsetter vi. Hvis ikke, tar vi den ned—helt uten kostnad eller forpliktelser.",
+      "Ja! Du får prøve nettsiden gratis i 2 uker. Vi lager et utkast, og du tester den i sanntid. Liker du den, fortsetter vi. Hvis ikke, tar vi den ned—helt uten kostnad eller forpliktelser.",
   },
   {
     question: "Hva koster det egentlig?",
     answer:
-      "De første 3 månedene betaler du kun 150 kr/mnd. Etter det koster abonnementet 999 kr/mnd, og da er alt inkludert: hosting, drift, sikkerhet og support. Du kan også velge å betale kvartalsvis eller årlig. Og ja—du får prøve gratis i 2 uker før du bestemmer deg!",
+      "Vi har forskjellige løsninger, og prisen tilpasses behovet. Det viktigste er at du får se siden først – derfor får du alltid prøve gratis i 2 uker. Etter det finner vi en modell som passer for deg.",
   },
   {
     question: "Hva skiller dere fra byråer som Nettsmed?",

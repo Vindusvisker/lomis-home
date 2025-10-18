@@ -43,7 +43,9 @@ export default function StreamLineHero({ localTheme }: StreamLineHeroProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.7 }}
               >
-                Prøv gratis i 2 uker · Ingen binding · Live på én uke
+                Vi i Lomis kan
+                ferdigstille nettsiden din på én uke, uten oppstartskostnad.
+                Hosting, drift og support inkludert.
               </motion.p>
               {/* <Buttons /> */}
               <motion.div
@@ -53,7 +55,7 @@ export default function StreamLineHero({ localTheme }: StreamLineHeroProps) {
                 transition={{ duration: 0.8, delay: 0.9 }}
               >
                 <Link href="/contact" className="text-base font-medium h-12 px-6 rounded-xl bg-primary text-primary-foreground flex items-center gap-2 hover:opacity-90 transition-all shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 group">
-                  Book 15 min demo
+                Ta en prat med oss
                 </Link>
               </motion.div>
               <motion.div

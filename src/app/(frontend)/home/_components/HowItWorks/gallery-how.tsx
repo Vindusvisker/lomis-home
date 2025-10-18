@@ -56,50 +56,54 @@ const StickyCard002 = ({
         scrollTrigger: {
           trigger: ".sticky-cards",
           start: "top top",
-          end: `+=${window.innerHeight * (totalCards - 1)}`,
+          end: `+=${window.innerHeight * (totalCards - 1.5)}`,
           pin: true,
           scrub: 0.5,
           pinSpacing: true,
         },
       });
 
-      for (let i = 0; i < totalCards - 1; i++) {
+      for (let i = 0; i < totalCards; i++) {
         const currentImage = imageElements[i];
         const nextImage = imageElements[i + 1];
         const position = i;
-        if (!currentImage || !nextImage) continue;
 
-        scrollTimeline.to(
-          currentImage,
-          {
-            scale: 0.7,
-            rotation: 5,
-            duration: 1,
-            ease: "none",
-          },
-          position,
-        );
+        // Only animate if there's a next card
+        if (nextImage) {
+          if (!currentImage) continue;
 
-        scrollTimeline.to(
-          nextImage,
-          {
-            y: "0%",
-            duration: 1,
-            ease: "none",
-          },
-          position,
-        );
+          scrollTimeline.to(
+            currentImage,
+            {
+              scale: 0.7,
+              rotation: 5,
+              duration: 1,
+              ease: "none",
+            },
+            position,
+          );
+
+          scrollTimeline.to(
+            nextImage,
+            {
+              y: "0%",
+              duration: 1,
+              ease: "none",
+              onStart: () => {
+                // Fire confetti when the last card becomes visible
+                if (i === totalCards - 2) {
+                  confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                  });
+                }
+              },
+            },
+            position,
+          );
+        }
       }
-
-      // Add some padding after the last transition, then fire confetti
-      scrollTimeline.to({}, { duration: 1 }, totalCards - 1); // Padding after last card
-      scrollTimeline.call(() => {
-        confetti({
-          particleCount: 100,
-          spread: 70,
-          origin: { y: 0.6 },
-        });
-      });
 
       const resizeObserver = new ResizeObserver(() => {
         ScrollTrigger.refresh();
