@@ -55,7 +55,7 @@ const HowItWorks = () => {
   ];
 
   return (
-    <section className="relative" ref={sectionRef}>
+    <section className="relative pb-20" ref={sectionRef}>
       {/* Header */}
       <article className="max-w-4xl mx-auto text-center space-y-4 px-8 py-24">
         <TimelineContent
@@ -65,7 +65,7 @@ const HowItWorks = () => {
           customVariants={revealVariants}
           className="md:text-5xl sm:text-4xl text-3xl font-medium"
         >
-          Slik fungerer det
+          Veien til ny nettside
         </TimelineContent>
         <TimelineContent
           as="p"
@@ -74,7 +74,7 @@ const HowItWorks = () => {
           customVariants={revealVariants}
           className="text-muted-foreground text-lg sm:text-xl leading-relaxed"
         >
-          Fra ide til ferdig nettside på bare tre enkle steg
+          Fra ide til ferdig nettside på tre enkle steg
         </TimelineContent>
       </article>
 
@@ -90,7 +90,7 @@ const HowItWorks = () => {
           customVariants={revealVariants}
           className="text-muted-foreground text-lg"
         >
-          Prøv gratis i 2 uker. Test siden i sanntid. Liker du den, fortsetter vi. Hvis ikke, tar jeg den ned—enkelt.
+          Få nettsiden publisert og bruk den som om den var deres egen. Etter to uker bestemmer dere om dere vil fortsette. Ingen binding, ingen risiko.
         </TimelineContent>
 
         <TimelineContent
@@ -102,44 +102,13 @@ const HowItWorks = () => {
         >
           <a
             href="/contact"
-            className="inline-flex text-base font-medium h-12 px-8 rounded-xl bg-primary text-primary-foreground items-center gap-2 hover:opacity-90 transition-all shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40"
+            className="inline-flex text-lg font-semibold h-14 px-10 rounded-xl bg-primary text-primary-foreground items-center gap-3 hover:opacity-90 transition-all shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40"
           >
-            <CheckCircle2 className="w-5 h-5" />
-            Book 15 min demo
-          </a>
-          <a
-            href="#example"
-            className="inline-flex text-base font-medium h-12 px-8 rounded-xl border-2 border-border bg-card text-foreground items-center gap-2 hover:bg-muted transition-all"
-          >
-            Se et eksempel (frisør)
+            <CheckCircle2 className="w-6 h-6" />
+            Få ditt første utkast
           </a>
         </TimelineContent>
       </div>
-
-      {/* Optional: Niche-specific microcopy */}
-      <TimelineContent
-        as="div"
-        animationNum={7}
-        timelineRef={sectionRef}
-        customVariants={revealVariants}
-        className="mt-12 max-w-2xl mx-auto"
-      >
-        <div className="border border-border rounded-2xl p-6 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-950/20 dark:to-purple-950/20">
-          <h4 className="text-lg font-semibold mb-3 text-foreground">
-            Bygd for frisører
-          </h4>
-          <ul className="space-y-2 text-sm text-muted-foreground">
-            <li className="flex items-start gap-2">
-              <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
-              <span>Galleri med arbeid, priser og ett klikk til booking (Timma/Ledigtime)</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
-              <span>Få flere bookinger fra Google—ikke bare fra Instagram</span>
-            </li>
-          </ul>
-        </div>
-      </TimelineContent>
     </section>
   );
 };

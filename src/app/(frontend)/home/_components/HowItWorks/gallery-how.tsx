@@ -4,7 +4,6 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
-import confetti from "canvas-confetti";
 
 import { cn } from "@/utilities/ui";
 import decorations from "./decorations";
@@ -89,16 +88,6 @@ const StickyCard002 = ({
               y: "0%",
               duration: 1,
               ease: "none",
-              onStart: () => {
-                // Fire confetti when the last card becomes visible
-                if (i === totalCards - 2) {
-                  confetti({
-                    particleCount: 100,
-                    spread: 70,
-                    origin: { y: 0.6 },
-                  });
-                }
-              },
             },
             position,
           );
@@ -148,6 +137,16 @@ const StickyCard002 = ({
                 className="absolute inset-0 h-full w-full object-cover rounded-2xl"
               />
 
+              {/* Vignette overlay for better text readability */}
+              <div
+                className="absolute inset-0 rounded-2xl pointer-events-none"
+                style={{
+                  background: i === 0
+                    ? 'radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.3) 30%, rgba(0, 0, 0, 0.7) 100%)'
+                    : 'radial-gradient(circle at center, transparent 0%, transparent 40%, rgba(0, 0, 0, 0.5) 100%)'
+                }}
+              />
+
               {/* Multi-section overlay */}
               {(card.step || card.title || card.description) && (
                 <div className="absolute inset-0 rounded-2xl flex flex-col pt-14 md:pt-12 lg:pt-8 px-6 pb-6 lg:p-8 pointer-events-none z-10">
@@ -179,7 +178,7 @@ const StickyCard002 = ({
                           </h3>
                         )}
                         {card.description && (
-                          <p className="text-muted-foreground text-sm lg:text-base leading-relaxed">
+                          <p className="text-muted-foreground text-sm lg:text-lg leading-relaxed">
                             {card.description}
                           </p>
                         )}
