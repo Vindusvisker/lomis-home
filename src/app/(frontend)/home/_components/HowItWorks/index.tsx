@@ -2,7 +2,7 @@
 import { useRef } from "react";
 import { TimelineContent } from "@/components/ui/timeline-animation";
 import { CheckCircle2 } from "lucide-react";
-import { StickyCard002 } from "./gallery-how";
+import { Skiper17 } from "./gallery-how";
 
 const HowItWorks = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -60,9 +60,9 @@ const HowItWorks = () => {
   ];
 
   return (
-    <section className="max-w-7xl mx-auto p-4 py-24" ref={sectionRef}>
+    <section className="relative" ref={sectionRef}>
       {/* Header */}
-      <article className="max-w-4xl mx-auto text-center space-y-4 px-8 mb-16">
+      <article className="max-w-4xl mx-auto text-center space-y-4 px-8 py-24">
         <TimelineContent
           as="h2"
           animationNum={0}
@@ -83,10 +83,8 @@ const HowItWorks = () => {
         </TimelineContent>
       </article>
 
-      {/* Sticky Card Gallery */}
-      <div className="h-screen">
-        <StickyCard002 cards={steps} />
-      </div>
+      {/* Sticky Card Gallery - GSAP will create its own scroll space */}
+      <Skiper17 cards={steps} />
 
       {/* CTA Buttons */}
       <TimelineContent

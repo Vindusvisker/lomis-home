@@ -50,10 +50,12 @@ const StickyCard002 = ({
 
       const scrollTimeline = gsap.timeline({
         scrollTrigger: {
-          trigger: container.current,
+          trigger: ".sticky-cards",
           start: "top top",
-          end: "bottom bottom",
+          end: `+=${window.innerHeight * (totalCards - 1)}`,
+          pin: true,
           scrub: 0.5,
+          pinSpacing: true,
         },
       });
 
@@ -103,8 +105,8 @@ const StickyCard002 = ({
   );
 
   return (
-    <div className={cn("relative w-full", className)} ref={container} style={{ height: `${cards.length * 100}vh` }}>
-      <div className="sticky-cards sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden p-3 lg:p-8">
+    <div className={cn("relative w-full", className)} ref={container}>
+      <div className="sticky-cards relative flex h-screen w-full items-center justify-center overflow-hidden p-3 lg:p-8">
         <div
           className={cn(
             "relative h-[90%] w-full max-w-sm overflow-hidden rounded-lg sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-2xl 2xl:max-w-3xl",
@@ -155,8 +157,8 @@ const StickyCard002 = ({
   );
 };
 
-// Example usage component with default data
-const Skiper17 = () => {
+// Example usage component with custom cards support
+const Skiper17 = ({ cards }: { cards?: CardData[] }) => {
   const defaultCards = [
     {
       id: 1,
@@ -174,15 +176,11 @@ const Skiper17 = () => {
       id: 4,
       image: "/public/howitworks/img4.jpg",
     },
-    {
-      id: 5,
-      image: "/public/howitworks/img5.jpg",
-    },
   ];
 
   return (
     <div className="h-full w-full">
-      <StickyCard002 cards={defaultCards} />
+      <StickyCard002 cards={cards || defaultCards} />
     </div>
   );
 };
