@@ -3,7 +3,7 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 
 import { cn } from "@/utilities/ui";
 import decorations from "./decorations";
@@ -34,9 +34,36 @@ const StickyCard002 = ({
 }: StickyCard002Props) => {
   const container = useRef(null);
   const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [isMobile, setIsMobile] = useState(false);
+  const [shouldAnimate, setShouldAnimate] = useState(true);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      const mobile = window.innerWidth < 768;
+      setIsMobile(mobile);
+      setShouldAnimate(!mobile);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   useGSAP(
     () => {
+      // Skip GSAP animations on mobile
+      if (!shouldAnimate) {
+        // Clear any existing transforms on mobile
+        const imageElements = imageRefs.current;
+        imageElements.forEach((el) => {
+          if (el) {
+            gsap.set(el, { clearProps: "all" });
+          }
+        });
+        // Kill all ScrollTriggers to prevent pinning
+        ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+        return;
+      }
+
       gsap.registerPlugin(ScrollTrigger);
 
       const imageElements = imageRefs.current;
@@ -108,15 +135,20 @@ const StickyCard002 = ({
         ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
       };
     },
-    { scope: container },
+    { scope: container, dependencies: [shouldAnimate] },
   );
 
   return (
     <div className={cn("relative w-full", className)} ref={container}>
-      <div className="sticky-cards relative flex h-screen w-full items-center justify-center overflow-hidden p-3 lg:p-8">
+      <div className={cn(
+        "sticky-cards relative flex w-full items-center justify-center overflow-hidden p-3 lg:p-8",
+        isMobile ? "h-auto" : "h-screen"
+      )}>
         <div
           className={cn(
-            "relative h-[90%] w-full max-w-md overflow-hidden rounded-lg sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-4xl 2xl:max-w-7xl",
+            "relative w-full max-w-md overflow-hidden rounded-lg sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-4xl 2xl:max-w-7xl",
+            "flex flex-col md:block gap-8 md:gap-0",
+            isMobile ? "h-auto" : "h-[90%]",
             containerClassName,
           )}
         >
@@ -124,7 +156,8 @@ const StickyCard002 = ({
             <div
               key={card.id}
               className={cn(
-                "rounded-4xl absolute h-full w-full",
+                "rounded-4xl w-full h-[600px]",
+                isMobile ? "relative !transform-none !rotate-0" : "absolute h-full",
                 imageClassName,
               )}
               ref={(el) => {
