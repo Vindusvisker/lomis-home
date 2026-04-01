@@ -2,6 +2,15 @@ import { Resend } from 'resend'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
 export interface SupportEmailData {
   name: string
   email: string
@@ -12,7 +21,11 @@ export interface SupportEmailData {
 
 export async function sendSupportEmail(data: SupportEmailData) {
   try {
-    const { name, email, subject, priority, message } = data
+    const name = escapeHtml(data.name)
+    const email = escapeHtml(data.email)
+    const subject = escapeHtml(data.subject)
+    const message = escapeHtml(data.message)
+    const { priority } = data
 
     // Map priority to visual indicator
     const priorityMap: Record<string, { label: string; color: string }> = {
@@ -145,7 +158,7 @@ export async function sendSupportEmail(data: SupportEmailData) {
       from: 'Lomis Support <noreply@lomis.no>',
       to: 'kontakt@lomis.no',
       replyTo: email, // Allow you to reply directly to the sender
-      subject: `[${priorityInfo.label}] ${subject}`,
+      subject: `[${priorityInfo.label}] ${data.subject}`,
       html: htmlContent,
     })
 

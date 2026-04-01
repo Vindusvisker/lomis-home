@@ -4,6 +4,15 @@ import { Resend } from 'resend'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
 export interface ContactFormData {
   name: string
   email: string
@@ -31,7 +40,11 @@ export async function submitContactForm(data: ContactFormData) {
   }
 
   try {
-    const { name, email, phone, message, budget } = data
+    const name = escapeHtml(data.name)
+    const email = escapeHtml(data.email)
+    const phone = data.phone ? escapeHtml(data.phone) : undefined
+    const message = escapeHtml(data.message)
+    const budget = data.budget ? escapeHtml(data.budget) : undefined
 
     // Create HTML email
     const htmlContent = `
@@ -156,7 +169,7 @@ export async function submitContactForm(data: ContactFormData) {
       from: 'Lomis Kontakt <noreply@lomis.no>',
       to: 'kontakt@lomis.no',
       replyTo: email, // Allow you to reply directly to the sender
-      subject: `Ny kontakt fra ${name}`,
+      subject: `Ny kontakt fra ${data.name}`,
       html: htmlContent,
     })
 
